@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ Tra Cứu Thần Số Học Chuyên Sâu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .numerology-result p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        .card-header h2 {
+            font-weight: bold;
+        }
+        .section-header {
+            font-weight: bold;
+            color: #0056b3;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2>Công Cụ Tra Cứu Thần Số Học & Ứng Dụng Chuyên Sâu</h2>
+                </div>
+                <div class="card-body">
+                    <form id="infoForm">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Họ và Tên Đầy Đủ (Không dấu):</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Ví dụ: NGUYEN TRUNG HUNG" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dob" class="form-label">Ngày Sinh Dương Lịch:</label>
+                            <input type="date" class="form-control" id="dob" required>
+                        </div>
+                        <button type="button" class="btn btn-primary w-100" id="calculateBtn">Tính Toán & Giải Mã</button>
+                    </form>
+                    
+                    <hr class="my-4">
+
+                    <div id="resultSection" class="mt-4" style="display: none;">
+                        <h4 class="text-center text-info mb-3">Giải Mã Các Chỉ Số Thần Số Học (Pythagoras)</h4>
+                        
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Đường Đời: <span id="lifePathNumber" class="fw-bold"></span></h5>
+                            <p id="lifePathInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Sứ Mệnh: <span id="destinyNumber" class="fw-bold"></span></h5>
+                            <p id="destinyInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Linh Hồn: <span id="soulUrgeNumber" class="fw-bold"></span></h5>
+                            <p id="soulUrgeInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Nhân Cách: <span id="personalityNumber" class="fw-bold"></span></h5>
+                            <p id="personalityInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Ngày Sinh: <span id="birthdayNumber" class="fw-bold"></span></h5>
+                            <p id="birthdayInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Trưởng Thành: <span id="maturityNumber" class="fw-bold"></span></h5>
+                            <p id="maturityInterpretation"></p>
+                        </div>
+                        
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Số Thái Độ: <span id="attitudeNumber" class="fw-bold"></span></h5>
+                            <p id="attitudeInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Sức khỏe và Năng lượng: <span id="healthNumber" class="fw-bold"></span></h5>
+                            <p id="healthInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Màu sắc tương hợp: <span id="colorCompatibility"></span></h5>
+                            <p id="colorInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Tương hợp với các con số khác: <span id="numberCompatibility"></span></h5>
+                            <p id="compatibilityInterpretation"></p>
+                        </div>
+                        <div class="numerology-result mb-4 p-3 border rounded">
+                            <h5 class="text-primary">Năng lượng bẩm sinh (Chỉ số lặp): <span id="repeatedNumbers"></span></h5>
+                            <p id="repeatedInterpretation"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Bảng quy đổi chữ cái ra số (Pythagoras)
+const letterToNumber = {
+    'A': 1, 'J': 1, 'S': 1,
+    'B': 2, 'K': 2, 'T': 2,
+    'C': 3, 'L': 3, 'U': 3,
+    'D': 4, 'M': 4, 'V': 4,
+    'E': 5, 'N': 5, 'W': 5,
+    'F': 6, 'O': 6, 'X': 6,
+    'G': 7, 'P': 7, 'Y': 7,
+    'H': 8, 'Q': 8, 'Z': 8,
+    'I': 9, 'R': 9
+};
+
+// Hàm rút gọn số về một chữ số (trừ các số Master)
+function reduceNumber(num) {
+    const masterNumbers = [11, 22, 33];
+    if (masterNumbers.includes(num)) {
+        return num;
+    }
+    while (num > 9) {
+        num = num.toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+    }
+    return num;
+}
+
+// Hàm tính tổng số từ tên
+function calculateNameTotal(fullName, type = 'all') {
+    let total = 0;
+    const name = fullName.toUpperCase().replace(/[^A-Z]/g, '');
+    const vowels = 'AEIOU';
+    
+    for (let char of name) {
+        if (type === 'vowels' && vowels.includes(char)) {
+            total += letterToNumber[char] || 0;
+        } else if (type === 'consonants' && !vowels.includes(char)) {
+            total += letterToNumber[char] || 0;
+        } else if (type === 'all') {
+            total += letterToNumber[char] || 0;
+        }
+    }
+    return total;
+}
+
+// -------------------------------------------------------------
+// Các hàm tính toán chỉ số Thần số học
+// -------------------------------------------------------------
+function calculateLifePath(dob) {
+    const parts = dob.split('-');
+    const year = parseInt(parts[0]);
+    const month = parseInt(parts[1]);
+    const day = parseInt(parts[2]);
+    const reducedYear = reduceNumber(year.toString().split('').reduce((s, d) => s + parseInt(d), 0));
+    const reducedMonth = reduceNumber(month);
+    const reducedDay = reduceNumber(day);
+    return reduceNumber(reducedYear + reducedMonth + reducedDay);
+}
+
+function calculateDestiny(fullName) {
+    const nameTotal = calculateNameTotal(fullName, 'all');
+    return reduceNumber(nameTotal);
+}
+
+function calculateSoulUrge(fullName) {
+    const vowelTotal = calculateNameTotal(fullName, 'vowels');
+    return reduceNumber(vowelTotal);
+}
+
+function calculatePersonality(fullName) {
+    const consonantTotal = calculateNameTotal(fullName, 'consonants');
+    return reduceNumber(consonantTotal);
+}
+
+function calculateBirthdayNumber(dob) {
+    const day = new Date(dob).getDate();
+    return reduceNumber(day);
+}
+
+function calculateMaturity(lifePath, destiny) {
+    return reduceNumber(lifePath + destiny);
+}
+
+// Chỉ số Thái độ: Tổng ngày và tháng sinh
+function calculateAttitude(dob) {
+    const parts = dob.split('-');
+    const month = parseInt(parts[1]);
+    const day = parseInt(parts[2]);
+    return reduceNumber(month + day);
+}
+
+// Chỉ số lặp (Năng lượng bẩm sinh)
+function calculateRepeatedNumbers(fullName, dob) {
+    const counts = {};
+    const name = fullName.toUpperCase().replace(/[^A-Z]/g, '');
+    const dateString = dob.replace(/-/g, '');
+    const allChars = name + dateString;
+
+    for (let char of allChars) {
+        const num = letterToNumber[char] || parseInt(char);
+        if (num) {
+            counts[num] = (counts[num] || 0) + 1;
+        }
+    }
+    
+    let result = '';
+    for (let i = 1; i <= 9; i++) {
+        if (counts[i] > 1) {
+            result += `${i} (${counts[i]} lần), `;
+        }
+    }
+    return result.slice(0, -2);
+}
+
+// -------------------------------------------------------------
+// Dữ liệu giải đáp chi tiết
+// -------------------------------------------------------------
+const meanings = {
+    '1': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một nhà lãnh đạo bẩm sinh, có tinh thần tiên phong và độc lập. Bạn tự tin, quyết đoán và có khả năng tự mình tạo ra con đường riêng. Năng lượng dồi dào giúp bạn dễ dàng vượt qua khó khăn và truyền cảm hứng cho người khác.</p>
+            <p><span class="section-header">Thách thức:</span> Thách thức của bạn là trở nên độc đoán, thiếu lắng nghe ý kiến người khác. Bạn dễ trở nên kiêu ngạo, thiếu kiên nhẫn khi mọi việc không theo ý mình.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách lắng nghe và làm việc nhóm. Thay vì chỉ dẫn dắt, hãy trở thành người truyền cảm hứng. Hãy cân bằng giữa sự tự tin và sự khiêm tốn để đạt được thành công bền vững.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các vị trí lãnh đạo, quản lý, khởi nghiệp. Các ngành nghề như kinh doanh, công nghệ, chính trị, thể thao.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Thường là người chủ động trong tình yêu. Bạn cần một người bạn đời độc lập, không quá dựa dẫm và có thể đồng hành cùng bạn trên con đường phát triển.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là trở thành người tiên phong, làm chủ cuộc đời mình. Bạn có tài năng để đạt được thành công trong sự nghiệp và dẫn dắt người khác.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể gặp khó khăn trong việc chấp nhận sự phụ thuộc và không thoải mái khi phải làm việc dưới quyền người khác.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy chủ động trong công việc, tìm kiếm những vị trí đòi hỏi sự sáng tạo, độc lập. Đồng thời, học cách tôn trọng và phối hợp với đồng nghiệp.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Nên làm chủ công việc, kinh doanh riêng hoặc giữ các vị trí quản lý, trưởng nhóm. Tránh các công việc đòi hỏi sự tuân thủ quá nhiều.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn tìm kiếm những mối quan hệ nơi bạn có thể thể hiện sự độc lập và được tôn trọng. Tránh những mối quan hệ quá phụ thuộc hoặc kiểm soát.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là sự độc lập và tự chủ. Bạn luôn muốn được là chính mình và dẫn dắt cuộc đời theo ý muốn.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên cô độc, khó bày tỏ cảm xúc và không dễ dàng kết nối với người khác ở mức độ sâu sắc.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm cách thể hiện cá tính của mình qua công việc, sở thích. Hãy mở lòng hơn để kết nối cảm xúc với những người tin tưởng.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn thể hiện ra ngoài là người mạnh mẽ, độc lập và tự tin. Mọi người nhìn thấy ở bạn một người có khả năng và bản lĩnh.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá mạnh mẽ có thể khiến bạn trở nên khó gần. Người khác có thể ngại tiếp cận bạn vì cảm giác bạn không cần sự giúp đỡ.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách thể hiện sự ấm áp, dễ gần. Một chút sự mềm mỏng sẽ giúp bạn xây dựng được những mối quan hệ bền chặt hơn.</p>
+        `
+    },
+    '2': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một người hòa giải bẩm sinh, có trực giác nhạy bén và tinh thần hợp tác cao. Bạn giỏi lắng nghe, thấu hiểu và luôn tìm cách tạo ra sự cân bằng, hòa hợp.</p>
+            <p><span class="section-header">Thách thức:</span> Thách thức của bạn là sự thiếu quyết đoán và dễ bị ảnh hưởng bởi người khác. Bạn có thể trở nên quá nhạy cảm và lo lắng, dễ bị tổn thương.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tin tưởng vào trực giác của mình. Học cách đưa ra quyết định dứt khoát và đặt ra ranh giới rõ ràng trong các mối quan hệ.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các công việc đòi hỏi sự hợp tác, ngoại giao, như tư vấn, giáo dục, nhân sự, luật sư hòa giải.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn tìm kiếm một tình yêu lãng mạn, ổn định. Bạn là người bạn đời tận tâm và chu đáo. Tuy nhiên, đừng quá hi sinh bản thân vì người khác.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Tài năng của bạn nằm ở khả năng kết nối, hòa giải và làm việc nhóm. Bạn có thể xuất sắc trong các lĩnh vực cần sự tinh tế, ngoại giao.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá phụ thuộc vào người khác để cảm thấy giá trị của bản thân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy phát triển sự tự tin và khả năng độc lập. Nhận ra rằng giá trị của bạn không phụ thuộc vào sự công nhận từ người khác.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò cầu nối, người hòa giải. Các ngành nghề như tư vấn tâm lý, giáo viên, nhân sự, ngoại giao.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn là người luôn tìm cách duy trì sự hòa hợp. Bạn có xu hướng đặt nhu cầu của đối phương lên trên bản thân.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là tình yêu, sự kết nối và hòa bình. Bạn tìm kiếm sự hòa hợp và sự cân bằng trong các mối quan hệ.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể quá tập trung vào nhu cầu của người khác mà quên đi bản thân, dẫn đến sự bất an và mệt mỏi.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách yêu thương bản thân, đặt ra ranh giới lành mạnh và dành thời gian cho những gì mình thực sự muốn.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn xuất hiện là người hiền lành, dễ gần và khéo léo. Bạn tạo cảm giác thân thiện và dễ tin tưởng cho người khác.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá dễ dãi có thể khiến người khác lợi dụng sự nhạy cảm của bạn.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Vẫn giữ sự thân thiện, nhưng hãy thể hiện sự mạnh mẽ khi cần thiết. Hãy bộc lộ ý kiến cá nhân và bảo vệ quan điểm của mình.</p>
+        `
+    },
+    '3': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một nghệ sĩ sáng tạo, có tinh thần lạc quan và yêu đời. Bạn có khả năng giao tiếp xuất sắc, truyền cảm hứng cho người khác bằng sự hài hước và trí tưởng tượng phong phú.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên thiếu tập trung, làm việc không có kế hoạch. Sự đa cảm và nhạy cảm quá mức có thể khiến bạn dễ bị tổn thương.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách quản lý thời gian và tập trung vào một mục tiêu tại một thời điểm. Dành thời gian phát triển khả năng sáng tạo của mình theo một hướng cụ thể.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề sáng tạo, truyền thông, giải trí như nhà văn, họa sĩ, diễn viên, nhạc sĩ, MC, marketing, truyền thông.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người lãng mạn, vui vẻ và cuốn hút. Bạn cần một người bạn đời có thể chia sẻ và ủng hộ những ý tưởng sáng tạo của bạn.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là mang lại niềm vui và sự sáng tạo cho mọi người thông qua nghệ thuật, ngôn ngữ. Bạn có thể xuất sắc trong các công việc liên quan đến truyền thông, giải trí.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên hời hợt, chỉ tập trung vào bề nổi mà thiếu đi sự đào sâu.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm cách đi sâu vào một lĩnh vực mà bạn đam mê. Sử dụng năng lượng lạc quan để vượt qua những khó khăn.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các nghề như thiết kế, nghệ thuật, diễn giả, giáo viên, huấn luyện viên.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn là người luôn tìm cách tạo ra sự vui vẻ, năng lượng tích cực. Bạn cần một người có thể cùng bạn chia sẻ những đam mê và ý tưởng.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là thể hiện bản thân và sự sáng tạo. Bạn muốn được bộc lộ cảm xúc và ý tưởng của mình.</p>
+            <p><span class="section-header">Thách thức:</span> Khi không được thể hiện, bạn có thể trở nên u uất, buồn bã và khó khăn trong việc kết nối với thế giới bên ngoài.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm kiếm một kênh để thể hiện sự sáng tạo của mình, có thể là viết, vẽ, hát, hoặc diễn xuất.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn tỏ ra là người hoạt bát, lạc quan và cuốn hút. Bạn luôn là trung tâm của sự chú ý và có khả năng thu hút mọi người.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài vui vẻ có thể che giấu những cảm xúc sâu kín bên trong, khiến người khác khó thực sự hiểu bạn.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy cởi mở hơn, chia sẻ những cảm xúc thật của mình với những người bạn tin tưởng. Điều này giúp bạn có mối quan hệ sâu sắc hơn.</p>
+        `
+    },
+    '4': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người xây dựng đáng tin cậy, có trách nhiệm và luôn làm việc theo kế hoạch. Bạn có khả năng xây dựng nền tảng vững chắc và rất giỏi trong việc tổ chức, quản lý.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá cứng nhắc, thiếu linh hoạt và khó chấp nhận sự thay đổi. Bạn có xu hướng làm việc quá sức và bỏ quên cuộc sống cá nhân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa công việc và cuộc sống. Cho phép bản thân có những khoảng thời gian nghỉ ngơi, thử những điều mới mẻ ngoài vùng an toàn.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề đòi hỏi sự tỉ mỉ, trật tự và kiến thức chuyên môn sâu như kỹ sư, kế toán, kiến trúc sư, nhà khoa học, quản lý dự án.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người bạn đời chân thành, đáng tin cậy. Bạn luôn muốn xây dựng một mối quan hệ ổn định, bền vững. Đừng quá cứng nhắc trong tình yêu.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn sinh ra để xây dựng, tổ chức và tạo ra những giá trị bền vững. Bạn phù hợp với các công việc đòi hỏi sự kiên định và trật tự.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá cầu toàn và không dám thử thách bản thân với những rủi ro cần thiết.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tin tưởng vào năng lực của mình và dám bước ra khỏi vùng an toàn. Học cách nhìn nhận thất bại như một bài học kinh nghiệm.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các nghề như quản lý, giám sát, kiểm soát chất lượng, lập trình viên, thợ thủ công.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự ổn định và an toàn. Bạn là người bạn đời tận tâm và luôn sẵn lòng giúp đỡ đối phương.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là sự ổn định và an toàn. Bạn tìm kiếm một nền tảng vững chắc để xây dựng cuộc sống và sự nghiệp.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể sống trong nỗi sợ hãi về sự thay đổi. Nỗi sợ này có thể cản trở bạn đạt được những mục tiêu lớn hơn.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tập trung vào việc tạo ra sự ổn định từ bên trong. Nền tảng vững chắc nhất là sự tự tin và khả năng thích nghi.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn trông đáng tin cậy, nghiêm túc và có kỷ luật. Mọi người tin tưởng vào khả năng tổ chức và sự chu đáo của bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá nghiêm túc có thể khiến bạn trở nên khó gần. Bạn có thể bị xem là người thiếu linh hoạt và cứng nhắc.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy thể hiện sự cởi mở hơn, sẵn sàng lắng nghe và chấp nhận những ý tưởng mới từ người khác.</p>
+        `
+    },
+    '5': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người phiêu lưu yêu thích tự do, sự thay đổi và khám phá. Bạn có khả năng thích nghi tốt, giỏi giao tiếp và luôn tìm kiếm những trải nghiệm mới để phát triển bản thân.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên thiếu trách nhiệm, dễ bỏ cuộc khi gặp khó khăn. Sự thiếu ổn định có thể khiến bạn lạc lối và mất phương hướng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa sự tự do và trách nhiệm. Đặt ra những mục tiêu cụ thể và cam kết hoàn thành chúng trước khi chuyển sang điều mới.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề đòi hỏi sự linh hoạt, giao tiếp và di chuyển như du lịch, marketing, bán hàng, báo chí, tổ chức sự kiện.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn cần một người bạn đời có thể chấp nhận sự thay đổi, tự do của bạn. Bạn thích những mối quan hệ mới mẻ, thú vị nhưng cũng dễ chán nếu thiếu sự kích thích.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là khám phá và trải nghiệm. Bạn có khả năng thích ứng linh hoạt và nên tìm kiếm những công việc đa dạng, tự do.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể gặp khó khăn khi phải làm việc trong một môi trường quá khuôn khổ và thiếu sự thay đổi.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Tìm kiếm những công việc cho phép bạn di chuyển nhiều, gặp gỡ nhiều người hoặc có tính chất sáng tạo, thay đổi liên tục.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các nghề như huấn luyện viên, hướng dẫn viên du lịch, nhà tư vấn, nhà báo, nhà văn.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự mới mẻ và thú vị. Bạn cần một người có thể cùng bạn phiêu lưu và khám phá thế giới.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là tự do và phiêu lưu. Bạn luôn muốn vượt ra khỏi giới hạn và khám phá những điều mới.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy bế tắc khi bị ràng buộc bởi các quy tắc hoặc các mối quan hệ.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tạo ra sự tự do trong tâm hồn. Tham gia các hoạt động xã hội, du lịch hoặc các khóa học mới để thỏa mãn khao khát này.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người hướng ngoại, thích phiêu lưu và thú vị. Bạn mang lại sự tươi mới và năng lượng tích cực cho mọi người.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá năng động có thể khiến bạn trở nên thiếu tập trung và không đáng tin cậy.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách lắng nghe và thể hiện sự quan tâm thực sự đến người khác. Điều này giúp bạn xây dựng mối quan hệ sâu sắc hơn.</p>
+        `
+    },
+    '6': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người nuôi dưỡng, có trái tim nhân hậu, trách nhiệm và luôn quan tâm đến gia đình, cộng đồng. Bạn thích giúp đỡ người khác và tạo ra sự hài hòa.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên kiểm soát, lo lắng quá mức cho người khác. Sự hi sinh có thể khiến bạn quên đi nhu cầu của bản thân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa việc giúp đỡ người khác và chăm sóc bản thân. Yêu thương mình trước khi yêu thương người khác.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề liên quan đến chăm sóc, giáo dục, y tế, dịch vụ cộng đồng như bác sĩ, giáo viên, nhà trị liệu, nhân viên xã hội.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người bạn đời tận tâm, chung thủy và có trách nhiệm. Bạn luôn muốn xây dựng một gia đình hạnh phúc. Đừng quá kiểm soát hoặc hy sinh quá nhiều.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn có trách nhiệm với gia đình và cộng đồng. Sứ mệnh của bạn là phục vụ, chăm sóc và mang lại sự hài hòa.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể gặp khó khăn khi phải đối mặt với những tình huống không hoàn hảo hoặc không thể kiểm soát.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách chấp nhận sự không hoàn hảo. Nhận ra rằng bạn không thể kiểm soát mọi thứ và đôi khi buông bỏ là cần thiết.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò lãnh đạo trong gia đình, các tổ chức từ thiện, hoặc các công việc đòi hỏi sự quan tâm, chăm sóc.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn là người luôn tìm cách duy trì sự hòa hợp. Bạn có xu hướng đặt nhu cầu của đối phương lên trên bản thân.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là được yêu thương, chăm sóc và làm tròn trách nhiệm. Bạn cảm thấy hạnh phúc khi có thể bảo vệ và hỗ trợ những người thân yêu.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá phụ thuộc vào sự công nhận của người khác để cảm thấy giá trị của bản thân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm kiếm sự thỏa mãn từ bên trong. Nguồn gốc của sự yêu thương và giá trị bản thân nằm trong chính bạn.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn thể hiện sự ấm áp, dễ gần và đáng tin cậy. Mọi người cảm thấy an toàn và được che chở khi ở cạnh bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể bị người khác lợi dụng sự tốt bụng. Bạn dễ bị thu hút vào những vấn đề của người khác và làm quá sức mình.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách nói "không" khi cần thiết. Đặt ra ranh giới để bảo vệ năng lượng và cảm xúc của mình.</p>
+        `
+    },
+    '7': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người trí tuệ, có tư duy phân tích, thích khám phá và tìm kiếm sự thật. Bạn có một thế giới nội tâm phong phú và cần không gian riêng để suy ngẫm.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên cô độc, khó kết nối cảm xúc với người khác. Sự cầu toàn và hay nghi ngờ có thể cản trở bạn tin tưởng và mở lòng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm cách cân bằng giữa thế giới nội tâm và thế giới bên ngoài. Chia sẻ những suy nghĩ và cảm xúc của mình với những người bạn tin tưởng.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề đòi hỏi sự nghiên cứu, phân tích như khoa học, triết học, luật sư, nhà nghiên cứu, lập trình viên.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn cần một người bạn đời có thể hiểu và tôn trọng không gian riêng tư của bạn. Bạn không thích những mối quan hệ quá ồn ào và kiểm soát.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn có tiềm năng trở thành một nhà nghiên cứu, một triết gia. Sứ mệnh của bạn là tìm kiếm kiến thức và chia sẻ sự thật.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể quá tập trung vào việc phân tích mà bỏ lỡ những cảm xúc và trực giác của mình.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy kết hợp giữa tư duy logic và trực giác. Học cách lắng nghe trái tim mình và tin tưởng vào cảm nhận cá nhân.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các nghề như giáo sư, nhà khoa học, nhà nghiên cứu, nhà tâm lý học.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn tìm kiếm một mối quan hệ có sự thấu hiểu và tôn trọng. Bạn cần một người có thể cùng bạn chia sẻ những suy nghĩ sâu sắc.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là sự riêng tư, kiến thức và tìm kiếm ý nghĩa cuộc sống. Bạn muốn hiểu sâu sắc về mọi vấn đề.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể sống trong nỗi sợ hãi về sự thay đổi. Nỗi sợ này có thể cản trở bạn đạt được những mục tiêu lớn hơn.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tập trung vào việc tạo ra sự ổn định từ bên trong. Nền tảng vững chắc nhất là sự tự tin và khả năng thích nghi.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn trông đáng tin cậy, nghiêm túc và có kỷ luật. Mọi người tin tưởng vào khả năng tổ chức và sự chu đáo của bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá nghiêm túc có thể khiến bạn trở nên khó gần. Bạn có thể bị xem là người thiếu linh hoạt và cứng nhắc.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy thể hiện sự cởi mở hơn, sẵn sàng lắng nghe và chấp nhận những ý tưởng mới từ người khác.</p>
+        `
+    },
+    '8': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người quyền lực, có tham vọng, kiên định và khả năng quản lý tài chính, kinh doanh. Bạn sinh ra để đạt được thành công về vật chất và sự nghiệp.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá tham vọng, độc đoán và đặt nặng vấn đề tiền bạc lên hàng đầu. Sự kiên định quá mức có thể khiến bạn trở nên cứng nhắc.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa tiền bạc và giá trị tinh thần. Sử dụng quyền lực của mình để giúp đỡ người khác và tạo ra giá trị tích cực cho xã hội.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các vị trí quản lý, giám đốc điều hành, doanh nhân, nhà đầu tư, chính trị gia. Các ngành nghề liên quan đến tài chính, bất động sản.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người bạn đời mạnh mẽ, có trách nhiệm. Bạn cần một người có thể cùng bạn xây dựng sự nghiệp và cuộc sống sung túc. Đừng quá cứng nhắc trong tình yêu.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là quản lý và đạt được quyền lực, thành công trong kinh doanh. Sứ mệnh của bạn là tạo ra sự thịnh vượng.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá tập trung vào quyền lực và sự kiểm soát, quên đi sự linh hoạt và cảm xúc.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách tin tưởng và giao quyền cho người khác. Điều này không chỉ giúp bạn giảm bớt áp lực mà còn giúp đội nhóm phát triển.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò quản lý cấp cao, giám đốc tài chính, nhà đầu tư, chủ doanh nghiệp.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự ổn định và an toàn. Bạn là người bạn đời tận tâm và luôn sẵn lòng giúp đỡ đối phương.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là quyền lực, sự công nhận và thành công vật chất. Bạn muốn kiểm soát cuộc sống và đạt được sự thịnh vượng.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy thất vọng và bất an khi không đạt được những mục tiêu đã đặt ra.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy đặt ra những mục tiêu thực tế và học cách chấp nhận những thất bại tạm thời. Con đường đi đến thành công không phải lúc nào cũng suôn sẻ.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn trông uy quyền, mạnh mẽ và đầy tham vọng. Bạn tạo ấn tượng của một người có thể đạt được mọi thứ mình muốn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá mạnh mẽ có thể khiến người khác cảm thấy e dè và khó tiếp cận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách thể hiện sự nhân văn và sự đồng cảm. Sử dụng sức mạnh của mình để giúp đỡ và hỗ trợ người khác.</p>
+        `
+    },
+    '9': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là người vị tha, có lòng nhân ái và luôn hướng đến những điều tốt đẹp cho xã hội. Bạn có một trái tim rộng lớn và có khả năng truyền cảm hứng cho mọi người.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên lý tưởng hóa mọi thứ, thất vọng khi thực tế không như mong đợi. Bạn dễ bị kiệt sức do làm việc quá sức vì người khác.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa lý tưởng và thực tế. Cần có sự lựa chọn khôn ngoan để biết đâu là người cần giúp đỡ và đâu là nơi nên dành năng lượng của mình.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các ngành nghề liên quan đến cộng đồng, giáo dục, tâm linh, nghệ thuật như giáo viên, nhà trị liệu, nhà văn, nghệ sĩ, nhà hoạt động xã hội.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người bạn đời nhân từ, bao dung và luôn sẵn lòng giúp đỡ đối phương. Bạn cần một người có thể cùng bạn chia sẻ những lý tưởng cao cả.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là cống hiến và phục vụ nhân loại. Bạn có lòng trắc ẩn và có thể trở thành một người thầy, một nhà nhân đạo.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá tập trung vào việc giúp đỡ người khác mà bỏ quên nhu cầu của bản thân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy chăm sóc bản thân. Nhận ra rằng bạn chỉ có thể giúp đỡ người khác tốt nhất khi bạn cũng đang ở trạng thái tốt nhất.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò lãnh đạo trong các tổ chức xã hội, từ thiện, giáo dục, y tế.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự ổn định và an toàn. Bạn là người bạn đời tận tâm và luôn sẵn lòng giúp đỡ đối phương.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là phục vụ nhân loại và sống vì lý tưởng cao cả. Bạn muốn cống hiến cho những điều tốt đẹp hơn.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy lạc lõng khi không tìm thấy mục đích sống cao cả hoặc không được mọi người công nhận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm kiếm những dự án xã hội hoặc công việc giúp đỡ cộng đồng. Điều này giúp bạn cảm thấy ý nghĩa và được thỏa mãn.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn có vẻ ngoài nhân từ, bao dung và đầy lòng trắc ẩn. Mọi người cảm nhận được sự ấm áp và sự đồng cảm từ bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá hiền lành có thể khiến bạn trở thành mục tiêu của những người muốn lợi dụng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách đặt ra ranh giới và bảo vệ bản thân. Vị tha là tốt, nhưng sự khôn ngoan là cần thiết.</p>
+        `
+    },
+    '11': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một người có trực giác cao, nhạy cảm và có khả năng kết nối với những điều thuộc về tâm linh. Sứ mệnh của bạn là truyền cảm hứng và khai sáng cho người khác.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá nhạy cảm, dễ bị căng thẳng và lo lắng. Áp lực của con số Vua có thể khiến bạn cảm thấy bị choáng ngợp và không muốn chấp nhận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách chấp nhận và phát triển trực giác của mình. Dành thời gian thiền định, kết nối với bản thân để giữ sự cân bằng năng lượng.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các công việc liên quan đến tâm linh, chữa lành, tư vấn, giáo dục như nhà trị liệu, nhà tâm lý học, huấn luyện viên, diễn giả truyền cảm hứng.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn cần một người bạn đời có thể hiểu và tôn trọng sự nhạy cảm của bạn. Bạn thích những mối quan hệ sâu sắc, có sự kết nối về mặt tâm linh.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn có sứ mệnh đặc biệt trong việc khai sáng, chữa lành và tạo ra những điều vĩ đại, mang lại giá trị lớn cho xã hội.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể bị phân tâm bởi những yếu tố bên ngoài, không thể tập trung vào sứ mệnh của mình.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Tập trung vào một mục tiêu duy nhất. Sử dụng năng lượng trực giác để đưa ra những quyết định quan trọng.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò lãnh đạo trong các tổ chức tâm linh, giáo dục, từ thiện.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự thấu hiểu và tôn trọng. Bạn cần một người có thể cùng bạn chia sẻ những lý tưởng cao cả.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn khao khát được truyền cảm hứng và sử dụng trực giác của mình để giúp đỡ người khác. Bạn muốn sống một cuộc đời có ý nghĩa sâu sắc hơn.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy lạc lõng hoặc không được mọi người hiểu và chấp nhận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Tìm kiếm một cộng đồng hoặc những người cùng chí hướng. Chia sẻ ý tưởng của mình với họ để nhận được sự hỗ trợ và thấu hiểu.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn thể hiện sự nhạy cảm, tinh tế và một sức mạnh nội tâm tiềm ẩn. Mọi người cảm thấy được sự bình yên và tin tưởng khi ở gần bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài có thể trở nên quá kín đáo và khó tiếp cận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách cân bằng giữa sự kín đáo và sự cởi mở. Thể hiện sự ấm áp và sự đồng cảm của mình.</p>
+        `
+    },
+    '22': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một người xây dựng vĩ đại, có khả năng biến những ước mơ lớn thành hiện thực. Bạn có tầm nhìn xa trông rộng và khả năng lãnh đạo phi thường.</p>
+            <p><span class="section-header">Thách thức:</span> Áp lực của con số Vua có thể khiến bạn cảm thấy bị choáng ngợp. Bạn có thể gặp khó khăn trong việc quản lý cảm xúc và dễ bị căng thẳng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách quản lý cảm xúc và chấp nhận rằng bạn không thể làm mọi thứ một mình. Hợp tác và tin tưởng vào người khác.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các vị trí lãnh đạo trong các tổ chức lớn, doanh nhân, nhà đầu tư, chính trị gia, kiến trúc sư. Các ngành nghề liên quan đến xây dựng, tài chính, bất động sản.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn cần một người bạn đời có thể hiểu và tôn trọng sự nhạy cảm của bạn. Bạn thích những mối quan hệ sâu sắc, có sự kết nối về mặt tâm linh.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn có sứ mệnh tạo ra những di sản vĩ đại. Bạn có thể xây dựng các tổ chức, dự án lớn mang lại lợi ích cho cộng đồng và thế giới.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá lý tưởng hóa và không thể hoàn thành những mục tiêu đã đặt ra.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy bắt đầu với những mục tiêu nhỏ hơn và dần dần mở rộng. Chấp nhận rằng thành công là một quá trình dài và không phải lúc nào cũng suôn sẻ.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò lãnh đạo trong các tổ chức lớn, doanh nhân, nhà đầu tư, chính trị gia, kiến trúc sư. Các ngành nghề liên quan đến xây dựng, tài chính, bất động sản.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự thấu hiểu và tôn trọng. Bạn cần một người có thể cùng bạn chia sẻ những lý tưởng cao cả.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn khao khát tạo ra những điều phi thường và có tầm ảnh hưởng lớn. Bạn không chỉ muốn thành công mà còn muốn để lại dấu ấn trên thế giới.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy cô đơn trên con đường đi đến thành công.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy tìm kiếm những người có cùng chí hướng. Cùng nhau, bạn có thể tạo ra những điều vĩ đại hơn.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn trông đầy quyền lực, quyết đoán và có tầm nhìn xa. Bạn tạo ấn tượng là một người có thể làm được những điều không tưởng.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá mạnh mẽ có thể khiến người khác cảm thấy e dè và khó tiếp cận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách thể hiện sự nhân văn và sự đồng cảm. Sử dụng sức mạnh của mình để giúp đỡ và hỗ trợ người khác.</p>
+        `
+    },
+    '33': {
+        lifePath: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn là một người thầy tâm linh vĩ đại, có lòng trắc ẩn và tình yêu thương vô bờ bến. Bạn sinh ra để chữa lành và nâng đỡ nhân loại bằng sự hiểu biết và tình yêu.</p>
+            <p><span class="section-header">Thách thức:</span> Áp lực của con số Vua có thể khiến bạn cảm thấy bị choáng ngợp. Bạn có thể gặp khó khăn trong việc quản lý cảm xúc và dễ bị căng thẳng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách quản lý cảm xúc và chấp nhận rằng bạn không thể làm mọi thứ một mình. Hợp tác và tin tưởng vào người khác.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với các công việc liên quan đến giáo dục, y tế, nghệ thuật, tâm linh. Các ngành nghề như giáo viên, bác sĩ, nhà trị liệu, nhà tâm lý học, nhà hoạt động xã hội.</p>
+            <p><span class="section-header">Tình cảm & Mối quan hệ:</span> Bạn là người bạn đời nhân từ, bao dung và luôn sẵn lòng giúp đỡ đối phương. Bạn cần một người có thể cùng bạn chia sẻ những lý tưởng cao cả.</p>
+        `,
+        destiny: `
+            <p><span class="section-header">Điểm mạnh:</span> Sứ mệnh của bạn là trở thành một người thầy, một bậc thầy chữa lành. Bạn có khả năng kết nối với người khác ở một cấp độ sâu sắc và giúp họ vượt qua những khó khăn.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể trở nên quá tập trung vào việc giúp đỡ người khác mà bỏ quên nhu cầu của bản thân.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy chăm sóc bản thân. Nhận ra rằng bạn chỉ có thể giúp đỡ người khác tốt nhất khi bạn cũng đang ở trạng thái tốt nhất.</p>
+            <p><span class="section-header">Sự nghiệp:</span> Phù hợp với vai trò lãnh đạo trong các tổ chức xã hội, từ thiện, giáo dục, y tế.</p>
+            <p><span class="section-header">Mối quan hệ:</span> Bạn luôn tìm kiếm sự ổn định và an toàn. Bạn là người bạn đời tận tâm và luôn sẵn lòng giúp đỡ đối phương.</p>
+        `,
+        soulUrge: `
+            <p><span class="section-header">Điểm mạnh:</span> Khao khát sâu thẳm của bạn là được cống hiến hết mình cho người khác và lan tỏa tình yêu thương. Bạn tìm thấy ý nghĩa trong việc giúp đỡ và chữa lành những tổn thương.</p>
+            <p><span class="section-header">Thách thức:</span> Bạn có thể cảm thấy lạc lõng hoặc không được mọi người hiểu và chấp nhận.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Tìm kiếm một cộng đồng hoặc những người cùng chí hướng. Chia sẻ ý tưởng của mình với họ để nhận được sự hỗ trợ và thấu hiểu.</p>
+        `,
+        personality: `
+            <p><span class="section-header">Điểm mạnh:</span> Bạn thể hiện sự từ bi, dịu dàng và một sức hút đặc biệt. Mọi người cảm thấy được an ủi và tin tưởng khi ở bên bạn.</p>
+            <p><span class="section-header">Thách thức:</span> Vẻ ngoài quá hiền lành có thể khiến bạn trở thành mục tiêu của những người muốn lợi dụng.</p>
+            <p><span class="section-header">Lời khuyên phát triển:</span> Hãy học cách đặt ra ranh giới và bảo vệ bản thân. Vị tha là tốt, nhưng sự khôn ngoan là cần thiết.</p>
+        `
+    }
+};
+
+const birthdayMeanings = {
+    '1': 'Bạn có năng khiếu lãnh đạo và khởi xướng. Bạn luôn muốn đi đầu và khám phá những điều mới.',
+    '2': 'Bạn có khả năng hòa giải và làm việc nhóm tốt. Bạn luôn là cầu nối giữa mọi người.',
+    '3': 'Bạn có tài năng giao tiếp và sáng tạo. Bạn có thể truyền cảm hứng cho người khác bằng lời nói.',
+    '4': 'Bạn có khả năng tổ chức và làm việc có kỷ luật. Bạn luôn xây dựng mọi thứ một cách chắc chắn.',
+    '5': 'Bạn có sự linh hoạt và khả năng thích ứng cao. Bạn dễ dàng thích nghi với mọi thay đổi.',
+    '6': 'Bạn có tài năng nuôi dưỡng và chăm sóc người khác. Bạn thích được giúp đỡ và bảo vệ người thân yêu.',
+    '7': 'Bạn có trực giác và khả năng phân tích tốt. Bạn luôn tìm kiếm sự thật và chiều sâu.',
+    '8': 'Bạn có năng lực kinh doanh và quản lý. Bạn giỏi trong việc biến ý tưởng thành lợi nhuận.',
+    '9': 'Bạn có sự nhân ái và khả năng truyền cảm hứng. Bạn có thể là người thầy của nhiều người.'
+};
+
+const maturityMeanings = {
+    '1': 'Mục tiêu của bạn là trở thành một nhà lãnh đạo có tầm ảnh hưởng, kết hợp giữa khả năng tiên phong và lòng vị tha.',
+    '2': 'Bạn sẽ trưởng thành hơn khi học cách sử dụng sự nhạy cảm của mình để tạo ra hòa bình và kết nối mọi người.',
+    '3': 'Bạn sẽ đạt được sự trưởng thành khi khám phá hết tiềm năng sáng tạo của mình và truyền cảm hứng cho người khác.',
+    '4': 'Bạn sẽ trưởng thành hơn khi xây dựng được một cuộc sống ổn định và trở thành một nền tảng vững chắc cho mọi người.',
+    '5': 'Bạn sẽ trưởng thành hơn khi học cách cân bằng giữa tự do và trách nhiệm, sử dụng sự linh hoạt để đạt được mục tiêu lớn.',
+    '6': 'Sự trưởng thành của bạn gắn liền với việc chăm sóc và phục vụ gia đình, cộng đồng.',
+    '7': 'Bạn sẽ trưởng thành hơn khi tìm được sự thật và hiểu biết sâu sắc về cuộc sống, sử dụng trí tuệ đó để giúp đỡ người khác.',
+    '8': 'Bạn sẽ đạt được sự trưởng thành khi làm chủ được quyền lực và thành công về mặt tài chính, sử dụng nó một cách có đạo đức.',
+    '9': 'Bạn sẽ trưởng thành hơn khi sống một cuộc đời vì lý tưởng cao cả, cống hiến hết mình cho nhân loại.',
+    '11': 'Bạn sẽ trưởng thành khi nhận ra và sử dụng được khả năng trực giác mạnh mẽ của mình để khai sáng và dẫn dắt người khác.',
+    '22': 'Bạn sẽ trưởng thành khi biến những ước mơ lớn của mình thành hiện thực, để lại một di sản vĩ đại cho thế giới.'
+};
+
+const attitudeMeanings = {
+    '1': 'Bạn tiếp cận cuộc sống với thái độ độc lập, tự chủ và đầy nghị lực. Bạn thích tự mình kiểm soát và đưa ra quyết định.',
+    '2': 'Bạn có một thái độ hòa nhã, lịch thiệp và luôn tìm cách tránh xung đột. Bạn coi trọng sự hợp tác và sự kết nối.',
+    '3': 'Bạn có một thái độ lạc quan, vui vẻ và sáng tạo. Bạn luôn nhìn thấy mặt tích cực của vấn đề và truyền năng lượng đó cho người khác.',
+    '4': 'Bạn tiếp cận mọi việc một cách có hệ thống, cẩn thận và thực tế. Bạn là người đáng tin cậy và luôn làm theo quy tắc.',
+    '5': 'Bạn có một thái độ cởi mở, tò mò và yêu thích sự thay đổi. Bạn luôn sẵn sàng thử những điều mới và thích nghi nhanh chóng.',
+    '6': 'Bạn có thái độ trách nhiệm và chu đáo. Bạn luôn đặt lợi ích của người khác lên trên và sẵn sàng giúp đỡ.',
+    '7': 'Bạn có một thái độ trầm tư, kín đáo và thích phân tích. Bạn thường quan sát và suy ngẫm trước khi đưa ra ý kiến.',
+    '8': 'Bạn có thái độ quyết đoán, tham vọng và đầy mục tiêu. Bạn luôn tìm kiếm những cơ hội để đạt được thành công.',
+    '9': 'Bạn có thái độ vị tha, bao dung và luôn đặt lợi ích của cộng đồng lên hàng đầu. Bạn sống có lý tưởng và lòng nhân ái.'
+};
+
+const healthMeanings = {
+    '1': 'Năng lượng mạnh mẽ nhưng dễ bị căng thẳng do áp lực tự đặt ra.',
+    '2': 'Nhạy cảm, dễ bị ảnh hưởng bởi môi trường xung quanh, có thể gặp vấn đề về tiêu hóa.',
+    '3': 'Năng lượng dồi dào nhưng dễ bị cạn kiệt do hoạt động quá mức.',
+    '4': 'Sức khỏe ổn định nhưng cần chú ý đến xương khớp và cơ bắp do tính chất công việc cứng nhắc.',
+    '5': 'Năng lượng thất thường, dễ bị mất ngủ hoặc lo lắng do lối sống thiếu ổn định.',
+    '6': 'Dễ bị căng thẳng liên quan đến trách nhiệm và sự lo lắng cho người khác.',
+    '7': 'Nội tâm sâu sắc nhưng dễ bị trầm cảm hoặc lo âu. Cần thời gian nghỉ ngơi để phục hồi tinh thần.',
+    '8': 'Sức khỏe tốt nhưng dễ bị căng thẳng do áp lực công việc, có thể gặp vấn đề về tim mạch hoặc huyết áp.',
+    '9': 'Dễ bị kiệt sức do làm việc quá sức vì người khác. Cần học cách cân bằng và nghỉ ngơi.'
+};
+
+const colorCompatibility = {
+    '1': 'Đỏ, Cam, Vàng, Đen, Xanh dương, Trắng, Bạc',
+    '2': 'Trắng, Bạc, Vàng, Đen, Xanh dương',
+    '3': 'Đen, Xanh dương, Vàng, Nâu, Xanh lá cây',
+    '4': 'Vàng, Nâu, Xanh dương, Đen, Trắng, Bạc',
+    '5': 'Xanh lá cây, Đỏ, Hồng, Tím, Vàng, Nâu',
+    '6': 'Đỏ, Hồng, Tím, Trắng, Bạc',
+    '7': 'Trắng, Bạc, Vàng, Nâu, Xanh lá cây',
+    '8': 'Vàng, Nâu, Trắng, Bạc',
+    '9': 'Đỏ, Hồng, Tím, Xanh lá cây'
+};
+
+const numberCompatibility = {
+    '1': 'Tương hợp: 1, 5, 7.  Tương khắc: 4, 6, 8.',
+    '2': 'Tương hợp: 2, 4, 6.  Tương khắc: 1, 8, 9.',
+    '3': 'Tương hợp: 3, 6, 9.  Tương khắc: 2, 5, 7.',
+    '4': 'Tương hợp: 4, 7, 8.  Tương khắc: 1, 3, 5.',
+    '5': 'Tương hợp: 1, 5, 7.  Tương khắc: 4, 6, 8.',
+    '6': 'Tương hợp: 3, 6, 9.  Tương khắc: 1, 5, 7.',
+    '7': 'Tương hợp: 1, 5, 7.  Tương khắc: 2, 3, 6.',
+    '8': 'Tương hợp: 4, 8, 9.  Tương khắc: 1, 2, 5.',
+    '9': 'Tương hợp: 3, 6, 9.  Tương khắc: 1, 2, 8.'
+};
+
+$(document).ready(function() {
+    $('#calculateBtn').click(function() {
+        const fullName = $('#fullName').val();
+        const dob = $('#dob').val();
+
+        if (!fullName || !dob) {
+            alert('Vui lòng nhập đầy đủ thông tin!');
+            return;
+        }
+
+        // -------------------------------------------------------------
+        // Tính toán các chỉ số
+        // -------------------------------------------------------------
+        const lifePath = calculateLifePath(dob);
+        const destiny = calculateDestiny(fullName);
+        const soulUrge = calculateSoulUrge(fullName);
+        const personality = calculatePersonality(fullName);
+        const birthdayNumber = calculateBirthdayNumber(dob);
+        const maturityNumber = calculateMaturity(lifePath, destiny);
+        const attitudeNumber = calculateAttitude(dob);
+        const repeatedNumbers = calculateRepeatedNumbers(fullName, dob);
+
+        // Hiển thị kết quả lên giao diện
+        $('#lifePathNumber').text(lifePath);
+        $('#lifePathInterpretation').html(meanings[lifePath]?.lifePath || 'Không có giải thích.');
+        
+        $('#destinyNumber').text(destiny);
+        $('#destinyInterpretation').html(meanings[destiny]?.destiny || 'Không có giải thích.');
+        
+        $('#soulUrgeNumber').text(soulUrge);
+        $('#soulUrgeInterpretation').html(meanings[soulUrge]?.soulUrge || 'Không có giải thích.');
+        
+        $('#personalityNumber').text(personality);
+        $('#personalityInterpretation').html(meanings[personality]?.personality || 'Không có giải thích.');
+        
+        $('#birthdayNumber').text(birthdayNumber);
+        $('#birthdayInterpretation').html(birthdayMeanings[birthdayNumber] || 'Không có giải thích.');
+        
+        $('#maturityNumber').text(maturityNumber);
+        $('#maturityInterpretation').html(maturityMeanings[maturityNumber] || 'Không có giải thích.');
+
+        $('#attitudeNumber').text(attitudeNumber);
+        $('#attitudeInterpretation').html(attitudeMeanings[attitudeNumber] || 'Không có giải thích.');
+
+        $('#healthInterpretation').html(healthMeanings[lifePath] || 'Không có giải thích.');
+
+        $('#colorCompatibility').text(colorCompatibility[lifePath] || 'Không có thông tin.');
+        $('#compatibilityInterpretation').html(numberCompatibility[lifePath] || 'Không có thông tin.');
+        
+        $('#repeatedNumbers').text(repeatedNumbers || 'Không có chỉ số lặp.');
+        $('#repeatedInterpretation').text(repeatedNumbers ? 'Sự lặp lại của các con số này thể hiện một năng lượng mạnh mẽ và bẩm sinh trong tính cách của bạn.' : '');
+
+        $('#resultSection').slideDown();
+    });
+});
+</script>
+
+</body>
+</html>
