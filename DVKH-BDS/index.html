@@ -1,0 +1,1437 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Đọc Vị Khách Hàng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: một cột làm việc. Form nhập, hồ sơ tóm tắt, rồi 7 tab chi tiết. */
+:root{
+  --bg:#F2F6F6; --surface:#FFFFFF; --surface-2:#E6EEEE; --fg:#10262A; --muted:#4A6165; --line:#CFDADB;
+  --accent:#0A6A62; --accent-ink:#FFFFFF; --accent-soft:#D4ECE8;
+  --brass:#8F6210; --brass-soft:#F3E7CC;
+  --good:#1B7A3E; --good-soft:#DDF1E3; --warn:#9A5B00; --warn-soft:#FBEBCB; --bad:#B3261E; --bad-soft:#FADAD6;
+  --font-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1A1C; --surface:#132629; --surface-2:#1B3236; --fg:#E3EEED; --muted:#9BB4B2; --line:#27444A;
+  --accent:#4FC1B4; --accent-ink:#052321; --accent-soft:#173E3E;
+  --brass:#E2B65E; --brass-soft:#3A3014;
+  --good:#63D890; --good-soft:#16361F; --warn:#F2B955; --warn-soft:#3A2D10; --bad:#FF8F85; --bad-soft:#431C19;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1A1C; --surface:#132629; --surface-2:#1B3236; --fg:#E3EEED; --muted:#9BB4B2; --line:#27444A;
+  --accent:#4FC1B4; --accent-ink:#052321; --accent-soft:#173E3E;
+  --brass:#E2B65E; --brass-soft:#3A3014;
+  --good:#63D890; --good-soft:#16361F; --warn:#F2B955; --warn-soft:#3A2D10; --bad:#FF8F85; --bad-soft:#431C19;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.15}
+h2{font-size:1.15rem}
+h3{font-size:1rem}
+h4{font-size:.9rem}
+p{margin:0}
+ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+header.top{display:flex;flex-direction:column;gap:6px}
+header.top p{max-width:64ch;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+form.input{display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;min-width:0}
+.field input:focus-visible,.field select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.partner{border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+details.partner summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--accent)}
+details.partner .row{margin-top:12px}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:0 20px;min-height:44px;cursor:pointer;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.sample-note{margin-top:12px;font-size:.82rem;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 12px}
+.err{margin-top:12px;font-size:.85rem;color:var(--bad);background:var(--bad-soft);border-radius:8px;padding:8px 12px}
+
+.profile{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.lp-badge{width:104px;height:104px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.lp-badge b{font-family:var(--font-display);font-size:2.8rem;line-height:1;color:var(--accent)}
+.lp-badge span{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px}
+.profile-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.profile-main h2{font-size:1.45rem;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;flex-direction:column;background:var(--surface-2);border-radius:8px;padding:6px 10px;min-width:0}
+.chip small{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.chip strong{font-size:.92rem;font-weight:600}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin;margin-top:16px}
+.tab{font:inherit;font-weight:600;font-size:.9rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:20px;padding-top:18px}
+.panel[hidden]{display:none}
+.sec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sec>h3{font-size:1.05rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.block.do h3{color:var(--good)} .block.dont h3{color:var(--bad)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.info{background:var(--accent-soft);color:var(--accent)}
+.tile .tag,.sec .tag,.block .tag{align-self:flex-start}
+.quote{border-left:3px solid var(--brass);background:var(--brass-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-style:italic}
+.lead{font-size:1.02rem;max-width:70ch}
+.tile{background:var(--surface-2);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+
+.signals{display:flex;flex-direction:column;gap:8px}
+.signal{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--surface-2);border-radius:8px;padding:10px 12px}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.num{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
+.num .n{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--brass);line-height:1;text-align:center;padding-top:2px}
+.num .n small{display:block;font-family:var(--font-body);font-size:.6rem;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.num h3{font-size:.92rem;margin-bottom:4px}
+.num p{font-size:.86rem;color:var(--muted)}
+.num ul{font-size:.86rem;margin-top:4px}
+.num .lbl{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:6px;display:block}
+.num .lbl.g{color:var(--good)} .num .lbl.b{color:var(--bad)}
+
+.lo{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+.lo div{width:64px;height:64px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:.7rem}
+.lo div b{font-family:var(--font-display);font-size:1.3rem;color:var(--muted)}
+.lo div.has{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lo div.has b{color:var(--accent)}
+.lo div.miss{border-style:dashed}
+.lo-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;background:var(--surface-2);border-radius:999px;padding:4px 11px 4px 5px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.55);display:inline-block}
+
+.compass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:480px}
+.dir{border-radius:8px;padding:9px 6px;text-align:center;font-size:.78rem;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}
+.dir b{font-size:.88rem;color:var(--fg)}
+.dir.good{background:var(--good-soft);border-color:var(--good)}
+.dir.good span{color:var(--good);font-weight:600}
+.dir.bad{background:var(--bad-soft)}
+.dir.bad span{color:var(--bad);font-weight:600}
+.dir.center{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;font-size:.82rem}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.nw{white-space:nowrap}
+td.y{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:var(--accent-soft)}
+
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.obj .tile h4{color:var(--bad)}
+.obj .tile .ans{color:var(--fg)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+
+.checker{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.checker .field{width:200px}
+.checker-out{margin-top:6px}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copybox{width:100%;min-height:160px;font:inherit;font-size:.85rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+footer{font-size:.78rem;color:var(--muted);max-width:78ch}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+
+details.more{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+details.more summary{cursor:pointer;font-weight:600;font-size:.85rem;color:var(--accent)}
+details.more[open] summary{margin-bottom:8px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.chips .chip{min-width:84px}
+.ltrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ltrow>b{min-width:72px}
+.ltcells{display:inline-flex;flex-wrap:wrap;gap:4px}
+.ltr{display:inline-flex;align-items:baseline;gap:1px;min-width:28px;justify-content:center;padding:3px 6px;border-radius:6px;background:var(--surface-2);font-weight:600;font-size:.85rem}
+.ltr.v{background:var(--accent-soft);color:var(--accent)}
+.ltr sub{font-size:.62rem;color:var(--muted);font-weight:500}
+.steps{list-style:none;padding:0;margin:0;counter-reset:st;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.steps li>div{min-width:0}
+.grid2>.tile:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:721px){.tabs{flex-wrap:wrap;overflow-x:visible}}
+@media (max-width:720px){
+  .row{grid-template-columns:1fr 1fr}
+  .row .field.name{grid-column:1/-1}
+  .profile{grid-template-columns:1fr;justify-items:start}
+  .grid2,.obj{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Công cụ cho môi giới bất động sản</span>
+    <h1>Đọc Vị Khách Hàng</h1>
+    <p>Nhập tên và ngày sinh để có hồ sơ khách gồm thần số học, biểu đồ ngày sinh, chu kỳ theo tháng, cung hoàng đạo, con giáp, mệnh, hướng nhà Bát Trạch, năm nên mua, kèm kịch bản tư vấn cho từng kiểu khách. Có thêm ô đối chiếu khi khách mua cùng vợ, chồng hoặc người thân.</p>
+  </header>
+
+  <section class="card" aria-label="Thông tin khách">
+    <form class="input" id="f" autocomplete="off">
+      <div class="row">
+        <div class="field name"><label for="in-name">Họ và tên khách</label><input id="in-name" type="text" placeholder="Ví dụ: Nguyễn Văn A" required></div>
+        <div class="field"><label for="in-dob">Ngày sinh (dương lịch)</label><input id="in-dob" type="date" min="1900-01-01" required></div>
+        <div class="field"><label for="in-sex">Giới tính (để tính cung phi)</label>
+          <select id="in-sex"><option value="">Chưa rõ</option><option value="f">Nữ</option><option value="m">Nam</option></select></div>
+      </div>
+      <details class="partner" id="partner">
+        <summary>Thêm người đi cùng (vợ, chồng, người đứng tên chung)</summary>
+        <div class="row">
+          <div class="field name"><label for="in-name2">Họ và tên</label><input id="in-name2" type="text" placeholder="Ví dụ: Nguyễn Thị B"></div>
+          <div class="field"><label for="in-dob2">Ngày sinh (dương lịch)</label><input id="in-dob2" type="date" min="1900-01-01"></div>
+          <div class="field"><label for="in-sex2">Giới tính</label>
+            <select id="in-sex2"><option value="">Chưa rõ</option><option value="f">Nữ</option><option value="m">Nam</option></select></div>
+        </div>
+      </details>
+      <details class="partner" id="brokerbox">
+        <summary>Thông tin của anh/chị (môi giới) để xem mức hợp nhịp với khách</summary>
+        <div class="row">
+          <div class="field name"><label for="in-name3">Họ và tên của anh/chị</label><input id="in-name3" type="text" placeholder="Ví dụ: Nguyễn Văn C"></div>
+          <div class="field"><label for="in-dob3">Ngày sinh (dương lịch)</label><input id="in-dob3" type="date" min="1900-01-01"></div>
+        </div>
+      </details>
+      <button class="btn" type="submit">Xem hồ sơ</button>
+    </form>
+    <div id="msg"></div>
+  </section>
+
+  <section id="out" class="card" aria-live="polite"></section>
+
+  <footer>
+    Thông tin được tính ngay trên trình duyệt của anh/chị và không được lưu lại. Thần số học, tử vi và phong thủy là kiến thức tham khảo về văn hóa và tâm lý, không thay cho việc hỏi trực tiếp về ngân sách, mục đích mua và nhu cầu của gia đình. Hãy đối xử công bằng với mọi khách, dù họ tin hay không tin các yếu tố này. Năm âm lịch được tính từ mùng 1 Tết. Bảng hướng Bát Trạch đối chiếu từ hai nguồn tiếng Việt và khớp nhau ở phần Tuyệt Mệnh.
+  </footer>
+</div>
+
+<script>
+/* ---------- Lịch âm (thuật toán Hồ Ngọc Đức, múi giờ UTC+7) ---------- */
+function INT(d){return Math.floor(d);}
+function jdFromDate(dd,mm,yy){
+  var a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;
+  var jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;
+  if(jd<2299161)jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083;
+  return jd;
+}
+function newMoon(k){
+  var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+  var Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+  Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+  var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+  var Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+  var F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+  var C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);
+  C1-=0.4068*Math.sin(Mpr*dr);C1+=0.0161*Math.sin(dr*2*Mpr);C1-=0.0004*Math.sin(dr*3*Mpr);
+  C1+=0.0104*Math.sin(dr*2*F);C1-=0.0051*Math.sin(dr*(M+Mpr));
+  C1-=0.0074*Math.sin(dr*(M-Mpr));C1+=0.0004*Math.sin(dr*(2*F+M));
+  C1-=0.0004*Math.sin(dr*(2*F-M));C1-=0.0006*Math.sin(dr*(2*F+Mpr));
+  C1+=0.0010*Math.sin(dr*(2*F-Mpr));C1+=0.0005*Math.sin(dr*(2*Mpr+M));
+  var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+  return Jd1+C1-dt;
+}
+function sunLongitude(jdn){
+  var T=(jdn-2451545.0)/36525,T2=T*T,dr=Math.PI/180;
+  var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+  var L0=280.46645+36000.76983*T+0.0003032*T2;
+  var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);
+  DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);
+  var L=(L0+DL)*dr;
+  return L-Math.PI*2*INT(L/(Math.PI*2));
+}
+function sunSector(day,tz){return INT(sunLongitude(day-0.5-tz/24)/Math.PI*6);}
+function newMoonDay(k,tz){return INT(newMoon(k)+0.5+tz/24);}
+function lunarMonth11(yy,tz){
+  var off=jdFromDate(31,12,yy)-2415021,k=INT(off/29.530588853);
+  var nm=newMoonDay(k,tz);
+  if(sunSector(nm,tz)>=9)nm=newMoonDay(k-1,tz);
+  return nm;
+}
+function leapOffset(a11,tz){
+  var k=INT((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sunSector(newMoonDay(k+i,tz),tz);
+  do{last=arc;i++;arc=sunSector(newMoonDay(k+i,tz),tz);}while(arc!=last&&i<14);
+  return i-1;
+}
+function solarToLunar(dd,mm,yy,tz){
+  tz=tz||7;
+  var dayNumber=jdFromDate(dd,mm,yy),k=INT((dayNumber-2415021.076998695)/29.530588853);
+  var monthStart=newMoonDay(k+1,tz);
+  if(monthStart>dayNumber)monthStart=newMoonDay(k,tz);
+  var a11=lunarMonth11(yy,tz),b11=a11,ly;
+  if(a11>=monthStart){ly=yy;a11=lunarMonth11(yy-1,tz);}else{ly=yy+1;b11=lunarMonth11(yy+1,tz);}
+  var ld=dayNumber-monthStart+1,diff=INT((monthStart-a11)/29),leap=0,lm=diff+11;
+  if(b11-a11>365){var lo=leapOffset(a11,tz);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1;}}
+  if(lm>12)lm-=12;
+  if(lm>=11&&diff<4)ly-=1;
+  return [ld,lm,ly,leap];
+}
+
+
+/* ---------- Dữ liệu: Can Chi, ngũ hành ---------- */
+var CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+var CAN_H=['Mộc','Mộc','Hỏa','Hỏa','Thổ','Thổ','Kim','Kim','Thủy','Thủy'];
+var CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+var TAM_HOP=[['Thân','Tý','Thìn'],['Tỵ','Dậu','Sửu'],['Dần','Ngọ','Tuất'],['Hợi','Mão','Mùi']];
+var TAM_TAI=[[['Thân','Tý','Thìn'],['Dần','Mão','Thìn']],[['Tỵ','Dậu','Sửu'],['Hợi','Tý','Sửu']],[['Dần','Ngọ','Tuất'],['Thân','Dậu','Tuất']],[['Hợi','Mão','Mùi'],['Tỵ','Ngọ','Mùi']]];
+var LUC_HOP=[['Tý','Sửu'],['Dần','Hợi'],['Mão','Tuất'],['Thìn','Dậu'],['Tỵ','Thân'],['Ngọ','Mùi']];
+var LUC_XUNG=[['Tý','Ngọ'],['Sửu','Mùi'],['Dần','Thân'],['Mão','Dậu'],['Thìn','Tuất'],['Tỵ','Hợi']];
+var LUC_HAI=[['Tý','Mùi'],['Sửu','Ngọ'],['Dần','Tỵ'],['Mão','Thìn'],['Thân','Hợi'],['Dậu','Tuất']];
+var NAP=[['Hải Trung Kim','Kim','vàng dưới đáy biển'],['Lư Trung Hỏa','Hỏa','lửa trong lò'],['Đại Lâm Mộc','Mộc','cây rừng lớn'],['Lộ Bàng Thổ','Thổ','đất ven đường'],['Kiếm Phong Kim','Kim','vàng mũi kiếm'],['Sơn Đầu Hỏa','Hỏa','lửa đầu núi'],['Giản Hạ Thủy','Thủy','nước dưới khe'],['Thành Đầu Thổ','Thổ','đất trên thành'],['Bạch Lạp Kim','Kim','vàng chân đèn'],['Dương Liễu Mộc','Mộc','cây dương liễu'],['Tuyền Trung Thủy','Thủy','nước giữa suối'],['Ốc Thượng Thổ','Thổ','đất trên mái nhà'],['Tích Lịch Hỏa','Hỏa','lửa sấm sét'],['Tùng Bách Mộc','Mộc','cây tùng bách'],['Trường Lưu Thủy','Thủy','dòng nước chảy dài'],['Sa Trung Kim','Kim','vàng trong cát'],['Sơn Hạ Hỏa','Hỏa','lửa chân núi'],['Bình Địa Mộc','Mộc','cây đồng bằng'],['Bích Thượng Thổ','Thổ','đất trên vách'],['Kim Bạch Kim','Kim','vàng bạc dát mỏng'],['Phúc Đăng Hỏa','Hỏa','lửa đèn lớn'],['Thiên Hà Thủy','Thủy','nước sông trời'],['Đại Trạch Thổ','Thổ','đất vùng đầm lớn'],['Thoa Xuyến Kim','Kim','vàng trang sức'],['Tang Đố Mộc','Mộc','gỗ cây dâu'],['Đại Khê Thủy','Thủy','nước khe lớn'],['Sa Trung Thổ','Thổ','đất trong cát'],['Thiên Thượng Hỏa','Hỏa','lửa trên trời'],['Thạch Lựu Mộc','Mộc','cây thạch lựu'],['Đại Hải Thủy','Thủy','nước biển lớn']];
+var SINH={'Kim':'Thủy','Thủy':'Mộc','Mộc':'Hỏa','Hỏa':'Thổ','Thổ':'Kim'};
+var KHAC={'Kim':'Mộc','Mộc':'Thổ','Thổ':'Thủy','Thủy':'Hỏa','Hỏa':'Kim'};
+
+var HANH={
+ 'Kim':{hop:[['Trắng','#FFFFFF'],['Xám','#9AA0A6'],['Bạc','#C8CCD0']],sinh:[['Vàng','#E8B923'],['Nâu đất','#8B5E3C']],ky:[['Đỏ','#D32F2F'],['Hồng','#F06292'],['Cam','#EF6C00']],
+  huong:'Tây, Tây Bắc (Kim); Tây Nam, Đông Bắc (Thổ sinh Kim)',dang:'mái vòm, đường cong, mặt bằng tròn hoặc bầu',
+  tc:'Quyết đoán, nguyên tắc, trọng chữ tín, đôi lúc cứng nhắc. Thích rõ ràng, ghét nói vòng.',
+  vl:'Kim loại, đá, kính, tông trắng xám',cq:'Sân gọn, đá cuội, ít cây rậm',so:['4, 9','5, 10','2, 7'],
+  mo:'Kim sinh Thủy, Thổ sinh Kim, Kim khắc Mộc, Hỏa khắc Kim'},
+ 'Mộc':{hop:[['Xanh lá','#2E9B4F']],sinh:[['Xanh dương','#1E6FD9'],['Đen','#1A1A1A']],ky:[['Trắng','#FFFFFF'],['Xám','#9AA0A6'],['Bạc','#C8CCD0']],
+  huong:'Đông, Đông Nam (Mộc); Bắc (Thủy sinh Mộc)',dang:'dáng cao, dài, nhiều cây xanh và vật liệu gỗ',
+  tc:'Nhân hậu, sáng tạo, thích phát triển, hay lo xa. Thích nơi có sự sống.',
+  vl:'Gỗ, mây tre, vải tự nhiên',cq:'Nhiều cây xanh, vườn, giàn leo',so:['3, 8','1, 6','4, 9'],
+  mo:'Thủy sinh Mộc, Mộc sinh Hỏa, Mộc khắc Thổ, Kim khắc Mộc'},
+ 'Thủy':{hop:[['Xanh dương','#1E6FD9'],['Đen','#1A1A1A']],sinh:[['Trắng','#FFFFFF'],['Bạc','#C8CCD0']],ky:[['Vàng','#E8B923'],['Nâu đất','#8B5E3C']],
+  huong:'Bắc (Thủy); Tây, Tây Bắc (Kim sinh Thủy)',dang:'đường nét uốn lượn, mặt nước, không gian mở',
+  tc:'Linh hoạt, thông minh, thích khám phá, dễ thay đổi ý. Thích tự do đi lại.',
+  vl:'Kính, gương, bề mặt bóng, tông xanh đen',cq:'Hồ cá, nước chảy, đài phun nước nhỏ',so:['1, 6','4, 9','5, 10'],
+  mo:'Kim sinh Thủy, Thủy sinh Mộc, Thủy khắc Hỏa, Thổ khắc Thủy'},
+ 'Hỏa':{hop:[['Đỏ','#D32F2F'],['Hồng','#F06292'],['Cam','#EF6C00'],['Tím','#7B1FA2']],sinh:[['Xanh lá','#2E9B4F']],ky:[['Xanh dương','#1E6FD9'],['Đen','#1A1A1A']],
+  huong:'Nam (Hỏa); Đông, Đông Nam (Mộc sinh Hỏa)',dang:'mái nhọn, góc cạnh, nhiều ánh sáng',
+  tc:'Nhiệt huyết, giao tiếp tốt, nóng và nhanh. Thích nơi có năng lượng, nhiều ánh sáng.',
+  vl:'Gạch đỏ, sơn ấm, ánh sáng nhân tạo',cq:'Nhiều nắng, đèn sân vườn, hoa màu ấm',so:['2, 7','3, 8','1, 6'],
+  mo:'Mộc sinh Hỏa, Hỏa sinh Thổ, Hỏa khắc Kim, Thủy khắc Hỏa'},
+ 'Thổ':{hop:[['Vàng','#E8B923'],['Nâu đất','#8B5E3C']],sinh:[['Đỏ','#D32F2F'],['Hồng','#F06292'],['Cam','#EF6C00']],ky:[['Xanh lá','#2E9B4F']],
+  huong:'Tây Nam, Đông Bắc (Thổ); Nam (Hỏa sinh Thổ)',dang:'khối vuông vức, thấp, vững chắc',
+  tc:'Chân thật, kiên nhẫn, đáng tin, ngại thay đổi. Thích sự vững chãi.',
+  vl:'Gạch, gốm, đá tự nhiên, tông vàng nâu',cq:'Sân phẳng, đá, bồn hoa thấp',so:['5, 10','2, 7','3, 8'],
+  mo:'Hỏa sinh Thổ, Thổ sinh Kim, Thổ khắc Thủy, Mộc khắc Thổ'}
+};
+var HADO={1:'Thủy',6:'Thủy',2:'Hỏa',7:'Hỏa',3:'Mộc',8:'Mộc',4:'Kim',9:'Kim',5:'Thổ',0:'Thổ'};
+var DIR_H={'Bắc':'Thủy','Nam':'Hỏa','Đông':'Mộc','Đông Nam':'Mộc','Tây':'Kim','Tây Bắc':'Kim','Tây Nam':'Thổ','Đông Bắc':'Thổ'};
+var DIRS=['Đông','Tây','Nam','Bắc','Đông Bắc','Đông Nam','Tây Bắc','Tây Nam'];
+
+/* Bảng Bát Trạch: đối chiếu phongthuyrongxanh.vn và baodautu.vn */
+var CUNG={
+ 1:{n:'Khảm',h:'Thủy',g:'Đông',d:{'Sinh Khí':'Đông Nam','Thiên Y':'Đông','Diên Niên':'Nam','Phục Vị':'Bắc','Tuyệt Mệnh':'Tây Nam','Ngũ Quỷ':'Đông Bắc','Lục Sát':'Tây Bắc','Họa Hại':'Tây'}},
+ 2:{n:'Khôn',h:'Thổ',g:'Tây',d:{'Sinh Khí':'Đông Bắc','Thiên Y':'Tây','Diên Niên':'Tây Bắc','Phục Vị':'Tây Nam','Tuyệt Mệnh':'Bắc','Ngũ Quỷ':'Đông Nam','Lục Sát':'Nam','Họa Hại':'Đông'}},
+ 3:{n:'Chấn',h:'Mộc',g:'Đông',d:{'Sinh Khí':'Nam','Thiên Y':'Bắc','Diên Niên':'Đông Nam','Phục Vị':'Đông','Tuyệt Mệnh':'Tây','Ngũ Quỷ':'Tây Bắc','Lục Sát':'Đông Bắc','Họa Hại':'Tây Nam'}},
+ 4:{n:'Tốn',h:'Mộc',g:'Đông',d:{'Sinh Khí':'Bắc','Thiên Y':'Nam','Diên Niên':'Đông','Phục Vị':'Đông Nam','Tuyệt Mệnh':'Đông Bắc','Ngũ Quỷ':'Tây Nam','Lục Sát':'Tây','Họa Hại':'Tây Bắc'}},
+ 6:{n:'Càn',h:'Kim',g:'Tây',d:{'Sinh Khí':'Tây','Thiên Y':'Đông Bắc','Diên Niên':'Tây Nam','Phục Vị':'Tây Bắc','Tuyệt Mệnh':'Nam','Ngũ Quỷ':'Đông','Lục Sát':'Bắc','Họa Hại':'Đông Nam'}},
+ 7:{n:'Đoài',h:'Kim',g:'Tây',d:{'Sinh Khí':'Tây Bắc','Thiên Y':'Tây Nam','Diên Niên':'Đông Bắc','Phục Vị':'Tây','Tuyệt Mệnh':'Đông','Ngũ Quỷ':'Nam','Lục Sát':'Đông Nam','Họa Hại':'Bắc'}},
+ 8:{n:'Cấn',h:'Thổ',g:'Tây',d:{'Sinh Khí':'Tây Nam','Thiên Y':'Tây Bắc','Diên Niên':'Tây','Phục Vị':'Đông Bắc','Tuyệt Mệnh':'Đông Nam','Ngũ Quỷ':'Bắc','Lục Sát':'Đông','Họa Hại':'Nam'}},
+ 9:{n:'Ly',h:'Hỏa',g:'Đông',d:{'Sinh Khí':'Đông','Thiên Y':'Đông Nam','Diên Niên':'Bắc','Phục Vị':'Nam','Tuyệt Mệnh':'Tây Bắc','Ngũ Quỷ':'Tây','Lục Sát':'Tây Nam','Họa Hại':'Đông Bắc'}}
+};
+var STAR={
+ 'Sinh Khí':[1,'Tài lộc, phát triển, sức sống. Hợp đặt cửa chính, phòng khách.'],
+ 'Thiên Y':[1,'Sức khỏe, gặp quý nhân. Hợp đặt bếp, phòng ngủ.'],
+ 'Diên Niên':[1,'Bền vững, hòa thuận vợ chồng. Hợp phòng ngủ chính.'],
+ 'Phục Vị':[1,'Ổn định, bình yên. Hợp phòng làm việc, phòng thờ.'],
+ 'Tuyệt Mệnh':[0,'Hao tổn nặng nhất. Không đặt cửa chính, giường ngủ.'],
+ 'Ngũ Quỷ':[0,'Hao tài, thị phi. Tránh phòng ngủ, cửa chính.'],
+ 'Lục Sát':[0,'Bất hòa, kiện tụng. Tránh phòng ngủ.'],
+ 'Họa Hại':[0,'Phiền toái nhỏ, hao sức. Hạn chế đặt phòng chính.']
+};
+
+/* ---------- Dữ liệu: cung hoàng đạo ---------- */
+/* [tên, tháng bắt đầu, ngày bắt đầu, nguyên tố, nhóm, sao chủ, tính cách, cách tư vấn, thích, ghét] */
+var ZODIAC=[
+ ['Ma Kết',12,22,'Đất','Chủ đạo','Sao Thổ','thực tế, kỷ luật, tham vọng, nghĩ dài hạn','Đưa số liệu, pháp lý và kế hoạch dài hạn trước khi nói đến cảm xúc.','bất động sản giữ giá, pháp lý sạch, vị trí bền vững','hứa suông, thiếu số liệu'],
+ ['Bảo Bình',1,20,'Khí','Cố định','Thiên Vương','độc lập, sáng tạo, thích khác biệt','Nhấn vào thiết kế độc đáo, nhà thông minh, cộng đồng cư dân hiện đại.','thiết kế khác biệt, nhà thông minh, cộng đồng hiện đại','khuôn mẫu, bị kiểm soát'],
+ ['Song Ngư',2,19,'Nước','Biến đổi','Hải Vương','giàu cảm xúc, mơ mộng, vị tha','Kể câu chuyện về cuộc sống tại đó, nhưng nhớ nhắc nhẹ về khả năng tài chính thực tế.','không gian nghệ thuật, gần nước và cây, yên bình','ồn ào, thô cứng, áp lực tài chính'],
+ ['Bạch Dương',3,21,'Lửa','Chủ đạo','Sao Hỏa','nhanh, thẳng, dám làm','Đi thẳng vào vấn đề, làm gọn, tránh lê thê.','điểm nhấn nổi bật, vị trí sôi động, nhà mới','chờ đợi, thủ tục dài'],
+ ['Kim Ngưu',4,20,'Đất','Cố định','Sao Kim','kiên định, thích hưởng thụ và chất lượng thật','Cho khách sờ và cảm nhận vật liệu, hoàn thiện. Đừng giục, họ cần thời gian.','vật liệu tốt, tiện nghi, vườn, bếp rộng','thay đổi bất ngờ, hàng kém chất lượng'],
+ ['Song Tử',5,21,'Khí','Biến đổi','Sao Thủy','nhanh trí, tò mò, thích giao tiếp','Chuẩn bị 2 đến 3 phương án để so sánh và trả lời nhanh các câu hỏi phát sinh.','trung tâm, hạ tầng số, nhiều tiện ích gần','thông tin một chiều, trả lời chậm'],
+ ['Cự Giải',6,21,'Nước','Chủ đạo','Mặt Trăng','nhạy cảm, gắn bó, hay bảo vệ người thân','Nhấn vào sự an toàn, không gian gia đình và hàng xóm tốt.','nhà ấm cúng, khu an ninh, gần gia đình','lạnh lùng, vội vàng'],
+ ['Sư Tử',7,23,'Lửa','Cố định','Mặt Trời','tự hào, hào phóng, thích nổi bật','Tôn trọng, giới thiệu điểm nổi bật và vị thế của dự án trước.','lô góc, mặt tiền, sảnh sang, thương hiệu uy tín','bị coi thường, sản phẩm bình thường'],
+ ['Xử Nữ',8,23,'Đất','Biến đổi','Sao Thủy','tỉ mỉ, thực tế, chu đáo','Chuẩn bị kỹ, nói thật về nhược điểm. Họ sẽ tự phát hiện nếu bị giấu.','bố trí hợp lý, nhiều chỗ lưu trữ, sạch sẽ, tiện dụng','cẩu thả, thông tin sai'],
+ ['Thiên Bình',9,23,'Khí','Chủ đạo','Sao Kim','hài hòa, công bằng, có gu thẩm mỹ, hay phân vân','Thu hẹp còn 2 lựa chọn, giúp họ chốt nhẹ nhàng thay vì thêm lựa chọn.','kiến trúc cân đối, khu đẹp, hàng xóm tốt','xung đột, bị ép buộc'],
+ ['Bọ Cạp',10,23,'Nước','Cố định','Diêm Vương','sâu sắc, quyết liệt, kín đáo, hay đa nghi','Xây niềm tin bằng sự minh bạch và nhất quán. Đừng hứa quá mức.','riêng tư, an ninh, không gian kín đáo','bị lừa, thiếu minh bạch'],
+ ['Nhân Mã',11,22,'Lửa','Biến đổi','Sao Mộc','lạc quan, thích tự do và phiêu lưu','Nhấn vào không gian thoáng, view, giao thông thuận tiện và sự linh hoạt khi sử dụng.','view rộng, gần đường lớn, sân thượng, đất rộng','ràng buộc, nhà chật']
+];
+var CHI_D={
+ 'Tý':['Nhanh nhạy, khéo léo, biết tính toán','Hay lo, tính chi li','Cân nhắc kỹ chi phí, thích khu đủ tiện ích và dễ thanh khoản.'],
+ 'Sửu':['Chăm chỉ, đáng tin, bền bỉ','Bảo thủ, quyết chậm','Thích nhà chắc chắn, đất thật, ít vay mượn.'],
+ 'Dần':['Dũng cảm, thích dẫn dắt','Nóng, ngại bị chỉ đạo','Thích nhà rộng thoáng, quyết nhanh khi đã tin người tư vấn.'],
+ 'Mão':['Nhẹ nhàng, tinh tế, hòa nhã','Ngại xung đột, hay do dự','Thích không gian nhẹ nhàng, nhiều ánh sáng, yên bình.'],
+ 'Thìn':['Tự tin, nhiều ý tưởng, có tầm nhìn','Sĩ diện, thích được khen','Thích nhà có điểm nhấn, coi trọng thể diện và hàng xóm có địa vị.'],
+ 'Tỵ':['Sắc sảo, có chiều sâu, kín đáo','Đa nghi, ít bộc lộ','Nghiên cứu kỹ, quyết lặng lẽ, thích riêng tư.'],
+ 'Ngọ':['Năng động, nhiệt tình, ham tự do','Thiếu kiên nhẫn, dễ đổi hướng','Thích nơi sôi động, giao thông thuận, nhà dễ ra vào.'],
+ 'Mùi':['Hiền hòa, nghệ thuật, tử tế','Hay lo, phụ thuộc cảm xúc','Cần cảm giác ấm cúng, ưu tiên khu yên bình.'],
+ 'Thân':['Nhanh trí, linh hoạt, hài hước','Thiếu ổn định, dễ chán','Thích điều mới, nhà thiết kế thông minh, tiện ích hiện đại.'],
+ 'Dậu':['Chỉn chu, kỷ luật, có gu thẩm mỹ','Cầu toàn, hay soi','Chăm chút chi tiết, thích nhà gọn đẹp, giấy tờ chặt chẽ.'],
+ 'Tuất':['Trung thành, thẳng thắn, hay che chở','Hay lo, ban đầu nghi ngờ','Cần tin người tư vấn, thích khu an ninh và cộng đồng tốt.'],
+ 'Hợi':['Chân thành, hào phóng, thích hưởng thụ','Dễ cả tin, chi tiêu rộng','Thích nhà tiện nghi, phòng ăn rộng, dễ vượt ngân sách nên cần giữ khung.']
+};
+
+/* ---------- Dữ liệu: thần số học ---------- */
+var KEY={0:'chưa xác định (tên thiếu chữ cái)',1:'độc lập, chủ động, muốn dẫn đầu',2:'hợp tác, nhạy cảm, cần sự hòa thuận',3:'biểu đạt, lạc quan, thích sự vui vẻ',4:'kỷ luật, thực tế, cần sự ổn định',5:'thích tự do, đổi mới, ngại ràng buộc',6:'chăm sóc, có trách nhiệm, coi trọng tổ ấm',7:'phân tích, kín đáo, cần không gian riêng',8:'tham vọng, coi trọng vị thế và tài chính',9:'nhân văn, rộng lượng, nhìn bức tranh lớn',11:'trực giác cao, lý tưởng, tinh tế',22:'tầm nhìn lớn, biến ý tưởng thành công trình',33:'tận tâm, che chở, đặt người khác lên trước'};
+var NUM={
+ 1:{s:['Chủ động, quyết đoán','Dám nhận rủi ro có tính toán','Tự lập, tự chịu trách nhiệm'],w:['Cứng đầu, ít nghe','Nóng vội','Khó nhận mình sai'],m:'Chi tiền cho thứ khẳng định vị thế. Ghét bị kiểm soát chi tiêu.',t:'Nói thẳng và ngắn. Dễ mất kiên nhẫn với chi tiết vụn.'},
+ 2:{s:['Biết lắng nghe','Tinh tế, giỏi hòa giải','Chu đáo'],w:['Thiếu quyết đoán','Dễ bị ảnh hưởng','Hay nghĩ nhiều'],m:'Thận trọng, hay hỏi ý kiến người thân trước khoản chi lớn.',t:'Nhẹ nhàng. Ngại từ chối thẳng nên “để xem lại” có thể là lời từ chối.'},
+ 3:{s:['Cởi mở, lạc quan','Giao tiếp tốt','Sáng tạo'],w:['Dễ phân tán','Hứng thì quyết, nguội thì đổi','Ngại giấy tờ'],m:'Chi theo cảm xúc, thích thứ đẹp và có câu chuyện.',t:'Nói nhiều, thích kể. Dễ hứa trong lúc hứng khởi.'},
+ 4:{s:['Kỷ luật, đáng tin','Làm việc có hệ thống','Kiên trì'],w:['Cứng nhắc, chậm đổi','Quá thận trọng','Soi chi tiết'],m:'Tích lũy, tính từng khoản, cần đủ giấy tờ mới yên tâm.',t:'Hỏi cụ thể, ghi chép. Thích văn bản hơn lời nói.'},
+ 5:{s:['Linh hoạt, thích nghi nhanh','Dám thử cái mới','Giao thiệp rộng'],w:['Thiếu kiên định','Dễ chán','Ngại cam kết dài hạn'],m:'Chi tiêu linh hoạt, thích giữ đường lui, ưu tiên thanh khoản.',t:'Nhanh, nhiều câu hỏi, hay nhảy chủ đề.'},
+ 6:{s:['Có trách nhiệm','Chăm lo gia đình','Có gu thẩm mỹ'],w:['Hay lo xa','Ôm việc cho người khác','Cầu toàn về tổ ấm'],m:'Chi mạnh tay cho gia đình, con cái, không gian sống.',t:'Ấm áp, hay kể chuyện gia đình, hay hỏi về an toàn.'},
+ 7:{s:['Phân tích sâu','Độc lập suy nghĩ','Nhìn ra điểm bất hợp lý'],w:['Khép kín','Hoài nghi','Quyết định chậm'],m:'Tiết chế, chỉ chi khi đã nghiên cứu kỹ.',t:'Ít nói, hỏi câu sắc. Ghét bị tâng bốc.'},
+ 8:{s:['Tư duy kinh doanh','Quyết đoán khi có lợi','Quản trị tiền tốt'],w:['Ham kiểm soát','Cứng rắn khi mặc cả','Coi trọng vật chất'],m:'Nghĩ đến lợi suất, đòn bẩy, thanh khoản. Thích có vị thế khi đàm phán.',t:'Trực diện, nói bằng con số, tôn trọng người giỏi.'},
+ 9:{s:['Rộng lượng','Nhìn xa','Dễ cảm thông'],w:['Dễ cả tin','Khó buông quá khứ','Mơ hồ về chi phí'],m:'Chi theo giá trị và ý nghĩa. Có thể hào phóng vượt dự tính.',t:'Hay nói về con người và giá trị, ít bàn con số.'},
+ 11:{s:['Trực giác nhạy','Truyền cảm hứng','Tinh tế về không gian'],w:['Căng thẳng thần kinh','Tâm trạng dao động','Khó chọn khi nhiều lựa chọn'],m:'Chi theo cảm nhận, dễ bỏ qua tính toán chi tiết.',t:'Nhẹ nhàng, tinh tế. Để ý thái độ người nói hơn nội dung.'},
+ 22:{s:['Tầm nhìn chiến lược','Thực thi tốt','Nghĩ quy mô lớn'],w:['Áp lực tự đặt','Cầu toàn','Khó chấp nhận dự án nhỏ'],m:'Sẵn sàng đầu tư lớn khi thấy tính bền vững.',t:'Nghiêm túc, hỏi về quy hoạch và dài hạn.'},
+ 33:{s:['Tận tâm','Che chở','Hướng về cộng đồng'],w:['Hy sinh quá mức','Khó nói không','Tự gánh áp lực'],m:'Đặt nhu cầu người thân lên trước chi tiêu cá nhân.',t:'Ân cần, chân thành, rất nhạy với giọng điệu ép buộc.'}
+};
+var LP={
+ 1:{t:'Người dẫn đầu',s:'Tự quyết, độc lập, ghét bị thúc ép. Cần cảm giác chính mình là người chọn.',
+   do:['Đi thẳng vào vấn đề, đưa 2 đến 3 lựa chọn rõ ràng để họ tự chọn','Nhấn vào vị thế, sự độc bản, vị trí dẫn đầu','Trả lời ngắn gọn, tự tin'],
+   dont:['Nói vòng vo hoặc kể lể dài','Ép chốt, hối thúc','So sánh họ với người khác'],
+   prod:'Nhà phố hoặc biệt thự lô góc, căn hộ cao cấp tầng cao, vị trí đắc địa',
+   open:'Em chọn sẵn 2 căn nổi bật nhất theo tiêu chí của anh/chị. Mình xem qua rồi anh/chị quyết định căn nào hợp nhất nhé.',
+   disc:['Anh/chị muốn căn nhà thể hiện điều gì về mình?','Mình cần quyết trong khoảng thời gian bao lâu?','Tiêu chí nào là bắt buộc, tiêu chí nào có thể bỏ?'],
+   obj:[['“Để tôi tự cân nhắc.”','Hoàn toàn được ạ. Em gửi tóm tắt một trang để anh/chị quyết nhanh và em giữ lịch cho anh/chị đến hết ngày mai.'],['“Giá cao quá.”','Em hiểu. Em có 2 phương án: giữ vị trí này với giá này, hoặc chuyển sang căn nhỏ hơn cùng khu. Anh/chị chọn hướng nào?']],
+   close:'Đưa lựa chọn có điểm kết thúc: “Anh/chị chọn căn A hay căn B?” thay vì hỏi “anh/chị có mua không?”.',
+   follow:'Gọi hoặc nhắn ngắn, mỗi lần một mục đích. Tránh gửi dồn nhiều tin. Liên hệ trong giờ hành chính.',
+   view:'Đi thẳng đến điểm mạnh nhất trước. Giữ buổi xem dưới 45 phút và để họ dẫn đường.',
+   nego:'Chốt rõ giới hạn của chủ nhà từ trước, đưa một đề xuất cuối cùng rõ ràng. Họ tôn trọng người dám nói “không”.'},
+ 2:{t:'Người hòa giải',s:'Nhạy cảm, hợp tác, quyết định theo cảm giác và ý kiến của người thân.',
+   do:['Kiên nhẫn lắng nghe, hỏi về nhu cầu của cả gia đình','Mời người thân đi xem cùng','Tạo không khí thoải mái, không vội'],
+   dont:['Tạo áp lực khan hiếm kiểu “chỉ còn 1 căn”','Tranh luận gay gắt','Chê lựa chọn của họ'],
+   prod:'Khu dân cư yên tĩnh, cộng đồng thân thiện, gần người thân, căn hộ ấm cúng',
+   open:'Anh/chị cứ thong thả xem. Nếu tiện, mình hẹn thêm cả nhà cùng đi để mọi người đều thấy thoải mái nhé.',
+   disc:['Gia đình mình có những ai sẽ sống ở đây?','Ai sẽ cùng quyết định với anh/chị?','Điều gì khiến anh/chị lo nhất khi mua nhà?'],
+   obj:[['“Để tôi hỏi ý kiến gia đình.”','Dạ rất nên. Em chuẩn bị một bản tóm tắt để anh/chị mang về cho mọi người xem và mình hẹn một buổi xem chung.'],['“Tôi chưa chắc lắm.”','Em hiểu ạ. Anh/chị lo điều gì nhất? Em sẽ làm rõ từng điều để mình thấy yên tâm hơn.']],
+   close:'Chốt mềm sau khi cả nhà đã đồng ý: “Mọi người đều thấy ổn, mình làm bước giữ chỗ nhé?”',
+   follow:'Hỏi thăm trước khi nói chuyện mua bán. Cho họ thời gian, nhắn 2 đến 3 ngày một lần.',
+   view:'Hẹn lúc yên tĩnh, đón tiếp thân thiện, cho nhiều thời gian ngồi nghỉ và trò chuyện.',
+   nego:'Đừng để họ thấy đối đầu. Trình bày kiểu “em đã xin được điều kiện này cho mình”.'},
+ 3:{t:'Người truyền cảm hứng',s:'Cởi mở, sáng tạo, thích giao tiếp. Quyết định theo cảm hứng và thẩm mỹ.',
+   do:['Kể câu chuyện về lối sống khi ở đó','Cho họ trải nghiệm tại chỗ, dùng nhiều hình ảnh đẹp','Giữ không khí vui vẻ, trò chuyện'],
+   dont:['Mở đầu bằng bảng số liệu và hồ sơ dày','Nói khô khan, một chiều','Để buổi xem bị trầm'],
+   prod:'Căn thiết kế đẹp, nhiều ánh sáng, view thoáng, khu có quán cà phê và hoạt động cộng đồng',
+   open:'Em muốn anh/chị cảm nhận không gian này trước, số liệu để sau cũng được. Anh/chị thử tưởng tượng buổi sáng ở ban công này xem.',
+   disc:['Một ngày bình thường ở nhà mới, anh/chị muốn như thế nào?','Anh/chị có hay mời bạn bè về nhà không?','Điều gì ở nhà hiện tại anh/chị muốn khác đi?'],
+   obj:[['“Chờ thêm xem đã.”','Dạ em hiểu. Em gửi ảnh và video căn này để anh/chị xem lại cho thích, và em báo ngay nếu giá thay đổi.'],['“Nhiều giấy tờ quá.”','Em sẽ lo phần giấy tờ, anh/chị chỉ cần ký đúng những chỗ em đánh dấu.']],
+   close:'Chốt khi họ đang có cảm xúc tốt: gợi lại khoảnh khắc họ thích nhất rồi đề nghị bước giữ chỗ.',
+   follow:'Gửi ảnh, video đẹp, tin vui về khu vực. Giữ liên lạc đều và thân thiện.',
+   view:'Đưa tới điểm view đẹp nhất vào giờ ánh sáng đẹp. Cho họ chụp ảnh. Kết thúc ở quán cà phê gần đó.',
+   nego:'Dùng lời lẽ tích cực, nhấn vào giá trị nhận được. Tránh tranh luận khô khan.'},
+ 4:{t:'Người xây nền móng',s:'Thực tế, ngăn nắp, quyết định chậm, cần bằng chứng và giấy tờ rõ ràng.',
+   do:['Gửi trước hồ sơ pháp lý, bảng chi phí, tiến độ','Trả lời chính xác, có số liệu','Giữ lịch hẹn đúng giờ'],
+   dont:['Hứa hẹn mơ hồ','Thay đổi thông tin giữa chừng','Thúc ép quyết nhanh'],
+   prod:'Có sổ hồng riêng, chủ đầu tư uy tín, nhà đã hoàn thiện, kết cấu bền vững',
+   open:'Em đã gửi trước hồ sơ pháp lý và bảng chi phí chi tiết. Anh/chị xem và hỏi thoải mái, em giải thích từng mục ạ.',
+   disc:['Ngân sách tối đa và nguồn tiền của anh/chị thế nào?','Anh/chị cần giấy tờ nào để thấy yên tâm?','Dự kiến nhận nhà và dọn vào khi nào?'],
+   obj:[['“Tôi cần xem hồ sơ pháp lý kỹ hơn.”','Dạ em gửi ngay bộ hồ sơ gồm sổ, quy hoạch, giấy phép xây dựng. Nếu cần em hẹn anh/chị gặp luật sư.'],['“Giá có giảm được không?”','Em có bảng cơ cấu giá chi tiết. Em xin trình bày từng khoản để mình thấy phần nào thương lượng được.']],
+   close:'Chốt bằng quy trình rõ ràng: danh sách các bước và hạn từng bước. Họ yên tâm khi biết trước sẽ làm gì.',
+   follow:'Gửi email có cấu trúc, hẹn giờ cụ thể, đúng hẹn. Không gọi bất ngờ.',
+   view:'Gửi chương trình trước. Chuẩn bị bản vẽ, kích thước, vật liệu. Cho họ đo đạc và kiểm tra.',
+   nego:'Dùng số liệu so sánh giá khu vực. Họ tin con số hơn lời nói.'},
+ 5:{t:'Người yêu tự do',s:'Thích thay đổi, quyết định nhanh theo cảm hứng nhưng dễ đổi ý.',
+   do:['Giữ nhịp nhanh, đa dạng lựa chọn','Nhấn vào tính linh hoạt, khả năng cho thuê hoặc bán lại','Chốt các bước nhỏ liên tiếp'],
+   dont:['Ràng buộc dài hạn quá sớm','Buổi xem lê thê, lặp lại','Để thời gian chờ giữa các bước'],
+   prod:'Căn hộ trung tâm, giao thông thuận tiện, dễ cho thuê hoặc thanh khoản cao',
+   open:'Em có 3 phương án khác nhau để mình xem trong một buổi. Khu nào hợp thì mình dừng lại ở đó.',
+   disc:['Anh/chị dự định ở đây bao lâu?','Có khả năng cần bán hoặc cho thuê lại sớm không?','Anh/chị có đang xem khu nào khác không?'],
+   obj:[['“Tôi còn đang xem chỗ khác.”','Em hiểu, mình nên so sánh. Em đưa bảng so sánh nhanh 3 tiêu chí anh/chị quan tâm để xem chỗ nào hơn nhé.'],['“Sợ bị kẹt vốn.”','Căn này dễ cho thuê và dễ bán lại. Em có số liệu giao dịch 12 tháng gần đây để anh/chị xem.']],
+   close:'Thu nhỏ rủi ro: giữ chỗ có điều kiện hoàn, thanh toán chia giai đoạn.',
+   follow:'Liên hệ thường xuyên, có tin mới. Tránh để im lặng quá 3 ngày.',
+   view:'Đi nhanh, nhiều điểm, đổi cảnh liên tục. Có bản đồ và lộ trình để họ thấy sự đa dạng.',
+   nego:'Cho họ thấy các lựa chọn thay thế. Điều khoản linh hoạt (hoàn cọc, chia đợt) có giá trị hơn giảm giá.'},
+ 6:{t:'Người chăm lo tổ ấm',s:'Coi trọng gia đình, trách nhiệm và thẩm mỹ. Quyết định vì người thân.',
+   do:['Nhấn vào an toàn, trường học, y tế, tiện ích cho gia đình','Mời cả nhà cùng xem','Nói về sự yên tâm lâu dài'],
+   dont:['Chỉ nói lợi nhuận','Bỏ qua nhu cầu của con cái và cha mẹ','Xem nhẹ nỗi lo của họ'],
+   prod:'Nhà phố trong khu dân cư, căn hộ 2 đến 3 phòng ngủ gần trường, có công viên',
+   open:'Em muốn hiểu gia đình mình gồm mấy người, các cháu học ở đâu, để chọn khu thuận tiện nhất cho cả nhà ạ.',
+   disc:['Gia đình mình có mấy người, các cháu học ở đâu?','Ai chăm sóc nhà hằng ngày?','Anh/chị thích sinh hoạt gia đình ở không gian nào nhất?'],
+   obj:[['“Chưa tiện với con cái.”','Dạ em hiểu. Em tìm giúp những căn gần trường các cháu và hẹn xem vào cuối tuần để cả nhà cùng đi.'],['“Lo về an ninh.”','Em gửi anh/chị thông tin an ninh, camera, bảo vệ và một số cư dân hiện tại để mình hỏi thăm trực tiếp.']],
+   close:'Gắn vào quyền lợi gia đình: “Căn này giúp cả nhà có chỗ ở ổn định lâu dài, mình chốt phương án thanh toán nhé?”',
+   follow:'Hỏi thăm gia đình, nhắc các dịp quan trọng. Giữ giọng ấm áp.',
+   view:'Dẫn xem phòng của từng thành viên, chỉ chỗ học của con, chỗ nấu ăn, chỗ sinh hoạt chung.',
+   nego:'Đừng ép giá bằng cách chê. Thuyết phục bằng sự an tâm và sự công bằng.'},
+ 7:{t:'Người phân tích',s:'Kín đáo, thích nghiên cứu sâu, cần không gian riêng để suy nghĩ.',
+   do:['Gửi tài liệu trước và để họ tự đọc','Tôn trọng khoảng im lặng','Trả lời chính xác, không nói quá'],
+   dont:['Nói nhiều, bán hàng ồn ào','Giục chốt','Đưa thông tin chưa kiểm chứng'],
+   prod:'Nhà yên tĩnh, nhiều cây xanh, nhà vườn hoặc biệt thự, có phòng làm việc riêng',
+   open:'Em gửi trước tài liệu để anh/chị đọc kỹ. Khi nào có câu hỏi, anh/chị nhắn em, mình không vội ạ.',
+   disc:['Anh/chị đã tìm hiểu những khu nào và rút ra điều gì?','Điều gì khiến anh/chị chưa yên tâm?','Anh/chị cần thêm thông tin gì từ em?'],
+   obj:[['“Để tôi xem xét thêm.”','Dạ em gửi anh/chị tài liệu đầy đủ. Em không thúc, khi nào cần anh/chị cứ nhắn em.'],['“Có vẻ quá tốt, tôi nghi ngờ.”','Em hiểu sự thận trọng đó. Em xin đưa các điểm yếu của căn này trước để mình có bức tranh trung thực.']],
+   close:'Chờ họ tự kết luận. Hỏi nhẹ: “Anh/chị còn điều gì cần làm rõ trước khi quyết không?”',
+   follow:'Ít tin nhưng chất lượng. Gửi thêm tài liệu khi có dữ liệu mới, không hỏi dồn.',
+   view:'Để họ đi một mình, tránh nói liên tục. Chuẩn bị chỗ yên tĩnh để họ ngồi nghĩ.',
+   nego:'Công khai các điểm yếu và lý do giá. Họ không thích bị lôi kéo bằng cảm xúc.'},
+ 8:{t:'Người nắm quyền',s:'Tham vọng, định hướng tài chính và vị thế. Quyết định theo hiệu quả đầu tư.',
+   do:['Dùng số liệu: lợi suất, tăng giá, thanh khoản','Đàm phán thẳng, tôn trọng thời gian của họ','Nhấn vào vị thế và tiềm năng'],
+   dont:['Dài dòng về cảm xúc','Tỏ ra thiếu chuyên nghiệp','Hạ giá mà không có lý do'],
+   prod:'Mặt tiền, shophouse, văn phòng, bất động sản cao cấp ở vị trí đắt giá',
+   open:'Em tóm tắt trong 3 con số: giá, lợi suất cho thuê và mức tăng giá khu vực 3 năm qua. Anh/chị xem rồi mình bàn tiếp.',
+   disc:['Anh/chị kỳ vọng lợi suất hoặc mức tăng giá bao nhiêu?','Anh/chị dự định nắm giữ bao lâu?','Nguồn vốn và đòn bẩy anh/chị đã tính thế nào?'],
+   obj:[['“Tôi thấy giá chưa hợp lý.”','Em đưa 3 giao dịch tương đương gần đây trong khu để anh/chị so sánh giá thực tế và xem mình đang ở đâu.'],['“Tôi cần suy nghĩ thêm.”','Dạ, em hẹn lại sau 48 giờ. Mức giá này chủ nhà chỉ giữ đến hết thứ Sáu, nên em báo trước để anh/chị chủ động.']],
+   close:'Chốt trực tiếp, nêu rõ điều kiện: “Nếu giá này và thời hạn này đạt, anh/chị đặt cọc hôm nay chứ?”',
+   follow:'Gửi tin tóm tắt kèm số, không dài. Gọi vào giờ họ rảnh. Đúng hẹn tuyệt đối.',
+   view:'Đi nhanh tới điểm mấu chốt (vị trí, mặt tiền, lưu lượng). Chuẩn bị bảng doanh thu và lợi suất.',
+   nego:'Giữ khung giá rõ, có chủ nhà làm điểm tựa. Họ tôn trọng người cứng và có số liệu.'},
+ 9:{t:'Người nhân văn',s:'Rộng lượng, lý tưởng, quyết định theo giá trị sống và ý nghĩa.',
+   do:['Nói về cộng đồng, môi trường, ý nghĩa của nơi ở','Cho thấy dự án có trách nhiệm xã hội','Lắng nghe câu chuyện của họ'],
+   dont:['Chỉ nói về đua giá và kiếm lời','Kích thích tâm lý sợ bỏ lỡ','Thiếu chân thành'],
+   prod:'Dự án xanh, nhiều không gian chung, gần thiên nhiên, cộng đồng gắn kết',
+   open:'Dự án này có nhiều không gian chung cho cư dân. Em nghĩ rất hợp với cách sống anh/chị đang muốn tìm.',
+   disc:['Điều gì có ý nghĩa nhất với anh/chị ở nơi sống?','Anh/chị muốn xung quanh là những người như thế nào?','Anh/chị có muốn có không gian dùng chung cho cộng đồng không?'],
+   obj:[['“Tôi chưa thấy hợp lắm.”','Anh/chị thấy còn thiếu điều gì? Em sẽ tìm đúng nơi có điều đó, không vội ạ.'],['“Giá đắt so với giá trị.”','Em hiểu. Em xin so sánh theo giá trị sử dụng: không gian xanh, cộng đồng, chi phí vận hành về sau.']],
+   close:'Gắn với ý nghĩa: “Nơi này sẽ là chỗ anh/chị và người thân thật sự thấy mình thuộc về.”',
+   follow:'Chia sẻ tin tức cộng đồng, câu chuyện về khu vực. Tránh thúc.',
+   view:'Cho thấy không gian chung, cây xanh, nơi cư dân gặp gỡ. Gặp vài cư dân nếu được.',
+   nego:'Dùng lẽ công bằng và lợi ích đôi bên. Không gây áp lực.'},
+ 11:{t:'Người trực giác (Master)',s:'Nhạy cảm cao, tin vào cảm nhận “đúng nơi, đúng lúc”.',
+   do:['Để họ đi một mình vài phút cảm nhận không gian','Chọn giờ xem yên tĩnh, ánh sáng đẹp','Nói nhẹ, tránh dồn thông tin'],
+   dont:['Ồn ào, gấp gáp','Tạo áp lực','Chọn nơi có không khí nặng nề'],
+   prod:'Nơi có không khí yên bình, thiết kế tinh tế, nhiều ánh sáng tự nhiên và view thoáng',
+   open:'Anh/chị cứ đi xem một vòng theo cảm nhận. Em ở ngoài này, cần gì anh/chị cứ gọi em.',
+   disc:['Khi bước vào không gian nào, anh/chị thấy mình dễ chịu nhất?','Anh/chị cần yên tĩnh đến mức nào?','Có yếu tố nào khiến anh/chị lập tức không thích?'],
+   obj:[['“Tôi chưa cảm thấy đúng.”','Dạ em tin cảm nhận của anh/chị. Mình đi xem nơi khác, khi nào thấy đúng thì mình quyết.'],['“Thiếu cảm giác thoải mái.”','Anh/chị thử ngồi riêng ở đây 10 phút. Em ra ngoài đợi.']],
+   close:'Không chốt vội. Hỏi: “Anh/chị cảm nhận thế nào khi nghĩ đến việc về đây mỗi ngày?”',
+   follow:'Nhẹ nhàng, không dồn dập. Gửi hình ảnh đẹp và âm thanh yên tĩnh của khu.',
+   view:'Chọn giờ vắng, tránh ồn. Cho họ đi theo nhịp riêng, giảm lời nói.',
+   nego:'Giữ không khí hòa nhã. Họ rút lui nếu thấy ồn ào hoặc căng thẳng.'},
+ 22:{t:'Nhà kiến tạo (Master)',s:'Tầm nhìn lớn, nghĩ dài hạn, muốn xây thứ bền vững và có quy mô.',
+   do:['Bàn về quy hoạch, hạ tầng, tiềm năng 5 đến 10 năm','Cho xem bản đồ, mô hình tổng thể','Tôn trọng tư duy chiến lược'],
+   dont:['Chỉ nói chuyện ngắn hạn','Nói chung chung về tiềm năng','Bỏ qua pháp lý quy hoạch'],
+   prod:'Đất nền quy hoạch rõ, khu đô thị lớn, quỹ đất phát triển, đầu tư dài hạn',
+   open:'Em có bản quy hoạch và lộ trình hạ tầng 10 năm của khu này. Mình cùng xem để thấy giá trị dài hạn nhé.',
+   disc:['Anh/chị kỳ vọng tài sản này sau 10 năm ở đâu?','Anh/chị đã đánh giá quy hoạch khu vực chưa?','Đây là một phần trong danh mục lớn hơn của anh/chị phải không?'],
+   obj:[['“Dự án còn nhỏ so với kế hoạch của tôi.”','Em hiểu. Em có quỹ đất lớn hơn ở khu kế cận và có thể gộp lô để đạt quy mô anh/chị cần.'],['“Tôi cần xem tiến độ hạ tầng.”','Em gửi lộ trình hạ tầng và tiến độ thực tế kèm hình ảnh hiện trường mới nhất.']],
+   close:'Chốt theo kế hoạch: trình bày các mốc 1, 3, 5, 10 năm rồi đề nghị bước đầu tiên.',
+   follow:'Cập nhật quy hoạch và tin hạ tầng theo tháng. Họ thích người đồng hành dài hạn.',
+   view:'Đưa lên điểm nhìn tổng thể, mở bản đồ quy hoạch, chỉ hướng phát triển.',
+   nego:'Đàm phán theo gói và giai đoạn. Lợi ích dài hạn quan trọng hơn mức giảm trước mắt.'},
+ 33:{t:'Người che chở (Master)',s:'Tận tâm, cho đi, đặt gia đình và cộng đồng lên trước.',
+   do:['Chân thành, đề cao sự an toàn cho mọi người','Cho thấy bạn quan tâm đến người thân của họ','Giữ lời hứa tuyệt đối'],
+   dont:['Giọng bán hàng ép','Nói xấu đối thủ','Bỏ qua nhu cầu của người đi cùng'],
+   prod:'Nhà cho nhiều thế hệ, khu có cộng đồng, gần trường học và cơ sở y tế',
+   open:'Em muốn tìm một nơi mà cả nhà đều thấy an tâm. Anh/chị kể em nghe mọi người cần gì nhé.',
+   disc:['Ai sẽ sống ở đây ngoài anh/chị?','Anh/chị muốn nơi này giúp được gì cho người thân?','Điều gì anh/chị sẵn sàng đánh đổi để cả nhà thoải mái?'],
+   obj:[['“Tôi muốn lo cho mọi người trước.”','Dạ em hiểu. Mình tính phương án để cả nhà cùng yên tâm, em đề xuất vài cách thanh toán nhẹ gánh cho anh/chị.'],['“Tôi cần thêm thời gian.”','Dạ anh/chị cứ thoải mái. Em gửi thông tin để cả nhà cùng xem.']],
+   close:'Chốt bằng sự chân thành: “Em thấy nơi này đúng với những gì anh/chị mong cho gia đình.”',
+   follow:'Hỏi thăm chân thành, không bán hàng. Duy trì quan hệ lâu dài.',
+   view:'Dẫn xem như dẫn người thân: chu đáo, để ý từng nhu cầu nhỏ.',
+   nego:'Công bằng và thẳng thắn. Họ rất nhạy với cảm giác bị lợi dụng.'}
+};
+var YEAR_MEAN={1:'Năm khởi đầu. Hợp quyết định mới, mua căn nhà đầu tiên.',2:'Năm kiên nhẫn và hợp tác. Giao dịch chậm, nên bàn bạc với người thân.',3:'Năm giao lưu và sáng tạo. Dễ hứng khởi nhưng cũng dễ phân tán.',4:'Năm xây nền móng. Rất hợp mua nhà, hoàn thiện giấy tờ, tích lũy.',5:'Năm thay đổi. Khách dễ đổi ý hoặc muốn di chuyển.',6:'Năm gia đình và tổ ấm. Hợp mua nhà để ở.',7:'Năm chiêm nghiệm. Khách thận trọng, ít quyết định lớn.',8:'Năm tài chính và thành quả. Hợp đầu tư và đàm phán.',9:'Năm kết thúc chu kỳ. Hợp bán, thanh lý. Chưa nên bắt đầu việc lớn.'};
+var MONTH_HINT={1:['Chủ động','Hợp đề xuất phương án mới, khách sẵn sàng quyết.',1],2:['Chờ đợi','Nên kiên nhẫn, chưa nên thúc.',0],3:['Gặp gỡ','Hợp tổ chức xem nhà, giao lưu.',1],4:['Giấy tờ','Hợp xử lý pháp lý, hồ sơ, vay vốn.',1],5:['Dễ đổi ý','Giữ nhịp nhanh nhưng chuẩn bị phương án dự phòng.',0],6:['Gia đình','Hợp bàn bạc với cả nhà, mua nhà ở.',1],7:['Im lặng','Khách cần thời gian suy nghĩ, tránh thúc.',0],8:['Đàm phán','Hợp chốt giá, đặt cọc, ký hợp đồng.',1],9:['Khép lại','Hợp tất toán, bán lại, chưa nên chốt việc lớn.',0]};
+var PIN_MEAN={1:'Tự lập, khởi nghiệp, quyết định lớn.',2:'Hợp tác, kiên nhẫn, xây quan hệ.',3:'Sáng tạo, giao tiếp, mở rộng xã hội.',4:'Làm chăm chỉ, xây nền tảng, mua tài sản ổn định.',5:'Thay đổi, di chuyển, nhiều cơ hội mới.',6:'Gia đình, trách nhiệm, tổ ấm.',7:'Học hỏi, nghiên cứu, hướng nội.',8:'Quyền lực, tài chính, gặt hái.',9:'Hoàn thiện, buông bỏ, cho đi.',11:'Trực giác, cảm hứng, truyền cảm hứng.',22:'Xây dựng quy mô lớn, dự án dài hạn.',33:'Phụng sự, chăm sóc, cho đi.'};
+var CHAL_MEAN={0:'Không có điểm yếu rõ, cần tự chọn hướng đi.',1:'Tự tin và độc lập.',2:'Nhạy cảm, hay tự ti.',3:'Biểu đạt, dễ phân tán.',4:'Kỷ luật, kiên nhẫn.',5:'Tự do, kiềm chế bốc đồng.',6:'Trách nhiệm, cầu toàn.',7:'Niềm tin, hay nghi ngờ.',8:'Quyền lực và tiền bạc.'};
+var DIG={1:['Cái tôi, cách thể hiện bản thân','Ít khẳng định bản thân, hay để người khác dẫn dắt'],2:['Trực giác, sự nhạy cảm','Ít để ý cảm xúc người khác'],3:['Sáng tạo, tư duy lý trí','Ít mạch lạc khi trình bày ý'],4:['Thực tế, kỷ luật','Thiếu tính tổ chức, làm theo hứng'],5:['Cân bằng, ham trải nghiệm','Dễ bảo thủ hoặc quá dè dặt'],6:['Gia đình, trách nhiệm','Ít gắn với chuyện nhà cửa, gia đình'],7:['Phân tích, chiều sâu nội tâm','Ít thích nghiên cứu sâu'],8:['Tiền bạc, tham vọng','Thận trọng hoặc né chuyện tiền bạc'],9:['Lý tưởng, đồng cảm','Ít quan tâm bức tranh lớn']};
+var ARROWS=[[[1,2,3],'Kế hoạch','giỏi lập kế hoạch','ít lên kế hoạch'],[[4,5,6],'Ý chí','ý chí mạnh, kiên định','ý chí dễ lung lay'],[[7,8,9],'Hành động','hành động nhanh, quyết liệt','chậm hành động'],[[1,4,7],'Thực tế','thực tế, bám sát việc','hay mơ mộng, kém thực tế'],[[2,5,8],'Cảm xúc','cảm xúc cân bằng, biết kiềm chế','cảm xúc dễ dao động'],[[3,6,9],'Trí tuệ','tư duy tốt, phân tích tốt','khó tập trung phân tích'],[[1,5,9],'Quyết tâm','quyết tâm cao, không bỏ giữa chừng','dễ bỏ cuộc giữa chừng'],[[3,5,7],'Nhạy cảm','nhạy cảm, trực giác mạnh','ít tin vào trực giác']];
+var KARMA={13:'Nợ nghiệp 13: bài học về kỷ luật. Khách dễ nản khi thủ tục nhiều bước, nên chia nhỏ thủ tục.',14:'Nợ nghiệp 14: bài học về tự do. Dễ đổi ý, cần giữ nhịp rõ ràng.',16:'Nợ nghiệp 16: bài học về cái tôi. Có thể đổi quyết định sát giờ chốt, nên có phương án dự phòng.',19:'Nợ nghiệp 19: bài học về nhờ vả. Khách khó nhờ người khác, hãy chủ động hỗ trợ mà không làm họ mất mặt.'};
+var DESC_GROUP={a:[1,5,7],b:[2,4,8],c:[3,6,9]};
+
+/* ---------- Dữ liệu chi tiết từng con số ---------- */
+var LPX={
+ 1:{t:'Người tiên phong, tự lập, muốn tự quyết mọi việc và đi đầu.',
+  tc:'Mạnh mẽ, quyết đoán, có chính kiến, thích cạnh tranh. Đôi khi cứng đầu, nóng và khó nhận mình sai.',
+  tcam:'Thích dẫn dắt trong gia đình và muốn được tôn trọng. Cần người đồng hành chịu để họ giữ vai trò chính.',
+  tien:'Kiếm tiền chủ động, dám đầu tư. Ghét bị kiểm soát chi tiêu và không thích vay mượn người khác.',
+  nghe:'Chủ doanh nghiệp, quản lý cấp cao, người làm tự do, chuyên gia đầu ngành.',
+  sk:'Dễ căng thẳng khi bị cản trở, hay dồn sức làm việc quá mức.',
+  mua:'Quyết nhanh khi thấy đúng ý, thích tự chọn và tự cân nhắc. Muốn căn nhà thể hiện vị thế, không thích bị môi giới đẩy theo ý mình.',
+  tv:'Đưa ít lựa chọn nhưng chất lượng, để họ là người “chọn”. Nói ngắn, rõ, tôn trọng thời gian.',
+  loai:'Nhà phố lô góc, biệt thự, căn hộ penthouse hoặc tầng cao, vị trí nổi bật.',
+  rui:'Ép chốt hoặc nói “ai cũng mua” sẽ làm họ lùi. Đừng tranh cãi với họ trước mặt người thân.',
+  hop:[3,5,6],khac:[4,8]},
+ 2:{t:'Người hòa giải, nhạy cảm, đề cao sự hợp tác và hài hòa.',
+  tc:'Tinh tế, biết lắng nghe, kiên nhẫn, hay quan sát. Dễ bị ảnh hưởng, ngại xung đột, hay nghĩ nhiều.',
+  tcam:'Gắn bó, quan tâm người thân. Mua nhà thường là quyết định chung của cả gia đình.',
+  tien:'Thận trọng, tiết kiệm, hay hỏi ý kiến trước khoản chi lớn. Không thích rủi ro.',
+  nghe:'Tư vấn, giáo dục, y tế, hành chính, dịch vụ khách hàng, nghệ thuật.',
+  sk:'Nhạy cảm với áp lực, dễ mệt khi phải đối đầu hoặc chọn giữa quá nhiều phương án.',
+  mua:'Quyết chậm, cần sự đồng thuận. “Để xem lại” có thể là cách từ chối lịch sự. Thích nơi yên tĩnh, ấm cúng.',
+  tv:'Hỏi han chân thành, mời người thân cùng xem, đừng tạo cảm giác phải chọn ngay.',
+  loai:'Căn hộ ấm cúng, nhà trong khu dân cư yên tĩnh, gần người thân.',
+  rui:'Tạo áp lực khan hiếm, tranh luận gay gắt. Nếu họ im lặng, hãy hỏi nhẹ nỗi lo thay vì thúc.',
+  hop:[4,6,8,9],khac:[5,7]},
+ 3:{t:'Người biểu đạt, lạc quan, sáng tạo và thích giao tiếp.',
+  tc:'Cởi mở, hài hước, truyền cảm hứng. Dễ phân tán, hứng thì làm, nguội thì bỏ, ngại giấy tờ.',
+  tcam:'Thích gia đình vui vẻ, nhà có nhiều tiếng cười và khách khứa.',
+  tien:'Kiếm tiền theo hứng và tài năng, chi cho trải nghiệm và thẩm mỹ. Dễ chi vượt dự tính.',
+  nghe:'Truyền thông, nghệ thuật, bán hàng, giáo dục, giải trí, marketing.',
+  sk:'Dễ mất cân bằng khi bị cô lập hoặc bị phê phán.',
+  mua:'Mua theo cảm xúc và hình ảnh. Có thể hứng khởi đặt cọc rồi do dự khi gặp thủ tục.',
+  tv:'Kể chuyện về lối sống, cho họ cảm nhận không gian, giữ không khí vui. Chia nhỏ thủ tục cho họ.',
+  loai:'Căn thiết kế đẹp, nhiều ánh sáng, view thoáng, khu có quán cà phê và cộng đồng sôi động.',
+  rui:'Mở đầu bằng bảng số liệu khô khan. Hứa lúc họ hứng khởi mà không chốt bằng văn bản.',
+  hop:[1,5,6,9],khac:[4,7,8]},
+ 4:{t:'Người xây nền móng: kỷ luật, thực tế, đáng tin.',
+  tc:'Chăm chỉ, ngăn nắp, kiên trì, giữ lời. Cứng nhắc, bảo thủ, hay soi chi tiết.',
+  tcam:'Coi gia đình là nền tảng, muốn nhà cửa ổn định và an toàn lâu dài.',
+  tien:'Tích lũy từng bước, ghi chép chi tiêu, ghét rủi ro. Chỉ vay khi đã tính chắc.',
+  nghe:'Kế toán, kỹ sư, xây dựng, quản lý vận hành, pháp lý, ngân hàng.',
+  sk:'Căng thẳng khi mọi thứ không theo kế hoạch, hay đau lưng vì làm việc nhiều.',
+  mua:'Quyết chậm, kiểm tra kỹ pháp lý, vật liệu, tiến độ, chi phí. Mua khi thấy đủ bằng chứng.',
+  tv:'Gửi hồ sơ trước, trả lời chính xác, đúng hẹn, đưa quy trình từng bước.',
+  loai:'Nhà có sổ riêng, chủ đầu tư uy tín, nhà hoàn thiện, kết cấu bền, khu ổn định.',
+  rui:'Thay đổi thông tin giữa chừng, hứa mơ hồ, thúc chốt nhanh. Họ mất niềm tin ngay.',
+  hop:[2,6,7,8],khac:[3,5,9]},
+ 5:{t:'Người yêu tự do, thích thay đổi, trải nghiệm và di chuyển.',
+  tc:'Linh hoạt, nhanh nhạy, giao thiệp rộng. Thiếu kiên định, dễ chán, ngại ràng buộc.',
+  tcam:'Ngại bị gò bó, thích gia đình có chỗ cho tự do cá nhân.',
+  tien:'Tiền đến và đi nhanh, thích giữ đường lui, coi trọng thanh khoản.',
+  nghe:'Kinh doanh, du lịch, truyền thông, bán hàng, công nghệ, làm tự do.',
+  sk:'Hay bốc đồng, dễ kiệt sức vì lịch dày.',
+  mua:'Có thể quyết nhanh nhưng cũng dễ đổi ý. Quan tâm khả năng cho thuê, bán lại và giao thông thuận tiện.',
+  tv:'Giữ nhịp nhanh, nhiều lựa chọn, điều khoản linh hoạt (hoàn cọc, chia đợt), liên hệ đều.',
+  loai:'Căn hộ trung tâm, gần giao thông, dễ cho thuê và thanh khoản cao.',
+  rui:'Buổi xem lê thê, im lặng nhiều ngày giữa các bước, ràng buộc dài hạn quá sớm.',
+  hop:[1,3,7],khac:[2,4,6]},
+ 6:{t:'Người chăm lo tổ ấm: trách nhiệm, yêu thương, có gu thẩm mỹ.',
+  tc:'Ấm áp, tận tâm, công bằng, thích chăm sóc. Hay lo, ôm việc, cầu toàn.',
+  tcam:'Gia đình là ưu tiên số một. Quyết định theo nhu cầu của con cái và cha mẹ.',
+  tien:'Chi mạnh cho gia đình và không gian sống nhưng tính kỹ vì nghĩ đến trách nhiệm dài hạn.',
+  nghe:'Giáo dục, y tế, thiết kế nội thất, dịch vụ, quản lý nhân sự.',
+  sk:'Lo lắng quá mức cho người thân, quên chăm sóc bản thân.',
+  mua:'Quan tâm trường học, y tế, an ninh, tiện ích, hàng xóm. Thường đi xem cùng cả nhà.',
+  tv:'Hỏi về từng thành viên, nhấn vào an toàn và sự yên tâm lâu dài, mời cả nhà cùng xem.',
+  loai:'Nhà phố trong khu dân cư, căn hộ 2 đến 3 phòng ngủ gần trường, có công viên.',
+  rui:'Chỉ nói lợi nhuận, bỏ qua nhu cầu của con và cha mẹ, xem nhẹ nỗi lo của họ.',
+  hop:[2,3,4,8,9],khac:[1,5,7]},
+ 7:{t:'Người phân tích, thích nghiên cứu, cần không gian riêng.',
+  tc:'Sâu sắc, độc lập suy nghĩ, tinh tế. Khép kín, hoài nghi, hay ngờ vực.',
+  tcam:'Cần thời gian ở một mình, yêu gia đình theo cách lặng lẽ.',
+  tien:'Tiết chế, chỉ chi khi đã nghiên cứu kỹ, ít bị ảnh hưởng bởi quảng cáo.',
+  nghe:'Nghiên cứu, công nghệ, phân tích tài chính, y dược, luật, học thuật.',
+  sk:'Dễ mất ngủ vì nghĩ nhiều, cần yên tĩnh để hồi sức.',
+  mua:'Đọc tài liệu rất kỹ, hỏi những câu sắc, chốt chậm. Thích nơi yên tĩnh, riêng tư.',
+  tv:'Gửi tài liệu trước, tôn trọng im lặng, nói thật cả điểm yếu, không giục.',
+  loai:'Nhà vườn, biệt thự, nhà yên tĩnh nhiều cây xanh, có phòng làm việc riêng.',
+  rui:'Nói quá lời, đưa thông tin chưa kiểm chứng, bán hàng ồn ào.',
+  hop:[4,5],khac:[3,6,8]},
+ 8:{t:'Người nắm quyền: tham vọng, định hướng tài chính, coi trọng vị thế.',
+  tc:'Quyết đoán, tổ chức giỏi, bản lĩnh. Ham kiểm soát, cứng rắn khi mặc cả, coi trọng vật chất.',
+  tcam:'Muốn là trụ cột gia đình, coi nhà là biểu tượng thành công và tài sản để lại.',
+  tien:'Giỏi quản trị tiền, tư duy đòn bẩy, kỳ vọng lợi suất. Sẵn sàng chi mạnh khi có lợi.',
+  nghe:'Doanh nhân, tài chính, bất động sản, quản trị cấp cao, luật.',
+  sk:'Làm việc quá sức, ít nghỉ, dễ áp lực khi mất kiểm soát.',
+  mua:'Nhìn bất động sản như tài sản: lợi suất, tăng giá, thanh khoản, pháp lý. Mặc cả mạnh, quyết nhanh khi con số đẹp.',
+  tv:'Nói bằng số, so sánh giao dịch thực tế, tôn trọng thời gian, đàm phán thẳng.',
+  loai:'Mặt tiền, shophouse, văn phòng, bất động sản cao cấp ở vị trí đắt giá, đất có tiềm năng.',
+  rui:'Dài dòng cảm xúc, thiếu chuyên nghiệp, hạ giá không có lý do (họ sẽ đòi hạ tiếp).',
+  hop:[2,4,6],khac:[1,3,9]},
+ 9:{t:'Người nhân văn: rộng lượng, lý tưởng, nhìn bức tranh lớn.',
+  tc:'Bao dung, giàu cảm thông, tầm nhìn xa. Dễ cả tin, khó buông quá khứ, hay mơ hồ về chi phí.',
+  tcam:'Dành nhiều cho người thân và cộng đồng, có thể hy sinh nhu cầu của mình.',
+  tien:'Hào phóng, chi theo giá trị và ý nghĩa. Dễ vượt dự tính hoặc cho vay.',
+  nghe:'Giáo dục, y tế, từ thiện, nghệ thuật, tư vấn, môi trường.',
+  sk:'Cảm xúc dao động khi thấy bất công, dễ kiệt sức vì lo cho người khác.',
+  mua:'Chọn nơi có ý nghĩa, cộng đồng tốt, gần thiên nhiên. Hay đắn đo vì nghĩ tới người khác.',
+  tv:'Nói về giá trị sống, cộng đồng, môi trường. Giúp họ giữ khung ngân sách.',
+  loai:'Dự án xanh, nhiều không gian chung, gần thiên nhiên, cộng đồng gắn kết.',
+  rui:'Chỉ nói đua giá, kích thích sợ bỏ lỡ, thiếu chân thành.',
+  hop:[2,3,6],khac:[4,7,8]},
+ 11:{t:'Số Master của trực giác và cảm hứng. Nhạy cảm cao, tin vào cảm nhận.',
+  tc:'Tinh tế, lý tưởng, truyền cảm hứng. Căng thẳng thần kinh, tâm trạng dao động. Khi áp lực, họ có thể hành xử như số 2.',
+  tcam:'Cần mối quan hệ sâu sắc, được thấu hiểu và có không gian bình yên.',
+  tien:'Chi theo cảm nhận. Có thể bỏ qua tính toán chi tiết nếu thấy “đúng”.',
+  nghe:'Nghệ thuật, tư vấn, chữa lành, thiết kế, giáo dục, truyền thông.',
+  sk:'Dễ quá tải giác quan, nhạy với tiếng ồn và không khí nặng nề.',
+  mua:'Cần cảm giác “đúng nơi, đúng lúc”. Nếu không thấy đúng thì rất khó thuyết phục bằng lý lẽ.',
+  tv:'Để họ cảm nhận một mình, chọn giờ yên tĩnh, ánh sáng đẹp, nói nhẹ.',
+  loai:'Căn yên bình, thiết kế tinh tế, nhiều ánh sáng tự nhiên, view thoáng.',
+  rui:'Ồn ào, gấp gáp, tạo áp lực, chọn nơi có không khí nặng.',
+  hop:[4,6,8,9],khac:[5,7]},
+ 22:{t:'Số Master của nhà kiến tạo: biến tầm nhìn lớn thành công trình thực tế.',
+  tc:'Thực tế và có tầm nhìn, tổ chức giỏi. Áp lực tự đặt, cầu toàn, khó chấp nhận dự án nhỏ. Khi áp lực, họ có thể hành xử như số 4.',
+  tcam:'Nghĩ đến thế hệ sau, muốn xây nền tảng bền cho gia đình.',
+  tien:'Sẵn sàng đầu tư lớn và dài hạn khi thấy tính bền vững.',
+  nghe:'Kiến trúc, xây dựng, phát triển dự án, quản trị quy mô lớn, chính sách.',
+  sk:'Quá tải khi ôm quá nhiều trách nhiệm.',
+  mua:'Quan tâm quy hoạch, hạ tầng, giá trị 5 đến 10 năm. Nghĩ theo danh mục chứ không theo từng căn lẻ.',
+  tv:'Cho xem quy hoạch, bản đồ, lộ trình hạ tầng. Nói về chiến lược dài hạn.',
+  loai:'Đất nền quy hoạch rõ, khu đô thị lớn, quỹ đất, tài sản đầu tư dài hạn.',
+  rui:'Nói chung chung về tiềm năng, bỏ qua pháp lý quy hoạch, chỉ chạy theo ngắn hạn.',
+  hop:[2,4,6,8],khac:[3,5]},
+ 33:{t:'Số Master của người che chở: tận tâm, cho đi, đặt người khác lên trước.',
+  tc:'Ân cần, vị tha, truyền cảm hứng. Hy sinh quá mức, khó nói không. Khi áp lực, họ có thể hành xử như số 6.',
+  tcam:'Xem gia đình và cộng đồng là trung tâm cuộc sống.',
+  tien:'Chi cho người thân trước, bản thân sau.',
+  nghe:'Giáo dục, chăm sóc, y tế, tâm lý, hoạt động xã hội.',
+  sk:'Gánh áp lực của người khác, dễ kiệt sức.',
+  mua:'Mua nhà để cả nhà an tâm, nhiều thế hệ cùng ở. Rất nhạy với giọng điệu ép buộc.',
+  tv:'Chân thành, giữ lời tuyệt đối, hỏi nhu cầu từng người, đề xuất cách thanh toán nhẹ gánh.',
+  loai:'Nhà nhiều thế hệ, khu có cộng đồng, gần trường học và cơ sở y tế.',
+  rui:'Giọng bán hàng ép, nói xấu đối thủ, bỏ qua nhu cầu người đi cùng.',
+  hop:[2,3,6,9],khac:[1,5,7]}
+};
+var FIELDS=[['t','Tổng quan'],['tc','Tính cách'],['tcam','Gia đình và tình cảm'],['tien','Thái độ với tiền bạc'],['nghe','Nghề nghiệp thường gặp'],['sk','Sức khỏe và căng thẳng'],['mua','Cách mua bất động sản'],['tv','Cách tư vấn hiệu quả'],['loai','Sản phẩm phù hợp'],['rui','Điều dễ làm khách rút lui']];
+var ROLE={
+ exp:'Tài năng và cách khách thể hiện ra thế giới, thường là thế mạnh nghề nghiệp. Cho biết khách hành động thế nào khi phải ra quyết định.',
+ soul:'Mong muốn thật sự trong lòng, điều khiến khách thấy thỏa mãn. Chạm đúng số này, khách sẽ mở lòng và tin bạn.',
+ per:'Ấn tượng đầu tiên người khác thấy ở khách. Có thể khác với con người bên trong, nên đừng kết luận chỉ từ số này.',
+ bday:'Tài năng bẩm sinh, nét nổi bật dễ thấy từ nhỏ.',
+ att:'Phản ứng đầu tiên khi gặp tình huống mới hoặc khi bị hỏi bất ngờ.',
+ mat:'Con người khách trở thành từ khoảng 35 đến 40 tuổi trở đi. Tính bằng số chủ đạo cộng số biểu đạt.'
+};
+var DAYM=['','Tự lập, dám dẫn đầu','Hòa hợp, tế nhị','Biểu đạt, sáng tạo','Kỷ luật, thực tế','Tự do, linh hoạt','Trách nhiệm, chăm lo','Phân tích, nội tâm','Tham vọng, tài chính','Nhân văn, lý tưởng','Tự lập mạnh, có chính kiến (1)','Trực giác nhạy, truyền cảm hứng (Master)','Giao tiếp, sáng tạo (3)','Làm việc chăm, kỷ luật; hay gặp trắc trở thủ tục (4)','Thích thay đổi, trải nghiệm (5)','Chăm lo, thẩm mỹ, được quý mến (6)','Phân tích, đôi lúc cô độc (7)','Trí tuệ, có đầu óc tài chính (8)','Bản lĩnh, nhân đạo (9)','Độc lập, tham vọng (1)','Hợp tác, nhạy cảm (2)','Sáng tạo, xã giao tốt (3)','Kiến tạo, tầm nhìn lớn (Master 22)','Linh hoạt, giao tiếp nhanh (5)','Gia đình, hòa hợp (6)','Phân tích, trực giác (7)','Trách nhiệm, năng lực tài chính (8)','Lý tưởng, chiều sâu (9)','Lãnh đạo, tự lập (1)','Nhạy cảm, trực giác (Master 11)','Biểu đạt, sáng tạo (3)','Thực tế, xây dựng (4)'];
+var YEAR_TIP={1:'Chủ động đề xuất phương án mới. Khách sẵn sàng bắt đầu.',2:'Kiên nhẫn, chờ đồng thuận. Đừng thúc, giữ liên lạc đều.',3:'Khách hứng khởi dễ nói chuyện, nhưng nên chốt bằng văn bản ngay.',4:'Thời điểm rất tốt để xử lý hồ sơ, mua để ở, quyết định có kế hoạch.',5:'Khách dễ đổi ý hoặc muốn di chuyển. Ưu tiên điều khoản linh hoạt.',6:'Năm của gia đình, rất hợp mua nhà để ở. Mời cả nhà cùng xem.',7:'Khách thận trọng, tìm hiểu nhiều. Gửi tài liệu, đừng giục.',8:'Hợp đàm phán, đầu tư, chốt giá. Nói bằng con số.',9:'Khép lại chu kỳ. Hợp bán, thanh lý. Mua mới nên cân nhắc kỹ.'};
+var SUBTXT={9:'Rất tự tin, giữ bình tĩnh tốt khi có biến động.',8:'Khá vững khi gặp tình huống bất ngờ.',7:'Khá vững, đôi lúc cần thời gian để ổn định lại.',6:'Hay lúng túng khi bị bất ngờ, cần được trấn an.',5:'Dễ lo lắng khi có thay đổi lớn, nên đưa thông tin từng bước.',4:'Dễ hoảng khi gặp tình huống mới. Hãy giữ giọng nhẹ, rõ ràng và đưa từng bước.',3:'Rất dễ choáng khi gặp biến động. Tránh dồn thông tin.',2:'Rất dễ choáng khi gặp biến động. Tránh dồn thông tin.',1:'Rất dễ choáng khi gặp biến động. Tránh dồn thông tin.',0:'Rất dễ choáng khi gặp biến động. Tránh dồn thông tin.'};
+
+/* ---------- Dữ liệu bổ sung cho thần số học ---------- */
+var NUMS=[1,2,3,4,5,6,7,8,9,11,22,33];
+function mk(arr){var o={};NUMS.forEach(function(n,i){o[n]=arr[i];});return o;}
+var LPX2={};
+(function(){
+ var F={
+ ap:['Trở nên độc đoán, nóng nảy, ít nghe ai.','Rút lui, im lặng, hoặc quá phụ thuộc ý kiến người khác.','Nói nhiều hơn, phân tán, hoặc đùa để né vấn đề.','Trở nên cứng nhắc, bám chặt quy trình, hay chỉ trích.','Bốc đồng, muốn bỏ đi hoặc đổi hướng ngay.','Lo lắng, ôm đồm, hay can thiệp chuyện người khác.','Thu mình, nghi ngờ, im lặng kéo dài.','Kiểm soát chặt, ép giá, cứng rắn quá mức.','Dao động cảm xúc, dễ thất vọng, hay nhắc chuyện cũ.','Căng thẳng thần kinh, hành xử như số 2: dè dặt, phụ thuộc.','Tự đặt áp lực quá lớn, hành xử như số 4: cứng nhắc.','Gánh quá nhiều cho người khác, hành xử như số 6: lo lắng, ôm đồm.'],
+ tk:['Dẫn dắt rõ ràng, truyền động lực.','Khéo léo kết nối, tạo sự đồng thuận.','Truyền cảm hứng, tạo không khí vui và cởi mở.','Đáng tin, làm việc có hệ thống và giữ lời.','Linh hoạt, tìm ra cơ hội mới.','Chăm lo chu đáo, tạo cảm giác an toàn.','Nhìn sâu, đưa ra nhận định chính xác.','Điều hành hiệu quả, nắm bắt cơ hội đúng lúc.','Rộng lượng, nhìn xa, kết nối con người.','Truyền cảm hứng bằng trực giác tinh tế.','Biến tầm nhìn lớn thành kết quả cụ thể.','Nâng đỡ người khác bằng sự tận tâm vô điều kiện.'],
+ bh:['Biết lắng nghe và hợp tác mà không mất bản sắc.','Dám khẳng định ý kiến của mình.','Tập trung và hoàn thành điều đã bắt đầu.','Linh hoạt hơn, chấp nhận thay đổi.','Kiên định và có trách nhiệm với cam kết.','Biết buông bớt và chăm sóc bản thân.','Tin người và chia sẻ cảm xúc.','Cân bằng giữa tiền bạc, quyền lực với các giá trị khác.','Buông quá khứ, đặt ranh giới khi cho đi.','Tin vào trực giác và giữ bình tĩnh.','Biến tầm nhìn thành hành động mà không tự gây áp lực.','Chăm sóc bản thân trước khi lo cho người khác.'],
+ qd:['Nhanh, tự quyết. Thường chốt trong 1 đến 2 buổi xem.','Chậm, cần đồng thuận. Có thể mất nhiều tuần.','Nhanh theo cảm hứng nhưng dễ đổi ý khi nguội.','Chậm, cần đủ hồ sơ. Thường vài tuần đến vài tháng.','Rất nhanh hoặc rất chậm và dễ đổi ý. Cần các bước nhỏ liên tục.','Vừa phải, cần cả nhà đồng ý.','Chậm, cần tự nghiên cứu kỹ.','Nhanh khi con số đạt kỳ vọng, đàm phán kỹ.','Vừa phải, quyết theo giá trị. Có thể hoãn vì lo cho người khác.','Theo cảm nhận: chốt ngay khi thấy “đúng”, hoặc không chốt.','Chậm và có kế hoạch, nhưng quyết lớn khi đã tin.','Chậm, đặt nhu cầu người thân lên trước.'],
+ nx:['Vị trí, mặt tiền, điểm nổi bật, cảm giác sở hữu.','Không khí, sự yên tĩnh, hàng xóm, cảm giác ấm cúng.','Ánh sáng, thẩm mỹ, view, chỗ tiếp khách.','Kết cấu, vật liệu, chất lượng hoàn thiện, giấy tờ.','Giao thông, tiện ích, tính linh hoạt, khả năng cho thuê.','Phòng của con, bếp, an toàn, trường học gần.','Riêng tư, yên tĩnh, thông số kỹ thuật, chỗ làm việc.','Vị thế khu vực, giá trị tăng thêm, thanh khoản.','Cộng đồng, cây xanh, không gian chung, ý nghĩa của nơi ở.','Cảm giác tổng thể và không khí của không gian.','Quy hoạch, hạ tầng, quy mô và tiềm năng lâu dài.','Sự an tâm cho cả nhà nhiều thế hệ, gần trường và y tế.'],
+ tu:['Phản ứng thẳng, mặc cả ngay hoặc bỏ đi. Cho họ thấy quyền được chọn.','Im lặng, nói “để xem lại”. Hỏi nhẹ nỗi lo thật sự.','Có thể nản hoặc đùa cho qua. Gợi lại điều họ thích nhất.','Đòi bảng chi tiết, so sánh từng khoản. Đưa số liệu minh bạch.','Chuyển sang chỗ khác ngay. Đưa phương án linh hoạt.','Lo cho ngân sách gia đình. Nhấn vào giá trị lâu dài và sự an tâm.','Rút lui để suy nghĩ. Đừng giục, gửi thêm tài liệu.','Mặc cả mạnh. Dùng giao dịch so sánh và lý do giá.','Đắn đo về giá trị. Giúp họ thấy giá trị sử dụng thực tế.','Cảm thấy không đúng thì rút lui. Hỏi cảm giác trước, bàn giá sau.','Hỏi về giá trị dài hạn. Trình bày quy hoạch và lộ trình.','Tự trách vì chưa đủ khả năng lo cho gia đình. Đưa phương án thanh toán nhẹ gánh.'],
+ sau:['Giữ liên lạc ngắn gọn, báo cơ hội mới. Họ hay giới thiệu người cùng đẳng cấp.','Hỏi thăm chân thành. Họ trung thành và giới thiệu bạn bè, người thân.','Chia sẻ tin vui, mời sự kiện. Họ truyền miệng tốt.','Gửi tài liệu bàn giao đầy đủ, báo tiến độ chính xác.','Giữ liên lạc đều, báo cơ hội mới. Họ có thể quay lại mua tiếp rất nhanh.','Hỏi thăm gia đình, giúp việc nhà mới. Họ giới thiệu họ hàng.','Ít tin nhưng chất lượng. Họ đánh giá cao sự tôn trọng riêng tư.','Báo giá thị trường, cơ hội đầu tư tiếp theo. Họ là khách đầu tư lặp lại.','Mời vào cộng đồng cư dân. Họ nhớ sự chân thành.','Giữ tương tác nhẹ nhàng, tinh tế.','Báo tiến độ hạ tầng, quy hoạch. Họ có thể mua thêm theo kế hoạch dài hạn.','Quan tâm cả gia đình. Họ giới thiệu nhiều người.']
+ };
+ NUMS.forEach(function(n,i){LPX2[n]={};Object.keys(F).forEach(function(k){LPX2[n][k]=F[k][i];});});
+})();
+var FIELDS2=[['ap','Khi chịu áp lực'],['tk','Khi ở trạng thái tốt nhất'],['bh','Bài học cuộc đời'],['qd','Nhịp ra quyết định'],['nx','Khi xem nhà họ để ý'],['tu','Khi giá cao hoặc bị từ chối'],['sau','Sau khi mua']];
+var ROLEX={
+ exp:mk(['Giỏi khởi xướng, lãnh đạo, tự quyết. Làm tốt nhất khi được toàn quyền.','Giỏi phối hợp, thương lượng, làm việc nhóm và chi tiết.','Giỏi diễn đạt, thuyết phục, sáng tạo và truyền cảm hứng.','Giỏi tổ chức, xây hệ thống, làm việc kỷ luật và chính xác.','Giỏi thích nghi, bán hàng, giao tiếp, xử lý nhiều việc cùng lúc.','Giỏi chăm sóc, hòa giải, tạo không khí ấm áp và có trách nhiệm.','Giỏi phân tích, nghiên cứu, tìm ra điểm mấu chốt.','Giỏi quản trị, đàm phán, tổ chức nguồn lực và tiền bạc.','Giỏi nhìn toàn cảnh, cảm hóa người khác, làm vì mục tiêu lớn.','Giỏi truyền cảm hứng, nhìn ra điều người khác chưa thấy.','Giỏi biến kế hoạch lớn thành thực tế, quản lý dự án quy mô.','Giỏi dẫn dắt bằng tình thương, nâng đỡ người khác phát triển.']),
+ soul:mk(['Khao khát tự do quyết định và được công nhận là người dẫn đầu.','Khao khát hòa bình, được yêu thương và có người đồng hành đáng tin.','Khao khát được bày tỏ, vui vẻ và được mọi người yêu mến.','Khao khát sự ổn định, trật tự và nền tảng chắc chắn.','Khao khát tự do, thay đổi và trải nghiệm.','Khao khát một tổ ấm, được cần đến và chăm lo người thân.','Khao khát sự thật, tri thức và không gian yên tĩnh riêng tư.','Khao khát thành công, an toàn tài chính và được tôn trọng.','Khao khát cống hiến, làm điều có ý nghĩa cho người khác.','Khao khát cảm hứng, ý nghĩa tinh thần và sự thấu hiểu sâu sắc.','Khao khát xây dựng điều to lớn, bền vững, để lại di sản.','Khao khát chăm sóc, nâng đỡ và chữa lành cho người xung quanh.']),
+ per:mk(['Trông tự tin, mạnh mẽ, có khí chất lãnh đạo.','Trông dịu dàng, dễ gần, thân thiện.','Trông duyên dáng, vui vẻ, nói chuyện cuốn hút.','Trông nghiêm túc, đáng tin, gọn gàng.','Trông năng động, hấp dẫn, nhiều năng lượng.','Trông ấm áp, chu đáo, đáng mến.','Trông điềm tĩnh, bí ẩn, hơi xa cách.','Trông quyền lực, thành đạt, có uy.','Trông rộng lượng, ấm áp, có chiều sâu.','Trông tinh tế, nhạy cảm, có khí chất đặc biệt.','Trông vững vàng, có tầm vóc, gây ấn tượng nghiêm túc.','Trông hiền hậu, vị tha, khiến người khác muốn tin cậy.']),
+ bday:mk(['Từ nhỏ đã thích tự quyết, dám đi đầu.','Từ nhỏ biết lắng nghe, dễ hòa hợp.','Có khiếu giao tiếp, sáng tạo từ sớm.','Có tính kỷ luật và thực tế bẩm sinh.','Nhanh nhạy, thích khám phá và thay đổi.','Có tinh thần trách nhiệm, thích chăm sóc người khác.','Có óc phân tích, thích tự suy ngẫm.','Có đầu óc tổ chức và nhạy với tiền bạc.','Giàu lòng trắc ẩn, nhìn xa trông rộng.','Trực giác nhạy, dễ cảm nhận không khí xung quanh.','Có tầm nhìn lớn và năng lực thực hiện.','Tận tâm, sẵn lòng hy sinh cho người khác.']),
+ att:mk(['Phản ứng bằng cách hành động ngay và tự quyết.','Phản ứng bằng cách lắng nghe, quan sát rồi mới đáp.','Phản ứng bằng cách nói chuyện, đùa vui, giữ nét mặt tươi.','Phản ứng bằng cách hỏi chi tiết và kiểm tra thực tế.','Phản ứng bằng tò mò, thử ngay hoặc muốn đổi hướng.','Phản ứng bằng cách nghĩ đến người thân và trách nhiệm.','Phản ứng bằng im lặng, phân tích, giữ khoảng cách.','Phản ứng bằng cách cân nhắc lợi hại và nắm chủ động.','Phản ứng bằng sự cảm thông, nhìn tổng thể.','Phản ứng theo trực giác, có thể đổi nhanh theo cảm nhận.','Phản ứng bằng cách nhìn bức tranh lớn, tính đường dài.','Phản ứng bằng cách quan tâm đến cảm xúc người khác trước.']),
+ mat:mk(['Càng lớn tuổi càng độc lập, muốn tự làm chủ.','Càng lớn tuổi càng coi trọng quan hệ và sự hòa hợp.','Càng lớn tuổi càng thoải mái thể hiện bản thân.','Càng lớn tuổi càng cần ổn định và sự chắc chắn.','Càng lớn tuổi càng muốn tự do, thay đổi.','Càng lớn tuổi càng gắn với gia đình, trách nhiệm.','Càng lớn tuổi càng hướng nội, thích tri thức.','Càng lớn tuổi càng coi trọng quyền lực, tài sản và vị thế.','Càng lớn tuổi càng hướng đến cộng đồng, giá trị sống.','Càng lớn tuổi càng nghe theo trực giác và mục đích sống.','Càng lớn tuổi càng muốn làm điều to lớn, bền vững.','Càng lớn tuổi càng muốn chăm sóc, truyền dạy người khác.'])
+};
+var PINX={1:'Giai đoạn tự lập, khởi nghiệp. Khách chủ động tìm nhà riêng của mình.',2:'Giai đoạn hợp tác, xây quan hệ. Quyết định mua thường cùng người thân.',3:'Giai đoạn sáng tạo, mở rộng giao thiệp. Thích nhà đẹp, nhiều ánh sáng, có chỗ tiếp khách.',4:'Giai đoạn xây nền, làm chăm chỉ, tích lũy. Rất hợp mua nhà có giấy tờ chắc chắn.',5:'Giai đoạn thay đổi, di chuyển, nhiều cơ hội. Nhu cầu của khách dễ đổi, thích linh hoạt.',6:'Giai đoạn gia đình, trách nhiệm, tổ ấm. Rất hợp mua nhà để ở lâu dài.',7:'Giai đoạn học hỏi, nội tâm. Khách thận trọng, ít chi khoản lớn.',8:'Giai đoạn tiền bạc, quyền lực, gặt hái. Hợp đầu tư và mua tài sản lớn.',9:'Giai đoạn hoàn thiện, buông bỏ. Khách có thể bán bớt, đổi nhà, hướng về giá trị sống.',11:'Giai đoạn trực giác và cảm hứng cao. Khách quyết theo cảm nhận.',22:'Giai đoạn xây dựng lớn, dự án dài hạn. Khách sẵn sàng đầu tư quy mô.',33:'Giai đoạn phụng sự, chăm lo gia đình lớn và cộng đồng.'};
+var CHALX={0:'Không có thử thách cụ thể, có thể lúng túng khi chọn hướng. Hãy giúp họ rõ tiêu chí.',1:'Cân bằng giữa tự tin và phụ thuộc ý người khác. Khuyến khích họ khẳng định ý kiến.',2:'Quá nhạy cảm, hay tự ti. Nói nhẹ nhàng, tránh phê bình.',3:'Ngại bộc lộ hoặc phân tán. Cần thời gian chốt.',4:'Cứng nhắc hoặc thiếu kỷ luật. Đưa quy trình rõ.',5:'Bốc đồng hoặc quá sợ thay đổi. Giúp họ cân nhắc.',6:'Cầu toàn, quá lo cho người khác. Nhắc họ ưu tiên bản thân.',7:'Hoài nghi, khó tin. Minh bạch thông tin.',8:'Chạy theo vật chất hoặc quá sợ rủi ro. Cân bằng giữa lợi nhuận và an tâm.'};
+var PD_TIP={1:['Hợp quyết định, khởi đầu, gặp trực tiếp để chốt phương án.',1],2:['Hợp lắng nghe, bàn bạc, gặp cùng người thân. Tránh ép quyết.',0],3:['Hợp tham quan, trò chuyện cởi mở, xem căn đẹp.',1],4:['Hợp xử lý hồ sơ, kiểm tra pháp lý, làm việc chi tiết.',1],5:['Ngày nhiều thay đổi, dễ sai hẹn. Cần phương án dự phòng.',-1],6:['Hợp xem nhà cùng gia đình, bàn chuyện tổ ấm.',1],7:['Khách thích yên tĩnh. Hợp gửi tài liệu, tránh gặp đông người.',0],8:['Hợp đàm phán giá, đặt cọc, ký hợp đồng.',1],9:['Hợp kết thúc việc dang dở. Không nên chốt việc lớn mới.',-1]};
+
+/* ---------- Dữ liệu mở rộng lần 3 ---------- */
+var PYX={
+ 1:{ch:'Khởi đầu chu kỳ mới, gieo hạt.',kh:'Muốn bắt đầu điều mới, thường là căn nhà đầu tiên hoặc chuyển chỗ ở.',ru:'Nóng vội, quyết khi chưa đủ thông tin.',tv:'Đưa phương án rõ ràng, giúp họ chủ động chọn, đề nghị bước đầu nhỏ.',sp:'Căn đầu tiên, nhà mới hoàn toàn, vị trí có tiềm năng tăng giá.',nh:'Nửa đầu năm thuận để bắt đầu, nửa cuối nên hoàn tất hồ sơ.'},
+ 2:{ch:'Kiên nhẫn, hợp tác, chờ đợi.',kh:'Muốn bàn bạc, cần sự đồng thuận của người thân.',ru:'Giao dịch kéo dài, dễ trì hoãn.',tv:'Giữ liên lạc nhẹ nhàng, mời người thân cùng xem, đừng thúc.',sp:'Căn ấm cúng gần người thân, khu yên tĩnh.',nh:'Giao dịch thường chậm, dành thời gian xây niềm tin.'},
+ 3:{ch:'Giao lưu, sáng tạo, mở rộng quan hệ.',kh:'Muốn nhà đẹp, có chỗ tiếp khách, cộng đồng sôi nổi.',ru:'Phân tán, hứng khởi rồi nguội, chi tiêu vượt dự tính.',tv:'Dùng hình ảnh, câu chuyện. Chốt bằng văn bản khi họ còn hứng.',sp:'Căn thiết kế đẹp, khu nhiều tiện ích xã hội.',nh:'Hợp tổ chức xem nhà theo nhóm, sự kiện mở bán.'},
+ 4:{ch:'Xây nền, làm việc chăm, hoàn thiện.',kh:'Muốn sự chắc chắn, hồ sơ đầy đủ, mua để ở lâu dài.',ru:'Quá cẩn trọng, soi từng chi tiết, chậm.',tv:'Gửi hồ sơ trước, chia quy trình từng bước, đúng hẹn.',sp:'Nhà có sổ riêng, đã hoàn thiện, kết cấu bền.',nh:'Một trong những năm tốt nhất để hoàn tất giao dịch có kế hoạch.'},
+ 5:{ch:'Thay đổi, chuyển động, tự do.',kh:'Muốn đổi chỗ ở, thử khu mới, cần sự linh hoạt.',ru:'Dễ đổi ý, bỏ giữa chừng, nhu cầu thay đổi liên tục.',tv:'Nhiều lựa chọn, nhịp nhanh, điều khoản linh hoạt, theo dõi sát.',sp:'Căn hộ trung tâm, dễ cho thuê, thanh khoản cao.',nh:'Dễ có biến động, nên luôn có phương án dự phòng.'},
+ 6:{ch:'Gia đình, trách nhiệm, tổ ấm.',kh:'Muốn nhà để cả nhà an cư, gần trường và y tế.',ru:'Lo xa, đắn đo vì nghĩ cho người khác.',tv:'Mời cả nhà xem, nhấn vào an toàn và sự yên tâm.',sp:'Nhà phố khu dân cư, căn hộ 2 đến 3 phòng ngủ.',nh:'Rất hợp mua nhà để ở, nhất là khi gia đình có thay đổi.'},
+ 7:{ch:'Chiêm nghiệm, học hỏi, hướng nội.',kh:'Muốn tìm hiểu kỹ, ít vội, cần không gian riêng.',ru:'Trì hoãn, nghi ngờ, im lặng kéo dài.',tv:'Gửi tài liệu kỹ, đừng giục, trả lời chính xác.',sp:'Nhà yên tĩnh, nhiều cây xanh, có phòng làm việc riêng.',nh:'Khách chậm lại. Đây là năm để xây niềm tin cho tương lai.'},
+ 8:{ch:'Tiền bạc, quyền lực, gặt hái.',kh:'Sẵn sàng đầu tư, quan tâm lợi suất, muốn tài sản có giá trị.',ru:'Mặc cả mạnh, kỳ vọng cao, cứng rắn.',tv:'Nói bằng số, so sánh giao dịch, tôn trọng thời gian.',sp:'Mặt tiền, shophouse, văn phòng, bất động sản cao cấp.',nh:'Năm thuận để đàm phán, chốt giá, mua tài sản lớn.'},
+ 9:{ch:'Kết thúc chu kỳ, buông bỏ, thanh lọc.',kh:'Muốn bán, thanh lý, đổi nhà hoặc dọn dẹp tài sản.',ru:'Mệt mỏi, thiếu động lực bắt đầu việc lớn mới.',tv:'Hỗ trợ bán, đổi, hoàn tất thủ tục cũ. Đừng ép mua mới.',sp:'Nhà để đổi, thu nhỏ, hoặc chuyển về nơi gần gũi hơn.',nh:'Hợp hoàn tất việc dở dang, chuẩn bị cho chu kỳ mới năm sau.'}
+};
+var PYF=[['ch','Chủ đề của năm'],['kh','Khách thường muốn'],['ru','Rủi ro khi tư vấn'],['tv','Cách tư vấn'],['sp','Sản phẩm hợp'],['nh','Nhịp trong năm']];
+var KARMAX={13:'Biểu hiện: dễ nản khi gặp trắc trở, hay thấy công sức không được đền đáp. Với khách: chia thủ tục thành bước nhỏ và ghi nhận từng tiến triển.',14:'Biểu hiện: dễ thái quá hoặc bốc đồng khi chi tiêu, khó cam kết. Với khách: giữ khung ngân sách rõ ràng, cho thời gian cân nhắc.',16:'Biểu hiện: cái tôi dễ bị thử thách, có thể đổi quyết định đột ngột. Với khách: tránh tranh luận, để họ giữ thể diện, chuẩn bị phương án dự phòng.',19:'Biểu hiện: ngại nhờ vả, muốn tự làm tất cả. Với khách: chủ động hỗ trợ một cách khéo để họ không thấy mất mặt.'};
+var EXC={1:'Cái tôi rất lớn, dễ độc đoán.',2:'Quá nhạy cảm, dễ tổn thương.',3:'Hay nói, hay phân tán hoặc quá chỉ trích.',4:'Quá cứng nhắc, cầu toàn về thủ tục.',5:'Bốc đồng, khó kiểm soát cảm xúc.',6:'Quá bảo bọc, hay can thiệp.',7:'Quá khép kín, hoài nghi.',8:'Quá coi trọng tiền bạc, ham kiểm soát.',9:'Quá lý tưởng hóa, dễ thất vọng.'};
+
+/* ---------- Dữ liệu lần 4: tổng quan khách ---------- */
+var MOTIVE=mk([
+ ['Khẳng định vị thế và quyền tự chủ: một nơi hoàn toàn của riêng mình.','Căn nhà này sẽ nói điều gì về anh/chị với mọi người?'],
+ ['An cư cùng người thân, tìm sự ổn định về tinh thần.','Ai sẽ sống cùng và điều gì giúp mọi người thấy dễ chịu nhất?'],
+ ['Một không gian đẹp để sống vui, tiếp khách và thể hiện phong cách.','Anh/chị có hay tiếp bạn bè hoặc tổ chức gì ở nhà không?'],
+ ['Tích lũy tài sản chắc chắn, an toàn lâu dài.','Anh/chị cần thêm điều gì để thấy khoản này thật sự an toàn?'],
+ ['Cơ hội và sự linh hoạt: nơi dễ thay đổi, cho thuê hoặc bán lại.','Trong 3 đến 5 năm tới, kế hoạch của anh/chị có thể thay đổi thế nào?'],
+ ['Tổ ấm cho gia đình, vì con cái và cha mẹ.','Gia đình mình cần điều gì nhất ở ngôi nhà mới?'],
+ ['Một chốn riêng tư, yên tĩnh để làm việc và nghỉ ngơi.','Anh/chị cần yên tĩnh đến mức nào để làm việc và nghỉ ngơi?'],
+ ['Đầu tư sinh lời và khẳng định thành công.','Anh/chị kỳ vọng lợi suất hoặc mức tăng giá bao nhiêu?'],
+ ['Sống có ý nghĩa, gần thiên nhiên, cộng đồng tốt.','Điều gì khiến một nơi ở trở nên có ý nghĩa với anh/chị?'],
+ ['Tìm nơi mang lại cảm giác đúng đắn và cảm hứng.','Khi nghĩ đến việc về đây mỗi ngày, anh/chị cảm thấy thế nào?'],
+ ['Xây tài sản và nền tảng dài hạn, thậm chí để lại cho thế hệ sau.','Anh/chị muốn tài sản này ở đâu sau 10 năm?'],
+ ['Che chở cho cả gia đình lớn, nhiều thế hệ.','Mọi người trong nhà cần gì để cùng thấy an tâm?']
+]);
+var MOT={};NUMS.forEach(function(n){MOT[n]={mc:MOTIVE[n][0],xn:MOTIVE[n][1]};});
+var DEC=mk(['Tự quyết. Người thân chỉ tham khảo. Hãy để họ có cảm giác chính họ là người chọn.','Quyết cùng người thân gần nhất. Hãy tạo sự đồng thuận của cả nhóm.','Quyết theo cảm hứng và hay hỏi bạn bè. Hình ảnh đẹp và lời khen của người họ tin sẽ có sức nặng.','Tự nghiên cứu, hay nhờ người am hiểu như luật sư hoặc người trong nghề. Hồ sơ minh bạch là cách ảnh hưởng tốt nhất.','Tự quyết nhưng dễ đổi ý khi có lựa chọn khác. Dùng các bước nhỏ và điều khoản linh hoạt.','Quyết cùng gia đình, ưu tiên ý con và cha mẹ. Hãy thuyết phục cả nhà cùng đến xem.','Tự phân tích, ít hỏi ai. Tài liệu chính xác và thời gian riêng là cách ảnh hưởng tốt nhất.','Tự quyết sau khi tính toán, có thể tham khảo cố vấn tài chính. Số liệu và giao dịch so sánh có sức nặng.','Quyết theo giá trị nhưng hay xin ý kiến người thân và bạn bè. Sự chân thành có sức nặng nhất.','Quyết theo cảm nhận, đôi khi hỏi một người tin cẩn. Không gian và không khí buổi xem là yếu tố quyết định.','Quyết theo kế hoạch dài hạn, hay có cố vấn riêng. Quy hoạch và dữ liệu có sức nặng.','Quyết sau khi hỏi cả nhà. Sự chân thành và việc bạn lo cho cả nhà sẽ thuyết phục họ.']);
+var BUYSIG=mk(['Hỏi về thủ tục, đặt cọc, hoặc tự đưa ra điều kiện. Quay lại xem lần hai một mình.','Dẫn người thân đến xem lần hai, hỏi “mọi người thấy sao”, bắt đầu nói “nhà mình”.','Nói nhiều về cách bài trí, chụp ảnh, kể cho bạn bè. Gọi nơi đó là “nhà tôi”.','Hỏi chi tiết về tiến độ thanh toán, nhờ xem lại hợp đồng, đặt câu hỏi pháp lý cụ thể.','Hỏi về cách bán lại, cho thuê, chuyển nhượng. Hỏi nhanh về tiến độ.','Hỏi về trường học, đường đi của con, bố trí phòng cho từng người.','Im lặng đo đạc, chụp ảnh kỹ thuật, xin thêm tài liệu cụ thể.','Đưa ra mức giá và điều kiện cụ thể, so sánh với giao dịch khác rồi nói sẵn sàng nếu đạt giá.','Hỏi về cư dân và cộng đồng, nói chuyện với người đang sống ở đó.','Ngồi lại lâu trong không gian, nói “nơi này cho mình cảm giác dễ chịu”.','Hỏi về quy hoạch, pháp lý đất, tiến độ hạ tầng. Có thể mang cố vấn đến.','Mời cả nhà đến xem lần nữa, hỏi cách thanh toán nhẹ gánh, nói về kế hoạch cho cả nhà.']);
+var OUTSIG=mk(['Trả lời cộc, nhìn đồng hồ, nói “để tôi tự lo” hoặc ngưng liên lạc sau khi bị thúc.','Nói “để hỏi lại gia đình” nhiều lần, trả lời chậm, tránh gặp trực tiếp.','Hết hứng, trả lời ngắn, quay sang chuyện khác hoặc đột ngột xem chỗ khác.','Hỏi lại cùng một câu về pháp lý nhiều lần, xin thêm giấy tờ mãi không dừng.','Nói đang xem chỗ khác, hẹn rồi hủy, không phản hồi vài ngày.','Nói “chưa tiện với con”, “bố mẹ chưa đồng ý”, lo về ngân sách gia đình.','Im lặng kéo dài, không đọc tin nhắn, chỉ nói “tôi sẽ cân nhắc”.','Mặc cả liên tục, nói “chỗ khác rẻ hơn”, thêm điều kiện sát giờ chốt.','Nói “mình thấy chưa đúng lắm”, lo cho người khác hoặc ý nghĩa, ít bàn giá.','Nói “mình chưa cảm thấy đúng”, tâm trạng thay đổi, không giải thích rõ lý do.','Hỏi về dự án quá nhỏ, nói “chưa đúng với kế hoạch của tôi”.','Tự trách vì chưa đủ lo cho gia đình, nói “để lo cho mọi người xong đã”.']);
+var SIGNX={
+ 'Ma Kết':{qd:'Quyết chậm, có kế hoạch, cần thấy rõ lợi ích dài hạn.',tien:'Thận trọng, tiết kiệm, tính kỹ chi phí vận hành.',nhay:'Bị coi là thiếu nghiêm túc hoặc thiếu số liệu.',mo:'Em đã chuẩn bị bảng số liệu và pháp lý, mình đi qua từng mục nhé.'},
+ 'Bảo Bình':{qd:'Quyết theo nguyên tắc riêng, thích khác biệt.',tien:'Chi cho thiết kế và công nghệ, ít chạy theo số đông.',nhay:'Bị so sánh với số đông hoặc bị áp khuôn mẫu.',mo:'Căn này khác biệt ở điểm riêng của nó, mình xem thử nhé.'},
+ 'Song Ngư':{qd:'Quyết theo cảm giác, dễ bị ảnh hưởng.',tien:'Dễ chi theo cảm xúc, ngại nói chuyện tiền.',nhay:'Sự thô cứng, ồn ào, bị thúc.',mo:'Anh/chị cứ cảm nhận không gian trước, mình bàn thêm sau.'},
+ 'Bạch Dương':{qd:'Quyết nhanh, ghét chờ đợi.',tien:'Chi nhanh khi thích, dễ vượt ngân sách.',nhay:'Thủ tục dài, bị làm chậm.',mo:'Em đi thẳng vào điểm quan trọng nhất của căn này nhé.'},
+ 'Kim Ngưu':{qd:'Quyết chậm, thích chắc chắn.',tien:'Chi mạnh cho chất lượng thật, ghét hàng kém.',nhay:'Bị thúc giục, vật liệu kém.',mo:'Mình xem kỹ chất lượng hoàn thiện, anh/chị cứ thong thả.'},
+ 'Song Tử':{qd:'Hay so sánh nhiều phương án, dễ đổi ý.',tien:'Chi linh hoạt, thích có nhiều lựa chọn.',nhay:'Thông tin một chiều, bị trả lời chậm.',mo:'Em có vài phương án để mình so sánh nhanh nhé.'},
+ 'Cự Giải':{qd:'Quyết theo cảm giác an toàn, hay hỏi người thân.',tien:'Chi nhiều cho tổ ấm, tiết kiệm cho gia đình.',nhay:'Cảm giác lạnh lùng, thiếu an toàn.',mo:'Em muốn hiểu gia đình mình cần gì để thấy an tâm nhất.'},
+ 'Sư Tử':{qd:'Quyết nhanh khi cảm thấy được trân trọng.',tien:'Hào phóng cho thứ có đẳng cấp.',nhay:'Bị coi thường, sản phẩm bình thường.',mo:'Em chọn riêng căn nổi bật nhất cho mình xem trước.'},
+ 'Xử Nữ':{qd:'Phân tích kỹ, soi chi tiết.',tien:'Tính từng khoản, ghét lãng phí.',nhay:'Thông tin sai, làm việc cẩu thả.',mo:'Em đã kiểm tra kỹ, kể cả điểm chưa hoàn hảo, mình xem cùng nhé.'},
+ 'Thiên Bình':{qd:'Hay phân vân, cần người giúp thu hẹp lựa chọn.',tien:'Chi cho thẩm mỹ và sự hài hòa.',nhay:'Bị ép chọn, xung đột.',mo:'Em chọn ra hai căn đẹp nhất, mình xem căn nào hợp hơn nhé.'},
+ 'Bọ Cạp':{qd:'Quyết chậm, kín, cần tin tưởng tuyệt đối.',tien:'Kín tiếng về tài chính, đầu tư có chủ đích.',nhay:'Cảm giác bị lừa, thiếu minh bạch.',mo:'Em sẽ nói rõ cả ưu và nhược điểm để mình có bức tranh trung thực.'},
+ 'Nhân Mã':{qd:'Quyết nhanh theo cảm hứng, ghét bị ràng buộc.',tien:'Chi rộng cho trải nghiệm và không gian.',nhay:'Bị gò bó, không gian chật.',mo:'Căn này thoáng và linh hoạt, mình xem thử có hợp cách anh/chị sống không.'}
+};
+var CHIX={
+ 'Tý':{tien:'Tính toán, biết tích lũy.',mua:'So sánh nhiều nơi, thích khu đủ tiện ích, dễ thanh khoản.',ky:'Chi phí ẩn.'},
+ 'Sửu':{tien:'Tiết kiệm bền bỉ, ít vay.',mua:'Chắc chắn, đất thật, ít thay đổi.',ky:'Bị thúc ép, thay đổi đột ngột.'},
+ 'Dần':{tien:'Dám chi khi thấy xứng đáng.',mua:'Thích nhà rộng thoáng, quyết nhanh khi đã tin.',ky:'Bị chỉ đạo, bị coi thường.'},
+ 'Mão':{tien:'Chi tinh tế cho sự dễ chịu.',mua:'Thích nhà nhẹ nhàng, nhiều ánh sáng.',ky:'Ồn ào, xung đột.'},
+ 'Thìn':{tien:'Hào phóng khi liên quan thể diện.',mua:'Thích nhà có điểm nhấn, hàng xóm có địa vị.',ky:'Bị coi thường, bị chê.'},
+ 'Tỵ':{tien:'Kín đáo, tính kỹ.',mua:'Nghiên cứu lâu, quyết lặng lẽ.',ky:'Bị dò xét, bị thúc ép.'},
+ 'Ngọ':{tien:'Chi nhanh, thích nơi sôi động.',mua:'Thích giao thông thuận lợi, nhà dễ ra vào.',ky:'Thủ tục dài, bị gò bó.'},
+ 'Mùi':{tien:'Hay lo, dễ bị ảnh hưởng.',mua:'Cần cảm giác ấm cúng.',ky:'Bị thúc, khu ồn ào.'},
+ 'Thân':{tien:'Linh hoạt, thích cái mới.',mua:'Nhà thiết kế thông minh, tiện ích hiện đại.',ky:'Quy trình rườm rà, nhàm chán.'},
+ 'Dậu':{tien:'Chỉn chu, tính kỹ.',mua:'Nhà gọn đẹp, giấy tờ chặt chẽ.',ky:'Cẩu thả, thông tin sai.'},
+ 'Tuất':{tien:'Thận trọng, giữ chữ tín.',mua:'Cần tin người tư vấn, thích khu an ninh.',ky:'Bị lừa, nói không thật.'},
+ 'Hợi':{tien:'Chi rộng, thích hưởng thụ.',mua:'Nhà tiện nghi, phòng ăn rộng.',ky:'Bị bắt tiết kiệm, bị ép.'}
+};
+
+/* ---------- Tính toán ---------- */
+function digsum(n){var s=0;n=Math.abs(n);while(n>0){s+=n%10;n=Math.floor(n/10);}return s;}
+function isM(n){return n===11||n===22||n===33;}
+function reduceM(n){while(n>9&&!isM(n))n=digsum(n);return n;}
+function reduce1(n){while(n>9)n=digsum(n);return n;}
+function chain(n){var a=[n];while(n>9&&!isM(n)){n=digsum(n);a.push(n);}return a;}
+var VAL={};'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(c,i){VAL[c]=(i%9)+1;});
+function cleanName(s){return s.replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');}
+function westSign(d,m){
+  var key=m*100+d,best=null,bk=-1;
+  ZODIAC.forEach(function(z){var k=z[1]*100+z[2];if(k<=key&&k>bk){bk=k;best=z;}});
+  return best||ZODIAC[0];
+}
+function canChi(y){return CAN[(y-4)%10]+' '+CHI[(y-4)%12];}
+function chiOf(y){return CHI[(y-4)%12];}
+function canIdx(y){return (y-4)%10;}
+function napAm(y){var n=((y-4)%60+60)%60;return NAP[Math.floor(n/2)];}
+function cungPhi(ly,sex){
+  if(!sex)return null;
+  var s=reduce1(digsum(ly%100)),r;
+  if(ly<2000)r=sex==='m'?10-s:s+5;else r=sex==='m'?9-s:s+6;
+  while(r>9)r-=9;while(r<=0)r+=9;
+  if(r===5)r=sex==='m'?2:8;
+  return CUNG[r];
+}
+function goodDirs(cg){return ['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'].map(function(k){return cg.d[k];});}
+function relH(a,b){
+  if(a===b)return ['Bình hòa, hợp','good'];
+  if(SINH[b]===a)return ['Được sinh, rất tốt','good'];
+  if(SINH[a]===b)return ['Mệnh sinh ra, hao nhẹ','warn'];
+  if(KHAC[a]===b)return ['Mệnh khắc, tiêu hao','warn'];
+  return ['Bị khắc, không tốt','bad'];
+}
+function inPair(list,a,b){return list.some(function(p){return p.indexOf(a)>=0&&p.indexOf(b)>=0;});}
+function relChi(a,b){
+  if(a===b)return ['Cùng tuổi','info'];
+  if(TAM_HOP.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0;}))return ['Tam hợp, rất tốt','good'];
+  if(inPair(LUC_HOP,a,b))return ['Lục hợp, tốt','good'];
+  if(inPair(LUC_XUNG,a,b))return ['Lục xung, cần lưu ý','bad'];
+  if(inPair(LUC_HAI,a,b))return ['Lục hại, hơi bất hòa','warn'];
+  return ['Bình thường','info'];
+}
+function buyYear(y,birthLy,birthChi){
+  var age=y-birthLy+1;
+  var kl=[1,3,6,8].indexOf(age%9)>=0,tt=false;
+  TAM_TAI.forEach(function(p){if(p[0].indexOf(birthChi)>=0&&p[1].indexOf(chiOf(y))>=0)tt=true;});
+  var ho=age%6,hoBad=[0,3,5].indexOf(ho)>=0;
+  return {y:y,cc:canChi(y),age:age,kl:kl,tt:tt,ho:['Lục Hoang Ốc','Nhất Kiết','Nhì Nghi','Tam Địa Sát','Tứ Tấn Tài','Ngũ Thọ Tử'][ho],hoBad:hoBad,bad:(kl?1:0)+(tt?1:0)+(hoBad?1:0)};
+}
+function analyze(name,dob,sex){
+  var p=dob.split('-').map(Number),Y=p[0],M=p[1],D=p[2];
+  var L=cleanName(name),exp=0,soul=0,per=0,nameCnt={};
+  for(var i=1;i<=9;i++)nameCnt[i]=0;
+  L.split('').forEach(function(c){var v=VAL[c];nameCnt[v]++;exp+=v;if('AEIOUY'.indexOf(c)>=0)soul+=v;else per+=v;});
+  var rd=reduceM(D),rm=reduceM(M),ry=reduceM(Y);
+  var lpSum=rd+rm+ry,lp=reduceM(lpSum);
+  var lun=solarToLunar(D,M,Y,7),ly=lun[2];
+  var dg={};for(i=1;i<=9;i++)dg[i]=0;
+  (('0'+D).slice(-2)+('0'+M).slice(-2)+Y).split('').forEach(function(c){var v=+c;if(v>0)dg[v]++;});
+  var karma=[];
+  [['ngày sinh',D],['tổng ngày tháng năm sinh',lpSum],['số biểu đạt',exp],['số linh hồn',soul],['số nhân cách',per]].forEach(function(x){
+    chain(x[1]).forEach(function(v){if(KARMA[v]&&!karma.some(function(k){return k.n===v&&k.src===x[0];}))karma.push({n:v,src:x[0]});});
+  });
+  var pin=[reduceM(rm+rd),reduceM(rd+ry)];pin.push(reduceM(pin[0]+pin[1]));pin.push(reduceM(rm+ry));
+  var m1=reduce1(M),d1=reduce1(D),y1=reduce1(Y);
+  var ch=[Math.abs(m1-d1),Math.abs(d1-y1)];ch.push(Math.abs(ch[0]-ch[1]));ch.push(Math.abs(m1-y1));
+  var lp1=reduce1(lp),end1=36-lp1;
+  var ages=[[0,end1],[end1+1,end1+9],[end1+10,end1+18],[end1+19,null]];
+  var maxc=0,passion=[];for(i=1;i<=9;i++)if(nameCnt[i]>maxc)maxc=nameCnt[i];
+  if(maxc>0)for(i=1;i<=9;i++)if(nameCnt[i]===maxc)passion.push(i);
+  var missName=[];for(i=1;i<=9;i++)if(nameCnt[i]===0)missName.push(i);
+  var now=new Date(),cy=now.getFullYear();
+  var ct=chiOf(ly),na=napAm(ly);
+  return {name:name.trim(),D:D,M:M,Y:Y,lp:lp,exp:reduceM(exp),soul:reduceM(soul),per:reduceM(per),
+    bday:reduceM(D),att:reduceM(D+M),mat:reduceM(lp+reduceM(exp)),sign:westSign(D,M),lun:lun,cc:canChi(ly),chi:ct,nap:na,
+    yinyang:canIdx(ly)%2===0?'Dương':'Âm',thienCan:CAN[canIdx(ly)]+' ('+CAN_H[canIdx(ly)]+')',
+    cung:cungPhi(ly,sex),sex:sex,ly:ly,dg:dg,karma:karma,pin:pin,ch:ch,ages:ages,passion:passion,missName:missName,
+    years:[0,1,2,3,4].map(function(k){return buyYear(cy+k,ly,ct);}),cy:cy,cm:now.getMonth()+1,
+    pyFor:function(yr){return reduce1(digsum(D)+digsum(M)+digsum(yr));}};
+}
+
+/* ---------- Hiển thị: tiện ích ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+function tag(txt,cls){return '<span class="tag '+cls+'">'+txt+'</span>';}
+function sw(arr){return '<div class="swatches">'+arr.map(function(c){return '<span class="sw"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>';}).join('')+'</div>';}
+function mtag(n){return isM(n)?'Master':'';}
+function numCard(label,n,intro,full){
+  if(!NUM[n])return '<div class="card num"><div class="n">0</div><div><h3>'+label+'</h3><p>Tên nhập vào không có chữ cái thuộc nhóm này nên không tính được. Hãy nhập đầy đủ họ tên khách.</p></div></div>';
+  var d=NUM[n],h='<div class="card num"><div class="n">'+n+'<small>'+mtag(n)+'</small></div><div><h3>'+label+'</h3><p>'+esc(intro)+'</p>';
+  h+='<span class="lbl g">Điểm mạnh</span><ul>'+li(d.s)+'</ul><span class="lbl b">Điểm cần lưu ý</span><ul>'+li(d.w)+'</ul>';
+  if(full)h+='<span class="lbl g" style="color:var(--brass)">Với tiền bạc</span><p>'+esc(d.m)+'</p><span class="lbl g" style="color:var(--brass)">Khi trò chuyện</span><p>'+esc(d.t)+'</p>';
+  return h+'</div></div>';
+}
+function grp(n){return n===11?2:n===22?4:n===33?6:n;}
+function sameDescGroup(a,b){a=grp(a);b=grp(b);for(var k in DESC_GROUP){if(DESC_GROUP[k].indexOf(a)>=0&&DESC_GROUP[k].indexOf(b)>=0)return true;}return false;}
+function pmList(a){
+  var out=[];
+  for(var i=0;i<12;i++){var dt=new Date(a.cy,a.cm-1+i,1),yr=dt.getFullYear(),mo=dt.getMonth()+1;out.push({yr:yr,mo:mo,py:a.pyFor(yr),pm:reduce1(a.pyFor(yr)+mo)});}
+  return out;
+}
+function relatives(chi){
+  var f=function(list){return list.filter(function(g){return g.indexOf(chi)>=0;})[0].filter(function(c){return c!==chi;});};
+  return {tam:f(TAM_HOP),luc:f(LUC_HOP),xung:f(LUC_XUNG),hai:f(LUC_HAI)};
+}
+function compass(cg,menh){
+  var o=['Tây Bắc','Bắc','Đông Bắc','Tây','C','Đông','Tây Nam','Nam','Đông Nam'];
+  var rev={};Object.keys(cg.d).forEach(function(k){rev[cg.d[k]]=k;});
+  return '<div class="compass" role="group" aria-label="Hướng nhà theo Bát Trạch">'+o.map(function(d){
+    if(d==='C')return '<div class="dir center">Gia chủ<br>cung '+cg.n+'</div>';
+    var st=rev[d];return '<div class="dir '+(STAR[st][0]?'good':'bad')+'"><b>'+d+'</b><span>'+st+'</span></div>';}).join('')+'</div>';
+}
+function yesNo(f){return f?tag('Phạm','bad'):tag('Không','good');}
+function verdict(b){return b.bad===0?tag('Thuận','good'):b.bad===1?tag('Lưu ý','warn'):tag('Nên cân nhắc','bad');}
+
+/* ---------- Các tab ---------- */
+function tabAdvice(a){
+  var lp=LP[a.lp],sg=a.sign,h='',pm=pmList(a),py=a.pyFor(a.cy);
+  var best=pm.filter(function(x){return [4,6,8].indexOf(x.pm)>=0;}).slice(0,4).map(function(x){return x.mo+'/'+x.yr;});
+  var sig=[];
+  sig.push([tag('Năm '+a.cy,'info'),'Năm cá nhân '+py+'. '+YEAR_MEAN[py]]);
+  if(best.length)sig.push([tag('Thời điểm','good'),'Các tháng dễ chốt trong 12 tháng tới: '+best.join(', ')+'. Tháng cá nhân 4, 6, 8 hợp xử lý hồ sơ, bàn gia đình, đàm phán.']);
+  if(a.dg[8]===0)sig.push([tag('Tiền bạc','warn'),'Ngày sinh không có số 8: khách thường thận trọng hoặc né nói chuyện tiền. Hãy trình bày chi phí rõ, từng bước.']);
+  if(a.dg[4]===0)sig.push([tag('Thủ tục','warn'),'Ngày sinh không có số 4: khách ít thích thủ tục chi tiết. Hãy lo hồ sơ giúp và chỉ nhờ họ ký.']);
+  if(a.dg[6]===0)sig.push([tag('Gia đình','info'),'Ngày sinh không có số 6: chuyện nhà cửa, gia đình có thể không phải động lực chính. Hỏi rõ họ mua để làm gì.']);
+  a.karma.forEach(function(k){sig.push([tag('Nợ nghiệp '+k.n,'warn'),KARMA[k.n]+' (từ '+k.src+')']);});
+  var bad=a.years.filter(function(b){return b.bad>=1;}).slice(0,2);
+  if(a.years[0].bad>=1)sig.push([tag('Năm '+a.years[0].y,'warn'),'Tuổi mụ '+a.years[0].age+(a.years[0].kl?', phạm Kim Lâu':'')+(a.years[0].tt?', phạm Tam Tai':'')+(a.years[0].hoBad?', Hoang Ốc '+a.years[0].ho:'')+'. Nếu khách quan tâm, hãy bàn việc mượn tuổi hoặc chọn năm khác.']);
+  var h2='<p class="lead">'+esc(lp.s)+'</p>';
+  h2+='<div class="sec"><h3>Chân dung nhanh</h3><p>Bên ngoài (số nhân cách '+a.per+'), khách tạo ấn tượng '+KEY[a.per]+'. Bên trong (số linh hồn '+a.soul+'), họ khao khát '+KEY[a.soul]+'. Khi ra quyết định (số chủ đạo '+a.lp+'), họ thể hiện '+KEY[a.lp]+'. Cung '+sg[0]+' và tuổi '+a.chi+' bổ sung nét '+sg[6]+'; '+CHI_D[a.chi][0].toLowerCase()+'.</p></div>';
+  h2+='<div class="sec"><h3>Tín hiệu cần lưu ý</h3><div class="signals">'+sig.map(function(s){return '<div class="signal"><div>'+s[0]+'</div><p>'+esc(s[1])+'</p></div>';}).join('')+'</div></div>';
+  h2+='<div class="grid2"><div class="block do"><h3>Nên làm</h3><ul>'+li(lp.do)+'</ul></div><div class="block dont"><h3>Nên tránh</h3><ul>'+li(lp.dont)+'</ul></div></div>';
+  h2+='<div class="grid2"><div class="sec"><h3>Giới thiệu sản phẩm trước</h3><p>'+esc(lp.prod)+'</p><p class="muted small">Gu theo cung '+sg[0]+': '+sg[8]+'. Tránh: '+sg[9]+'.</p><p class="muted small">Theo tuổi '+a.chi+': '+CHI_D[a.chi][2]+'</p></div>'
+   +'<div class="sec"><h3>Câu mở lời gợi ý</h3><p class="quote">'+esc(lp.open)+'</p></div></div>';
+  h2+='<div class="sec"><h3>Ba câu hỏi khám phá nên hỏi sớm</h3><ul>'+li(lp.disc)+'</ul></div>';
+  h2+='<div class="sec"><h3>Khi khách từ chối hoặc do dự</h3><div class="obj">'+lp.obj.map(function(o){return '<div class="tile"><h4>Khách nói: '+esc(o[0])+'</h4><p class="ans">'+esc(o[1])+'</p></div>';}).join('')+'</div></div>';
+  h2+='<div class="grid3">'
+   +'<div class="tile"><h4>Cách dẫn xem nhà</h4><p class="small">'+esc(lp.view)+'</p></div>'
+   +'<div class="tile"><h4>Cách đàm phán giá</h4><p class="small">'+esc(lp.nego)+'</p></div>'
+   +'<div class="tile"><h4>Cách chốt</h4><p class="small">'+esc(lp.close)+'</p></div>'
+   +'<div class="tile"><h4>Cách theo dõi sau buổi xem</h4><p class="small">'+esc(lp.follow)+'</p></div>'
+   +'<div class="tile"><h4>Thái độ với tiền</h4><p class="small">'+esc(NUM[a.lp].m)+'</p></div>'
+   +'<div class="tile"><h4>Cách trò chuyện</h4><p class="small">'+esc(NUM[a.lp].t)+'</p></div></div>';
+  h2+='<div class="sec"><h3>Mẹo theo cung '+sg[0]+'</h3><p>'+esc(sg[7])+'</p></div>';
+  h2+='<div class="actions"><button class="btn ghost" id="copy" type="button">Sao chép tóm tắt</button><span class="muted small" id="copied"></span></div><div id="copyarea"></div>';
+  return h2;
+}
+function baseNum(n){return n===11?2:n===22?4:n===33?6:n;}
+function chainTxt(n){return chain(n).join(' → ');}
+function fullProfile(n,stack){
+  var d=LPX[n],d2=LPX2[n];if(!d)return '';
+  var all=FIELDS.map(function(f){return [f[1],d[f[0]]];}).concat(FIELDS2.map(function(f){return [f[1],d2[f[0]]];}));
+  return '<div class="'+(stack?'stack':'grid2')+'">'+all.map(function(x){return '<div class="tile"><h4>'+x[0]+'</h4><p class="small">'+esc(x[1])+'</p></div>';}).join('')
+   +'<div class="tile"><h4>Hợp nhịp với số</h4><p class="small">'+d.hop.join(', ')+'</p></div><div class="tile"><h4>Cần chú ý khi gặp số</h4><p class="small">'+d.khac.join(', ')+'</p></div></div>';
+}
+function numCard2(label,key,n){
+  if(!LPX[n])return '<div class="card num"><div class="n">0</div><div><h3>'+label+'</h3><p>Tên nhập vào không có chữ cái thuộc nhóm này nên không tính được. Hãy nhập đầy đủ họ tên khách.</p></div></div>';
+  var d=LPX[n],nu=NUM[n];
+  return '<div class="card num"><div class="n">'+n+'<small>'+mtag(n)+'</small></div><div><h3>'+label+'</h3><p>'+esc(ROLE[key])+'</p>'
+   +'<p><b>Ở số '+n+':</b> '+esc(ROLEX[key][n])+'</p><p class="muted small">Ý nghĩa chung của số '+n+': '+esc(d.t)+'</p>'
+   +'<span class="lbl g">Điểm mạnh</span><ul>'+li(nu.s)+'</ul><span class="lbl b">Điểm cần lưu ý</span><ul>'+li(nu.w)+'</ul>'
+   +'<details class="more"><summary>Xem hồ sơ đầy đủ của số '+n+'</summary>'+fullProfile(n,true)+'</details></div></div>';
+}
+function wordSum(w){var s=0;cleanName(w).split('').forEach(function(c){s+=VAL[c];});return s;}
+function tabNumerology(a){
+  var h='<p class="muted">Tính theo bảng chữ cái Pythagoras (A=1, B=2 ... I=9, J=1 ...). Tên được bỏ dấu tiếng Việt trước khi tính. Số 11, 22, 33 là số Master và được giữ nguyên.</p>';
+  var words=a.name.trim().split(/\s+/),lpSum=reduceM(a.D)+reduceM(a.M)+reduceM(a.Y),altSum=digsum(a.D)+digsum(a.M)+digsum(a.Y);
+  h+=summaryTable(a);
+  h+=synthBlock(a)+brokerBlock(a,broker);
+  /* 1. Cách tính */
+  h+='<div class="sec"><h3>Cách tính (để giải thích với khách)</h3><div class="grid2">'
+   +'<div class="tile"><h4>Số chủ đạo từ ngày sinh</h4><ul class="small">'
+   +'<li>Ngày '+a.D+': '+chainTxt(a.D)+'</li><li>Tháng '+a.M+': '+chainTxt(a.M)+'</li><li>Năm '+a.Y+': '+chainTxt(a.Y)+'</li>'
+   +'<li>Cộng ba kết quả: '+reduceM(a.D)+' + '+reduceM(a.M)+' + '+reduceM(a.Y)+' = '+chainTxt(lpSum)+'</li><li class="muted">Đối chiếu, cộng tất cả chữ số của ngày sinh: '+chainTxt(altSum)+'</li></ul></div>'
+   +'<div class="tile"><h4>Số biểu đạt từ họ tên</h4><ul class="small">'
+   +words.map(function(w){var s=wordSum(w);return '<li>'+esc(w)+': '+(s>9?chainTxt(s):s)+'</li>';}).join('')
+   +'<li>Tổng cả tên: '+chainTxt(words.reduce(function(t,w){return t+wordSum(w);},0))+'</li></ul></div></div></div>';
+  h+=letterTable(a);
+  /* 2. Số chủ đạo */
+  h+='<div class="sec"><h3>Số chủ đạo '+a.lp+' · '+LP[a.lp].t+'</h3><p class="lead">'+esc(LPX[a.lp].t)+'</p>'+fullProfile(a.lp,false)+'</div>';
+  /* 3. Hợp nhịp với các số */
+  h+='<div class="sec"><h3>Mức hợp nhịp với từng số chủ đạo</h3><div class="chips">'
+   +[1,2,3,4,5,6,7,8,9].map(function(k){var d=LPX[a.lp],g=d.hop.indexOf(k)>=0,b=d.khac.indexOf(k)>=0;
+     return '<span class="chip"><small>Số '+k+'</small><strong>'+(g?'Hợp nhịp':b?'Cần chú ý':'Bình thường')+'</strong></span>';}).join('')
+   +'</div><p class="muted small">Dùng để biết khách có hợp nhịp với vợ, chồng, đối tác hoặc chính môi giới. Số Master tính theo số gốc: 11 như 2, 22 như 4, 33 như 6. Chỉ mang tính tham khảo.</p></div>';
+  /* 4. Các số còn lại */
+  h+='<div class="sec"><h3>Các con số khác trong hồ sơ</h3><div class="nums">'
+   +numCard2('Số biểu đạt (toàn bộ tên)','exp',a.exp)
+   +numCard2('Số linh hồn (nguyên âm trong tên)','soul',a.soul)
+   +numCard2('Số nhân cách (phụ âm trong tên)','per',a.per)
+   +numCard2('Số ngày sinh ('+a.D+')','bday',a.bday)
+   +numCard2('Số thái độ (ngày + tháng sinh)','att',a.att)
+   +numCard2('Số trưởng thành','mat',a.mat)
+   +'</div></div>';
+  /* 5. Ngày sinh */
+  h+='<div class="sec"><h3>Ý nghĩa ngày sinh '+a.D+'</h3><p>'+esc(DAYM[a.D])+'. Quy về số '+a.bday+': '+KEY[a.bday]+'.</p></div>';
+  /* 6. Chữ trong tên */
+  var given=words[words.length-1],gc=cleanName(given),corner=gc.charAt(0),cap=gc.charAt(gc.length-1);
+  var initSum=0;words.forEach(function(w){var c=cleanName(w).charAt(0);if(c)initSum+=VAL[c];});
+  var balance=reduce1(initSum),sub=9-a.missName.length;
+  var counts=[1,2,3,4,5,6,7,8,9].map(function(n){var c=0;cleanName(a.name).split('').forEach(function(ch){if(VAL[ch]===n)c++;});return c;});
+  h+='<div class="sec"><h3>Chữ cái và con số trong tên</h3><div class="grid3">'
+   +'<div class="tile"><h4>Chữ đầu tên gọi: '+(corner||'-')+' (số '+(corner?VAL[corner]:0)+')</h4><p class="small">Cách khách phản ứng với thử thách mới: '+KEY[corner?VAL[corner]:0]+'.</p></div>'
+   +'<div class="tile"><h4>Chữ cuối tên gọi: '+(cap||'-')+' (số '+(cap?VAL[cap]:0)+')</h4><p class="small">Cách khách kết thúc việc và để lại dấu ấn: '+KEY[cap?VAL[cap]:0]+'.</p></div>'
+   +'<div class="tile"><h4>Số cân bằng: '+balance+'</h4><p class="small">Tính từ chữ cái đầu của họ, tên đệm, tên gọi. Khi gặp khủng hoảng, khách thường quay về: '+KEY[balance]+'.</p></div>'
+   +'<div class="tile"><h4>Tự thân tiềm thức: '+sub+'/9</h4><p class="small">'+SUBTXT[sub]+'</p></div>'
+   +'<div class="tile"><h4>Đam mê tiềm ẩn</h4><p class="small">'+(a.passion.length?a.passion.map(function(n){return 'Số '+n+' ('+KEY[n]+')';}).join('; '):'Không có')+'. Là số xuất hiện nhiều nhất trong tên.</p></div>'
+   +'<div class="tile"><h4>Số thiếu trong tên</h4><p class="small">'+(a.missName.length?a.missName.map(function(n){return n+': '+DIG[n][1];}).join('. '):'Tên có đủ các số từ 1 đến 9.')+'</p></div></div>'
+   +'<div class="tbl-wrap"><table><thead><tr><th>Số</th>'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<th>'+n+'</th>';}).join('')+'</tr></thead><tbody><tr><td class="nw"><b>Số lần trong tên</b></td>'+counts.map(function(c){return '<td'+(c===0?' style="color:var(--bad)"':'')+'>'+c+'</td>';}).join('')+'</tr><tr><td class="nw"><b>Số lần trong ngày sinh</b></td>'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<td'+(a.dg[n]===0?' style="color:var(--bad)"':'')+'>'+a.dg[n]+'</td>';}).join('')+'</tr></tbody></table></div></div>';
+  /* 7. Biểu đồ ngày sinh */
+  var order=[3,6,9,2,5,8,1,4,7];
+  h+='<div class="sec"><h3>Biểu đồ ngày sinh</h3><div class="lo-wrap"><div class="lo" role="img" aria-label="Biểu đồ ngày sinh">'
+   +order.map(function(n){var c=a.dg[n];return '<div class="'+(c?'has':'miss')+'"><b>'+(c?String(n).repeat(c):'·')+'</b>'+(c?'':'thiếu '+n)+'</div>';}).join('')+'</div>';
+  var arrows=ARROWS.filter(function(r){return r[0].every(function(n){return a.dg[n]>0;});});
+  var empty=ARROWS.filter(function(r){return r[0].every(function(n){return a.dg[n]===0;});});
+  h+='<div class="block" style="flex:1;min-width:240px"><h4>Điểm mạnh theo số có trong ngày sinh</h4><ul>'
+   +[1,2,3,4,5,6,7,8,9].filter(function(n){return a.dg[n]>0;}).map(function(n){return '<li><b>'+n+(a.dg[n]>=3?' (rất mạnh)':a.dg[n]===2?' (mạnh)':'')+':</b> '+DIG[n][0]+(a.dg[n]>=3?'. Khi quá nhiều: '+EXC[n]:'')+'</li>';}).join('')+'</ul>'
+   +'<h4>Số còn thiếu</h4><ul>'+([1,2,3,4,5,6,7,8,9].filter(function(n){return a.dg[n]===0;}).map(function(n){return '<li><b>'+n+':</b> '+DIG[n][1]+'</li>';}).join('')||'<li>Không thiếu số nào.</li>')+'</ul></div></div>';
+  h+='<div class="grid2"><div class="block"><h4>Mũi tên mạnh</h4><ul>'+(arrows.map(function(r){return '<li><b>'+r[1]+' ('+r[0].join('-')+'):</b> '+r[2]+'</li>';}).join('')||'<li>Không có mũi tên đầy đủ.</li>')+'</ul></div>'
+   +'<div class="block"><h4>Mũi tên trống</h4><ul>'+(empty.map(function(r){return '<li><b>'+r[1]+' ('+r[0].join('-')+'):</b> '+r[3]+'</li>';}).join('')||'<li>Không có mũi tên trống.</li>')+'</ul></div></div></div>';
+  /* 8. Nợ nghiệp */
+  h+='<div class="sec"><h3>Nợ nghiệp</h3>'+(a.karma.length?'<ul>'+a.karma.map(function(k){return '<li><b>'+k.n+' (từ '+k.src+'):</b> '+esc(KARMA[k.n])+' '+esc(KARMAX[k.n])+'</li>';}).join('')+'</ul>':'<p class="muted">Không phát hiện số nợ nghiệp 13, 14, 16, 19 trong các chỉ số chính.</p>')+'</div>';
+  h+=libraryBlock();
+  return h;
+}
+var WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+function persNums(a,dt){var y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate(),py=a.pyFor(y),pm=reduce1(py+m),pd=reduce1(pm+d);return {py:py,pm:pm,pd:pd,y:y,m:m,d:d};}
+function dateTxt(dt){return ('0'+dt.getDate()).slice(-2)+'/'+('0'+(dt.getMonth()+1)).slice(-2)+'/'+dt.getFullYear();}
+function dateVal(dt){return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);}
+function dayResult(a,dt){
+  var p=persNums(a,dt),t=PD_TIP[p.pd],g=reduce1(digsum(p.y));
+  return '<div class="grid3"><div class="tile"><h4>Năm cá nhân '+p.y+': '+p.py+'</h4><p class="small">'+esc(YEAR_MEAN[p.py])+'</p></div>'
+   +'<div class="tile"><h4>Tháng cá nhân '+p.m+'/'+p.y+': '+p.pm+'</h4><p class="small">'+esc(MONTH_HINT[p.pm][0])+'. '+esc(MONTH_HINT[p.pm][1])+'</p></div>'
+   +'<div class="tile"><h4>Ngày '+dateTxt(dt)+' ('+WD[dt.getDay()]+'): số '+p.pd+'</h4>'+tag(t[1]>0?'Nên hẹn':t[1]<0?'Cân nhắc':'Bình thường',t[1]>0?'good':t[1]<0?'warn':'info')+'<p class="small">'+esc(t[0])+'</p></div></div>'
+   +'<p class="muted small">Năm toàn cầu '+p.y+' là số '+g+'. Ngày cá nhân bằng tháng cá nhân cộng ngày dương lịch, rút về một chữ số.</p>';
+}
+function dayPlanner(a){
+  var now=new Date(),rows='';
+  for(var i=0;i<14;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),p=persNums(a,dt),t=PD_TIP[p.pd];
+    rows+='<tr'+(i===0?' class="now"':'')+'><td class="y">'+dateTxt(dt)+'</td><td class="nw">'+WD[dt.getDay()]+'</td><td class="nw"><b>'+p.pd+'</b></td><td class="nw">'+tag(t[1]>0?'Nên hẹn':t[1]<0?'Cân nhắc':'Bình thường',t[1]>0?'good':t[1]<0?'warn':'info')+'</td><td>'+esc(t[0])+'</td></tr>';}
+  return '<div class="sec"><h3>Chọn ngày hẹn khách</h3><p class="muted small">Nhập ngày dự định hẹn xem nhà hoặc ký hợp đồng để biết ngày đó là số mấy với riêng khách này.</p>'
+   +'<div class="checker"><div class="field"><label for="dp-date">Ngày hẹn</label><input id="dp-date" type="date" value="'+dateVal(now)+'"></div><button class="btn ghost" id="dp-go" type="button">Xem ngày cá nhân</button></div>'
+   +'<div class="checker-out" id="dp-out" aria-live="polite">'+dayResult(a,now)+'</div>'
+   +'<h4>14 ngày tới của khách này</h4><div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Thứ</th><th>Số ngày</th><th>Đánh giá</th><th>Gợi ý</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}
+function checkDay(v){
+  var out=document.getElementById('dp-out'),p=String(v).split('-').map(Number);
+  if(p.length!==3||!p[0]||p[0]<1900||p[0]>2200){out.innerHTML='<p class="err">Chọn một ngày hợp lệ.</p>';return;}
+  out.innerHTML=dayResult(current,new Date(p[0],p[1]-1,p[2]));
+}
+function summaryTable(a){
+  var rows=[['Số chủ đạo (đường đời)',a.lp,'Tính cách nền, cách ra quyết định'],['Số biểu đạt (cả tên)',a.exp,'Năng lực, cách thể hiện ra ngoài'],['Số linh hồn (nguyên âm)',a.soul,'Khao khát bên trong'],['Số nhân cách (phụ âm)',a.per,'Ấn tượng bên ngoài'],['Số ngày sinh',a.bday,'Tài năng bẩm sinh'],['Số thái độ',a.att,'Phản ứng đầu tiên'],['Số trưởng thành',a.mat,'Con người sau 35 đến 40 tuổi']];
+  return '<div class="sec"><h3>Bảng tổng hợp</h3><div class="tbl-wrap"><table><thead><tr><th>Chỉ số</th><th>Số</th><th>Nói về khách</th><th>Từ khóa</th></tr></thead><tbody>'
+   +rows.map(function(r){var n=r[1];return '<tr><td class="nw"><b>'+r[0]+'</b></td><td class="nw"><b>'+n+(isM(n)?' / '+baseNum(n):'')+'</b></td><td>'+r[2]+'</td><td>'+esc(KEY[n])+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+}
+function letterTable(a){
+  var words=a.name.trim().split(/\s+/);
+  return '<div class="sec"><h3>Từng chữ cái trong tên</h3><p class="muted small">Dùng tên khai sinh trên giấy tờ để chính xác nhất. Chữ có dấu được quy về chữ cái gốc (Đ thành D). Ô màu xanh là nguyên âm (A, E, I, O, U, Y) tính vào số linh hồn. Ô thường là phụ âm tính vào số nhân cách. Chữ Y được tính là nguyên âm.</p>'
+   +words.map(function(w){var s=wordSum(w),cells='';
+     w.split('').forEach(function(ch){var b=cleanName(ch);if(b.length!==1)return;cells+='<span class="ltr'+('AEIOUY'.indexOf(b)>=0?' v':'')+'">'+b+'<sub>'+VAL[b]+'</sub></span>';});
+     return '<div class="ltrow"><b>'+esc(w)+'</b><span class="ltcells">'+cells+'</span><span class="muted small">= '+(s>9?chainTxt(s):s)+'</span></div>';}).join('')+'</div>';
+}
+
+function compatBlock(a,b){
+  var x=baseNum(a.lp),y=baseNum(b.lp),da=LPX[a.lp],db=LPX[b.lp];
+  var g=da.hop.indexOf(y)>=0||db.hop.indexOf(x)>=0,w=da.khac.indexOf(y)>=0||db.khac.indexOf(x)>=0;
+  var lab=g&&!w?['Hợp nhịp','good']:w&&!g?['Cần chú ý','warn']:g&&w?['Lẫn lộn','info']:['Bình thường','info'];
+  return '<div class="sec"><h3>Số chủ đạo '+a.lp+' và '+b.lp+'</h3><p>'+tag(lab[0],lab[1])+'</p>'
+   +'<div class="grid2"><div class="tile"><h4>'+esc(a.name)+' ('+a.lp+')</h4><p class="small"><b>Hợp nhịp với số:</b> '+da.hop.join(', ')+'. <b>Cần chú ý khi gặp số:</b> '+da.khac.join(', ')+'.</p></div>'
+   +'<div class="tile"><h4>'+esc(b.name)+' ('+b.lp+')</h4><p class="small"><b>Hợp nhịp với số:</b> '+db.hop.join(', ')+'. <b>Cần chú ý khi gặp số:</b> '+db.khac.join(', ')+'.</p></div></div>'
+   +'<p class="muted small">Khi hai người nghĩ khác nhau, hãy trình bày từng phần theo cách mỗi người dễ nghe: '+esc(LPX[a.lp].tv)+' (với '+esc(a.name)+') và '+esc(LPX[b.lp].tv)+' (với '+esc(b.name)+').</p></div>';
+}
+function cycle9(a){
+  var py0=a.pyFor(a.cy),start=a.cy-(py0-1),rows='';
+  for(var i=0;i<9;i++){var yr=start+i,py=a.pyFor(yr);
+    rows+='<tr'+(yr===a.cy?' class="now"':'')+'><td class="y">'+yr+(yr===a.cy?' '+tag('Hiện tại','info'):'')+'</td><td class="nw"><b>'+py+'</b></td><td>'+esc(YEAR_MEAN[py])+'</td><td>'+esc(YEAR_TIP[py])+'</td></tr>';}
+  return '<div class="sec"><h3>Chu kỳ 9 năm cá nhân</h3><div class="tbl-wrap"><table><thead><tr><th>Năm</th><th>Số năm</th><th>Ý nghĩa</th><th>Gợi ý cho môi giới</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted small">Năm cá nhân đổi vào ngày 1 tháng 1 dương lịch. Chu kỳ này cho thấy thời điểm khách thường chủ động, chờ đợi hay khép lại.</p></div>';
+}
+
+function tabCycles(a){
+  var pm=pmList(a),py0=a.pyFor(a.cy),py1=a.pyFor(a.cy+1),age=a.cy-a.Y;
+  var h=dayPlanner(a)+pyProfile(a,a.cy)+pyProfile(a,a.cy+1)+cycle9(a);
+  h+='<div class="sec"><h3>12 tháng tới: lúc nào nên đẩy, lúc nào nên chờ</h3><div class="tbl-wrap"><table><thead><tr><th>Tháng</th><th>Số tháng</th><th>Trạng thái</th><th>Gợi ý cho môi giới</th></tr></thead><tbody>'
+   +pm.map(function(x,i){var m=MONTH_HINT[x.pm];return '<tr'+(i===0?' class="now"':'')+'><td class="y">'+x.mo+'/'+x.yr+'</td><td class="nw">'+x.pm+'</td><td class="nw">'+tag(m[0],m[2]?'good':'warn')+'</td><td>'+m[1]+'</td></tr>';}).join('')
+   +'</tbody></table></div></div>';
+  var names=['Đỉnh cao 1','Đỉnh cao 2','Đỉnh cao 3','Đỉnh cao 4'];
+  h+='<div class="sec"><h3>Bốn đỉnh cao và thử thách trong đời</h3><div class="tbl-wrap"><table><thead><tr><th>Giai đoạn</th><th>Tuổi</th><th>Năm</th><th>Số đỉnh cao</th><th>Ý nghĩa</th><th>Thử thách</th></tr></thead><tbody>'
+   +a.ages.map(function(r,i){var from=r[0],to=r[1];var now=age>=from&&(to===null||age<=to);
+     return '<tr'+(now?' class="now"':'')+'><td class="nw">'+names[i]+(now?' '+tag('Hiện tại','info'):'')+'</td><td class="nw">'+from+(to===null?' trở đi':' đến '+to)+'</td><td class="nw">'+(a.Y+from)+(to===null?' trở đi':' đến '+(a.Y+to))+'</td><td class="nw"><b>'+a.pin[i]+'</b></td><td>'+PIN_MEAN[a.pin[i]]+' '+PINX[a.pin[i]]+'</td><td>'+a.ch[i]+': '+CHALX[a.ch[i]]+'</td></tr>';}).join('')
+   +'</tbody></table></div><p class="muted small">Khách đang ở giai đoạn có số 4, 6, 8 thường dễ quyết định mua nhà. Giai đoạn 7, 9 thường thận trọng hoặc chưa muốn thêm gánh nặng.</p></div>';
+  return h;
+}
+function tabZodiac(a){
+  var sg=a.sign,cd=CHI_D[a.chi],rel=relatives(a.chi);
+  var h='<div class="grid2"><div class="sec"><h3>Cung '+sg[0]+'</h3>'
+   +'<div class="chips"><span class="chip"><small>Nguyên tố</small><strong>'+sg[3]+'</strong></span><span class="chip"><small>Nhóm</small><strong>'+sg[4]+'</strong></span><span class="chip"><small>Hành tinh chủ</small><strong>'+sg[5]+'</strong></span></div>'
+   +'<p><b>Tính cách:</b> '+sg[6]+'.</p><p><b>Thích:</b> '+sg[8]+'.</p><p><b>Ghét:</b> '+sg[9]+'.</p><p><b>Cách tư vấn:</b> '+esc(sg[7])+'</p><p><b>Cách ra quyết định:</b> '+SIGNX[sg[0]].qd+'</p><p><b>Tiền bạc:</b> '+SIGNX[sg[0]].tien+'</p><p><b>Điểm nhạy cảm:</b> '+SIGNX[sg[0]].nhay+'</p><p class="quote">'+esc(SIGNX[sg[0]].mo)+'</p></div>'
+   +'<div class="sec"><h3>Tuổi '+a.chi+' ('+a.cc+')</h3>'
+   +'<div class="chips"><span class="chip"><small>Thiên can</small><strong>'+a.thienCan+'</strong></span><span class="chip"><small>Âm dương</small><strong>'+a.yinyang+'</strong></span><span class="chip"><small>Nạp âm</small><strong>'+a.nap[0]+'</strong></span></div>'
+   +'<p><b>Điểm mạnh:</b> '+cd[0]+'.</p><p><b>Điểm cần lưu ý:</b> '+cd[1]+'.</p><p><b>Khi mua nhà:</b> '+cd[2]+'</p><p><b>Tiền bạc:</b> '+CHIX[a.chi].tien+'</p><p><b>Cách mua:</b> '+CHIX[a.chi].mua+'</p><p><b>Không thích:</b> '+CHIX[a.chi].ky+'</p></div></div>';
+  h+='<div class="sec"><h3>Tuổi '+a.chi+': hợp, xung, hại</h3><div class="relgrid">'
+   +'<div class="tile">'+tag('Tam hợp','good')+'<p>'+rel.tam.join(', ')+'</p></div>'
+   +'<div class="tile">'+tag('Lục hợp','good')+'<p>'+rel.luc.join(', ')+'</p></div>'
+   +'<div class="tile">'+tag('Lục xung','bad')+'<p>'+rel.xung.join(', ')+'</p></div>'
+   +'<div class="tile">'+tag('Lục hại','warn')+'<p>'+rel.hai.join(', ')+'</p></div></div>'
+   +'<p class="muted small">Dùng khi khách mua chung hoặc đứng tên cùng người thân. Chỉ nêu nếu khách quan tâm.</p></div>';
+  return h;
+}
+var DIRC={1:'Bắc',9:'Nam',3:'Đông',4:'Đông Nam',6:'Tây Bắc',2:'Tây Nam',8:'Đông Bắc',7:'Tây'};
+var HOUSE_GRP={'Bắc':'Đông','Nam':'Đông','Đông':'Đông','Đông Nam':'Đông','Tây':'Tây','Tây Bắc':'Tây','Tây Nam':'Tây','Đông Bắc':'Tây'};
+var STAR_ORDER=['Sinh Khí','Thiên Y','Diên Niên','Phục Vị','Tuyệt Mệnh','Ngũ Quỷ','Lục Sát','Họa Hại'];
+function dongTay(a){
+  var cg=a.cung,h='<div class="sec"><h3>Đông tứ mệnh và Tây tứ mệnh</h3>';
+  h+='<p>Bát Trạch chia 8 cung thành hai nhóm. Gia chủ thuộc nhóm nào thì hợp với hướng nhà của nhóm đó. Hướng nhà ở đây là hướng cửa chính, tức mặt tiền.</p>';
+  h+='<div class="grid2">'
+   +'<div class="tile"><h4>Đông tứ mệnh (Đông tứ trạch)</h4><p class="small"><b>Gồm 4 cung:</b> Khảm (1, Thủy, Bắc), Ly (9, Hỏa, Nam), Chấn (3, Mộc, Đông), Tốn (4, Mộc, Đông Nam).</p><p class="small"><b>Hướng nhà hợp nhóm:</b> Bắc, Nam, Đông, Đông Nam.</p><p class="small"><b>Hướng nhà không hợp nhóm:</b> Tây, Tây Bắc, Tây Nam, Đông Bắc.</p></div>'
+   +'<div class="tile"><h4>Tây tứ mệnh (Tây tứ trạch)</h4><p class="small"><b>Gồm 4 cung:</b> Càn (6, Kim, Tây Bắc), Khôn (2, Thổ, Tây Nam), Cấn (8, Thổ, Đông Bắc), Đoài (7, Kim, Tây).</p><p class="small"><b>Hướng nhà hợp nhóm:</b> Tây, Tây Bắc, Tây Nam, Đông Bắc.</p><p class="small"><b>Hướng nhà không hợp nhóm:</b> Bắc, Nam, Đông, Đông Nam.</p></div></div>';
+  h+='<p class="muted small">Một số thầy phân loại trạch theo hướng tọa (lưng nhà) thay vì hướng cửa. Công cụ này dùng hướng cửa chính để thống nhất với bảng 8 hướng bên dưới. Khi khách đã có thầy riêng, hãy hỏi rõ thầy tính theo tọa hay theo hướng.</p></div>';
+  if(cg){
+    var rev={};Object.keys(cg.d).forEach(function(k){rev[cg.d[k]]=k;});
+    h+='<div class="sec"><h3>Khách thuộc '+cg.g+' tứ mệnh · cung '+cg.n+'</h3><p>Hướng nhà hợp nhóm '+cg.g+' tứ trạch: <b>'+DIRS.filter(function(d){return HOUSE_GRP[d]===cg.g;}).join(', ')+'</b>. Hướng không hợp: <b>'+DIRS.filter(function(d){return HOUSE_GRP[d]!==cg.g;}).join(', ')+'</b>.</p>'
+     +'<div class="tbl-wrap"><table><thead><tr><th>Hướng nhà</th><th>Nhóm trạch</th><th>Sao</th><th>Kết quả với khách</th><th>Ý nghĩa</th></tr></thead><tbody>'
+     +['Bắc','Nam','Đông','Đông Nam','Tây','Tây Bắc','Tây Nam','Đông Bắc'].map(function(d){var s=rev[d],ok=HOUSE_GRP[d]===cg.g;
+       return '<tr><td class="nw"><b>'+d+'</b></td><td class="nw">'+HOUSE_GRP[d]+' tứ trạch</td><td class="nw">'+tag(s,STAR[s][0]?'good':'bad')+'</td><td class="nw">'+tag(ok?'Hợp nhóm':'Khác nhóm',ok?'good':'bad')+'</td><td>'+STAR[s][1]+'</td></tr>';}).join('')
+     +'</tbody></table></div></div>';
+    var s=reduce1(digsum(a.ly%100)),f=a.sex==='m'?(a.ly<2000?'10 - '+s:'9 - '+s):(a.ly<2000?s+' + 5':s+' + 6');
+    h+='<div class="sec"><h3>Cách tính cung phi của khách</h3><p class="small">Năm sinh âm lịch '+a.ly+'. Cộng hai số cuối ('+(a.ly%100)+') rồi rút về một chữ số = '+s+'. '+(a.sex==='m'?'Nam':'Nữ')+(a.ly<2000?' sinh trước năm 2000: ':' sinh từ năm 2000: ')+f+' (nếu lớn hơn 9 thì trừ 9). Kết quả quái số '+Object.keys(CUNG).filter(function(k){return CUNG[k]===cg;})[0]+' → cung '+cg.n+'. Quái số 5 không có cung: nam lấy Khôn, nữ lấy Cấn.</p></div>';
+  } else h+='<div class="sec"><h3>Khách thuộc nhóm nào?</h3><p class="muted">Chọn giới tính ở phần nhập để biết cung phi và nhóm Đông hay Tây tứ mệnh của khách.</p></div>';
+  /* Bảng đủ 8 cung */
+  var rows='';
+  ['Đông','Tây'].forEach(function(gp){
+    [1,9,3,4,6,2,8,7].filter(function(k){return CUNG[k].g===gp;}).forEach(function(k){var c=CUNG[k],hl=cg&&cg===c;
+      rows+='<tr'+(hl?' class="now"':'')+'><td class="nw"><b>'+c.n+'</b> ('+k+')'+(hl?' '+tag('Khách','info'):'')+'</td><td class="nw">'+gp+' tứ mệnh</td><td class="nw">'+c.h+' · '+DIRC[k]+'</td>'
+       +STAR_ORDER.map(function(st,i){return '<td class="nw">'+(i<4?'<span style="color:var(--good);font-weight:600">':'<span style="color:var(--bad)">')+c.d[st]+'</span></td>';}).join('')+'</tr>';});});
+  h+='<div class="sec"><h3>Bảng tra đủ 8 cung và 8 hướng</h3><div class="tbl-wrap"><table><thead><tr><th>Cung (quái số)</th><th>Nhóm</th><th>Hành · Phương</th>'+STAR_ORDER.map(function(st,i){return '<th style="color:'+(i<4?'var(--good)':'var(--bad)')+'">'+st+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+   +'<p class="muted small">Bốn sao đầu (xanh) là hướng tốt: Sinh Khí, Thiên Y, Diên Niên, Phục Vị. Bốn sao sau (đỏ) là hướng xấu: Tuyệt Mệnh, Ngũ Quỷ, Lục Sát, Họa Hại. Cách chọn khi vợ chồng khác nhóm: ưu tiên hướng theo người trụ cột, còn phòng ngủ, bếp và bàn làm việc đặt theo hướng tốt của từng người.</p></div>';
+  return h;
+}
+
+function tabFeng(a){
+  var hanh=HANH[a.nap[1]],h=fengScripts(a);
+  h+='<div class="sec"><h3>Mệnh '+a.nap[1]+' · '+a.nap[0]+' ('+a.nap[2]+')</h3><p>'+esc(hanh.tc)+'</p><p class="muted small">Quan hệ: '+hanh.mo+'.</p></div>';
+  h+='<div class="grid2"><div class="sec"><h3>Màu hợp mệnh</h3>'+sw(hanh.hop)+'<h3>Màu tương sinh (tốt)</h3>'+sw(hanh.sinh)+'<h3>Màu nên hạn chế</h3>'+sw(hanh.ky)+'</div>'
+   +'<div class="sec"><h3>Gợi ý chọn nhà theo mệnh</h3><ul><li><b>Hướng hợp ngũ hành:</b> '+hanh.huong+'</li><li><b>Dáng nhà:</b> '+hanh.dang+'</li><li><b>Vật liệu, nội thất:</b> '+hanh.vl+'</li><li><b>Cảnh quan:</b> '+hanh.cq+'</li></ul></div></div>';
+  /* Bát trạch */
+  if(a.cung){
+    var cg=a.cung,good=['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'],badS=['Tuyệt Mệnh','Ngũ Quỷ','Lục Sát','Họa Hại'];
+    var rCung=relH(a.nap[1],cg.h);
+    h+='<div class="sec"><h3>Hướng nhà theo Bát Trạch · cung '+cg.n+' ('+cg.h+') · '+cg.g+' tứ mệnh</h3>'
+     +'<p class="muted small">Cung '+cg.h+' so với mệnh '+a.nap[1]+': '+rCung[0]+'. Hướng nhà tính theo hướng cửa chính, tức hướng mặt tiền.</p>'
+     +'<div class="lo-wrap">'+compass(cg)+'<div class="block" style="flex:1;min-width:240px"><h4>Cách dùng theo phòng</h4><ul>'
+     +'<li><b>Cửa chính:</b> mở về '+cg.d['Sinh Khí']+' hoặc '+cg.d['Thiên Y']+'.</li>'
+     +'<li><b>Phòng ngủ:</b> đầu giường quay về '+cg.d['Diên Niên']+' hoặc '+cg.d['Thiên Y']+'.</li>'
+     +'<li><b>Bàn làm việc:</b> ngồi quay mặt về '+cg.d['Sinh Khí']+' hoặc '+cg.d['Phục Vị']+'.</li>'
+     +'<li><b>Bếp:</b> đặt ở hướng xấu, miệng bếp quay về '+cg.d['Sinh Khí']+' hoặc '+cg.d['Thiên Y']+'.</li>'
+     +'<li><b>Phòng thờ:</b> ưu tiên '+cg.d['Phục Vị']+'.</li></ul></div></div>'
+     +'<div class="tbl-wrap"><table><thead><tr><th>Sao</th><th>Hướng</th><th>Ý nghĩa</th><th>Hành hướng</th><th>So với mệnh '+a.nap[1]+'</th></tr></thead><tbody>'
+     +good.concat(badS).map(function(s){var d=cg.d[s],hh=DIR_H[d],r=relH(a.nap[1],hh);
+       return '<tr><td class="nw">'+tag(s,STAR[s][0]?'good':'bad')+'</td><td class="nw"><b>'+d+'</b></td><td>'+STAR[s][1]+'</td><td class="nw">'+hh+'</td><td class="nw">'+tag(r[0],r[1])+'</td></tr>';}).join('')
+     +'</tbody></table></div></div>';
+  } else h+='<div class="sec"><h3>Hướng nhà theo Bát Trạch</h3><p class="muted">Chọn giới tính ở phần nhập để xem cung phi và đủ tám hướng.</p></div>';
+  h+=dongTay(a);
+  /* số tầng/căn */
+  h+='<div class="sec"><h3>Số tầng, số căn, số nhà hợp mệnh</h3>'
+   +'<div class="grid3"><div class="tile">'+tag('Số bản mệnh','good')+'<p>'+hanh.so[0]+'</p></div><div class="tile">'+tag('Số tương sinh','good')+'<p>'+hanh.so[1]+'</p></div><div class="tile">'+tag('Số nên hạn chế','bad')+'<p>'+hanh.so[2]+'</p></div></div>'
+   +'<p class="muted small">Theo Hà Đồ: Thủy 1, 6; Hỏa 2, 7; Mộc 3, 8; Kim 4, 9; Thổ 5, 10. Số căn nhiều chữ số được cộng các chữ số rồi rút về một chữ số.</p>'
+   +'<div class="checker"><div class="field"><label for="unit">Nhập số căn hoặc số tầng</label><input id="unit" type="text" inputmode="numeric" placeholder="Ví dụ: 1508"></div><button class="btn ghost" id="unit-go" type="button">Kiểm tra</button></div>'
+   +'<div class="checker-out" id="unit-out" aria-live="polite"></div></div>';
+  return h;
+}
+function tabBuy(a){
+  var h='<p class="muted">Tính theo năm âm lịch, tuổi mụ của khách ('+a.cc+'). Kim Lâu, Tam Tai, Hoang Ốc là quan niệm dân gian, nhiều khách xem trọng khi mua hoặc xây nhà.</p>';
+  h+='<div class="tbl-wrap"><table><thead><tr><th>Năm</th><th>Can Chi</th><th>Tuổi mụ</th><th>Kim Lâu</th><th>Tam Tai</th><th>Hoang Ốc</th><th>Đánh giá</th></tr></thead><tbody>'
+   +a.years.map(function(b){return '<tr><td class="y">'+b.y+'</td><td class="nw">'+b.cc+'</td><td>'+b.age+'</td><td>'+yesNo(b.kl)+'</td><td>'+yesNo(b.tt)+'</td><td class="nw">'+b.ho+' '+(b.hoBad?tag('Xấu','bad'):tag('Tốt','good'))+'</td><td>'+verdict(b)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div class="grid3"><div class="tile"><h4>Kim Lâu</h4><p class="small">Tuổi mụ chia 9 dư 1, 3, 6, 8. Tuổi mụ bằng năm hiện tại trừ năm sinh âm lịch, cộng 1.</p></div>'
+   +'<div class="tile"><h4>Tam Tai</h4><p class="small">Ba năm liền theo nhóm tam hợp. Thân, Tý, Thìn gặp Dần, Mão, Thìn. Tỵ, Dậu, Sửu gặp Hợi, Tý, Sửu. Dần, Ngọ, Tuất gặp Thân, Dậu, Tuất. Hợi, Mão, Mùi gặp Tỵ, Ngọ, Mùi.</p></div>'
+   +'<div class="tile"><h4>Hoang Ốc</h4><p class="small">Tuổi mụ chia 6: dư 1 Nhất Kiết, 2 Nhì Nghi, 3 Tam Địa Sát, 4 Tứ Tấn Tài, 5 Ngũ Thọ Tử, 0 Lục Hoang Ốc. Tam Địa Sát, Ngũ Thọ Tử, Lục Hoang Ốc là xấu.</p></div></div>';
+  h+='<div class="sec"><h3>Khi khách phạm và vẫn muốn mua</h3><ul><li>Hỏi khách có quan tâm các yếu tố này không trước khi nêu.</li><li>Gợi ý nhờ vợ, chồng hoặc người thân hợp tuổi đứng tên (mượn tuổi).</li><li>Gợi ý chọn thời điểm ký hợp đồng, nhận nhà sau mùng 1 Tết nếu năm sau đẹp hơn.</li><li>Không khẳng định hậu quả. Chỉ nêu đây là quan niệm dân gian.</li></ul></div>';
+  h+='<p class="muted small">Năm 2027 âm lịch bắt đầu từ mùng 1 Tết, 6/2/2027 dương lịch. Giao dịch từ tháng 12/2026 đến đầu tháng 2/2027 vẫn thuộc năm Bính Ngọ.</p>';
+  return h;
+}
+function tabCompare(a,b){
+  if(!b)return '<div class="sec"><h3>Đối chiếu hai người</h3><p class="muted">Mở mục “Thêm người đi cùng” ở phần nhập, điền ngày sinh của vợ, chồng hoặc người đứng tên chung rồi bấm Xem hồ sơ.</p></div>';
+  var h='<p class="muted">Dùng khi khách mua chung. Mỗi mục cho biết hai người hợp ở đâu và cần lưu ý điều gì khi tư vấn.</p>';
+  h+='<div class="tbl-wrap"><table><thead><tr><th></th><th>'+esc(a.name)+'</th><th>'+esc(b.name)+'</th></tr></thead><tbody>'
+   +'<tr><td class="nw"><b>Số chủ đạo</b></td><td>'+a.lp+' · '+LP[a.lp].t+'</td><td>'+b.lp+' · '+LP[b.lp].t+'</td></tr>'
+   +'<tr><td class="nw"><b>Số linh hồn</b></td><td>'+a.soul+'</td><td>'+b.soul+'</td></tr>'
+   +'<tr><td class="nw"><b>Cung hoàng đạo</b></td><td>'+a.sign[0]+' ('+a.sign[3]+')</td><td>'+b.sign[0]+' ('+b.sign[3]+')</td></tr>'
+   +'<tr><td class="nw"><b>Tuổi</b></td><td>'+a.cc+'</td><td>'+b.cc+'</td></tr>'
+   +'<tr><td class="nw"><b>Mệnh</b></td><td>'+a.nap[0]+'</td><td>'+b.nap[0]+'</td></tr>'
+   +'<tr><td class="nw"><b>Cung phi</b></td><td>'+(a.cung?a.cung.n+' · '+a.cung.g+' tứ mệnh':'Chưa chọn giới tính')+'</td><td>'+(b.cung?b.cung.n+' · '+b.cung.g+' tứ mệnh':'Chưa chọn giới tính')+'</td></tr>'
+   +'</tbody></table></div>';
+  var rc=relChi(a.chi,b.chi),rm=relH(a.nap[1],b.nap[1]),same=sameDescGroup(a.lp,b.lp);
+  h+='<div class="grid3">'
+   +'<div class="tile"><h4>Con giáp</h4>'+tag(rc[0],rc[1])+'<p class="small">'+a.chi+' và '+b.chi+'.</p></div>'
+   +'<div class="tile"><h4>Mệnh ngũ hành</h4>'+tag(rm[0].replace('Mệnh sinh ra','Mệnh '+a.nap[1]+' sinh '+b.nap[1]).replace('Mệnh khắc','Mệnh '+a.nap[1]+' khắc '+b.nap[1]),rm[1])+'<p class="small">'+a.nap[1]+' của '+esc(a.name)+' so với '+b.nap[1]+' của '+esc(b.name)+'.</p></div>'
+   +'<div class="tile"><h4>Thần số học</h4>'+tag(same?'Cùng nhịp':'Khác nhịp',same?'good':'warn')+'<p class="small">'+(same?'Hai người có cách nghĩ gần nhau, thường dễ thống nhất.':'Hai người nghĩ theo cách khác nhau. Cần trình bày để cả hai cùng thấy phần mình quan tâm.')+'</p></div></div>';
+  h+=compatBlock(a,b);
+  if(a.cung&&b.cung){
+    var ga=goodDirs(a.cung),gb=goodDirs(b.cung),common=ga.filter(function(d){return gb.indexOf(d)>=0;});
+    h+='<div class="sec"><h3>Hướng nhà cho cả hai</h3>';
+    if(a.cung.g===b.cung.g)h+='<p>Cùng '+a.cung.g+' tứ mệnh. Bốn hướng tốt chung: <b>'+common.join(', ')+'</b>. Đây là điểm thuận để chọn hướng cửa chính.</p>';
+    else h+='<p>Khác nhóm: '+esc(a.name)+' thuộc '+a.cung.g+' tứ mệnh, '+esc(b.name)+' thuộc '+b.cung.g+' tứ mệnh, nên không có hướng tốt chung. Cách thường dùng: chọn hướng cửa chính theo người trụ cột, còn phòng ngủ riêng và bàn làm việc đặt theo hướng tốt của từng người.</p>';
+    h+='<div class="grid2"><div class="tile"><h4>Hướng tốt của '+esc(a.name)+'</h4><p class="small">'+ga.join(', ')+'</p></div><div class="tile"><h4>Hướng tốt của '+esc(b.name)+'</h4><p class="small">'+gb.join(', ')+'</p></div></div></div>';
+  } else h+='<p class="muted small">Chọn giới tính của cả hai người để so sánh hướng nhà.</p>';
+  var role=function(n){return [1,8,22,5,3].indexOf(n)>=0?'Thường là người chốt giá, nên nói số liệu và kết quả.':[4,7].indexOf(n)>=0?'Thường là người cần thấy hồ sơ và số liệu kỹ.':'Thường là người cần cảm thấy an tâm và đồng thuận.';};
+  h+='<div class="sec"><h3>Cách nói chuyện với cả hai</h3><div class="grid2">'
+   +'<div class="tile"><h4>'+esc(a.name)+' (số '+a.lp+')</h4><p class="small">'+role(a.lp)+' '+esc(LP[a.lp].do[0])+'.</p></div>'
+   +'<div class="tile"><h4>'+esc(b.name)+' (số '+b.lp+')</h4><p class="small">'+role(b.lp)+' '+esc(LP[b.lp].do[0])+'.</p></div></div>'
+   +'<p class="muted small">Gợi ý chung: hỏi cả hai cùng lúc “ai là người quyết định cuối” để biết nên thuyết phục ai, nhưng luôn trả lời cả hai.</p></div>';
+  return h;
+}
+
+/* ---------- Dựng giao diện ---------- */
+var current=null,currentB=null;
+function lc(s){s=String(s||'').replace(/\.$/,'');return s.charAt(0).toLowerCase()+s.slice(1);}
+function moneyFlags(a){
+  var f=[];
+  if(a.dg[8]===0)f.push('Ngày sinh không có số 8: khách thận trọng hoặc ngại nói chuyện tiền. Hãy đưa sẵn khoảng giá thay vì hỏi thẳng ngân sách.');
+  if(a.dg[8]>=3)f.push('Ngày sinh có nhiều số 8: '+EXC[8]+' Họ có thể đàm phán rất cứng.');
+  if(a.karma.some(function(k){return k.n===14;}))f.push('Có nợ nghiệp 14: dễ chi bốc đồng, cần giữ khung ngân sách rõ ràng.');
+  if(a.pyFor(a.cy)===8)f.push('Năm '+a.cy+' là năm cá nhân số 8: thuận để đàm phán và chốt giá.');
+  return f;
+}
+function sensitive(a){
+  var d=LPX[a.lp],sg=SIGNX[a.sign[0]],cx=CHIX[a.chi],out=[];
+  out.push(['Theo số chủ đạo '+a.lp,'Khách dễ rút lui khi: '+lc(d.rui)+'.']);
+  out.push(['Theo cung '+a.sign[0],'Nhạy cảm với: '+lc(sg.nhay)+'.']);
+  out.push(['Theo tuổi '+a.chi,'Không thích: '+lc(cx.ky)+'.']);
+  [4,6,8].forEach(function(n){if(a.dg[n]===0)out.push(['Ngày sinh thiếu số '+n,DIG[n][1]+'.']);});
+  if(a.missName.length&&a.missName.length>=4)out.push(['Tên thiếu nhiều số','Tên thiếu các số '+a.missName.join(', ')+', nên khách dễ lúng túng khi gặp thông tin mới. Hãy trình bày từng bước.']);
+  a.karma.forEach(function(k){out.push(['Nợ nghiệp '+k.n,KARMAX[k.n]]);});
+  if(isM(a.lp))out.push(['Số Master '+a.lp,'Khi căng thẳng, khách có thể lùi về số '+baseNum(a.lp)+': '+lc(LPX2[a.lp].ap)+'.']);
+  if(a.years[0].bad>=1)out.push(['Năm '+a.years[0].y+' theo tuổi mụ','Tuổi mụ '+a.years[0].age+(a.years[0].kl?', phạm Kim Lâu':'')+(a.years[0].tt?', phạm Tam Tai':'')+(a.years[0].hoBad?', Hoang Ốc '+a.years[0].ho:'')+'. Nếu khách tin, họ có thể trì hoãn hoặc xin mượn tuổi.']);
+  return out;
+}
+function tabOverview(a){
+  var lp=LP[a.lp],d=LPX[a.lp],d2=LPX2[a.lp],sg=a.sign,hanh=HANH[a.nap[1]],cd=CHI_D[a.chi],py=a.pyFor(a.cy),sgx=SIGNX[sg[0]],cx=CHIX[a.chi];
+  var pm=pmList(a).filter(function(x){return [4,6,8].indexOf(x.pm)>=0;}).slice(0,3).map(function(x){return x.mo+'/'+x.yr;});
+  var bd=bestDays(a,4),mf=moneyFlags(a);
+  /* 1. Chân dung */
+  var para=[];
+  para.push(esc(a.name)+' mang số chủ đạo <b>'+a.lp+'</b> ('+lp.t+'): '+lc(d.t)+'.');
+  var inout=[];if(rx('per',a.per))inout.push('Bên ngoài, '+lc(rx('per',a.per))+'.');if(rx('soul',a.soul))inout.push('Bên trong, '+lc(rx('soul',a.soul))+'.');
+  if(inout.length)para.push(inout.join(' '));
+  var cap=[];if(rx('exp',a.exp))cap.push('Về năng lực, '+lc(rx('exp',a.exp))+'.');if(rx('att',a.att))cap.push('Khi gặp tình huống mới, '+lc(rx('att',a.att))+'.');
+  if(cap.length)para.push(cap.join(' '));
+  para.push('Theo cung '+sg[0]+' ('+sg[3]+'), khách '+sg[6]+'. Tuổi '+a.chi+' ('+a.cc+'): '+lc(cd[0])+'. Mệnh '+a.nap[1]+': '+lc(hanh.tc)+'.');
+  var h='<div class="sec"><h3>Khách là người như thế nào</h3>'+para.map(function(p){return '<p class="lead">'+p+'</p>';}).join('')+'</div>';
+  /* 2. Bảy điều quan trọng */
+  var items=[
+   ['Động cơ mua nhà',MOT[a.lp].mc+(rx('soul',a.soul)&&baseNum(a.soul)!==baseNum(a.lp)?' Sâu bên trong, '+lc(rx('soul',a.soul))+'.':''),'Hỏi để xác nhận: “'+MOT[a.lp].xn+'”'],
+   ['Ai là người quyết định',DEC[a.lp],d.tv],
+   ['Nhịp ra quyết định',d2.qd+' Theo cung '+sg[0]+': '+lc(sgx.qd)+'.','Năm '+a.cy+' là năm cá nhân số '+py+': '+lc(PYX[py].nh)+'.'+(bd.length?' Ngày nên hẹn trong 30 ngày tới: '+bd.join(', ')+'.':'')],
+   ['Thái độ với tiền bạc',d.tien+' Theo tuổi '+a.chi+': '+lc(cx.tien)+'.',mf.length?mf.join(' '):'Đưa các phương án thanh toán rõ ràng ngay từ đầu.'],
+   ['Điều khiến khách rút lui',d.rui,'Tránh: '+lp.dont.slice(0,2).join('; ').toLowerCase()+'.'],
+   ['Khi xem nhà, khách để ý',d2.nx+' Theo tuổi '+a.chi+': '+lc(cx.mua)+'.',lp.view],
+   ['Thời điểm và phong thủy',(pm.length?'Các tháng dễ chốt trong 12 tháng tới: '+pm.join(', ')+'. ':'')+(a.cung?'Khách thuộc '+a.cung.g+' tứ mệnh, hướng tốt: '+goodDirs(a.cung).join(', ')+'. ':'Chưa chọn giới tính nên chưa có hướng nhà. ')+'Màu hợp mệnh: '+hanh.hop.map(function(c){return c[0];}).join(', ')+'.',a.years[0].bad>=1?'Năm '+a.years[0].y+' khách phạm '+[a.years[0].kl?'Kim Lâu':'',a.years[0].tt?'Tam Tai':'',a.years[0].hoBad?'Hoang Ốc':''].filter(Boolean).join(', ')+'. Chỉ nêu nếu khách quan tâm và gợi ý mượn tuổi hoặc chọn thời điểm khác.':'Năm '+a.years[0].y+' không phạm Kim Lâu, Tam Tai, Hoang Ốc theo tính toán.']
+  ];
+  h+='<div class="sec"><h3>Bảy điều quan trọng nhất cần biết</h3><div class="grid2">'+items.map(function(it){return '<div class="tile"><h4>'+it[0]+'</h4><p class="small">'+esc(it[1])+'</p><p class="small"><b>Làm gì:</b> '+esc(it[2])+'</p></div>';}).join('')+'</div></div>';
+  /* 3. Tín hiệu */
+  h+='<div class="sec"><h3>Tín hiệu khách sắp mua và sắp rút</h3><div class="grid2"><div class="tile"><h4>Sắp mua</h4>'+tag('Nên đẩy tiếp','good')+'<p class="small">'+esc(BUYSIG[a.lp])+'</p></div><div class="tile"><h4>Sắp rút</h4>'+tag('Cần xử lý ngay','bad')+'<p class="small">'+esc(OUTSIG[a.lp])+'</p><p class="small"><b>Cách xử lý:</b> '+esc(d2.tu)+'</p></div></div></div>';
+  /* 4. Nhạy cảm */
+  h+='<div class="sec"><h3>Điểm nhạy cảm cần cẩn trọng</h3><div class="tbl-wrap"><table><thead><tr><th>Căn cứ</th><th>Điều cần lưu ý</th></tr></thead><tbody>'+sensitive(a).map(function(r){return '<tr><td class="nw"><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  /* 5. Cần hỏi trực tiếp */
+  h+='<div class="sec"><h3>Những điều cần hỏi trực tiếp để xác minh</h3><p class="muted small">Hồ sơ chỉ là gợi ý. Những điểm dưới đây cần khách xác nhận bằng lời.</p><ul>'
+   +'<li><b>Ngân sách và nguồn tiền:</b> '+(a.dg[8]===0?'Khách có thể ngại nói. Đưa khoảng giá để họ phản hồi.':'Hỏi trực tiếp mức tối đa và tỷ lệ vay nếu có.')+'</li>'
+   +'<li><b>Người quyết định cuối:</b> '+esc(DEC[a.lp])+'</li>'
+   +'<li><b>Mục đích mua:</b> '+esc(MOT[a.lp].mc)+' Xác nhận bằng câu: “'+esc(MOT[a.lp].xn)+'”</li>'
+   +'<li><b>Thời gian cần nhà:</b> '+esc(d2.qd)+'</li>'
+   +'<li><b>Tiêu chí bắt buộc và có thể bỏ:</b> '+esc(d2.nx)+' Hỏi điều nào là bắt buộc.</li>'
+   +'<li><b>Họ đang xem những nơi nào khác:</b> Để biết đối thủ và mức giá khách đang so sánh.</li></ul></div>';
+  /* 6. Kế hoạch */
+  h+='<div class="sec"><h3>Kế hoạch làm việc với khách này</h3><ol class="steps">'
+   +'<li><div><b>Chuẩn bị trước buổi gặp.</b> Chọn sản phẩm: '+esc(lp.prod)+'. '+esc(d.tv)+'</div></li>'
+   +'<li><div><b>Mở đầu.</b> “'+esc(lp.open)+'” Hoặc theo cung '+sg[0]+': “'+esc(sgx.mo)+'”</div></li>'
+   +'<li><div><b>Khám phá nhu cầu.</b> Hỏi: '+lp.disc.map(function(q){return '“'+esc(q)+'”';}).join(' ')+'</div></li>'
+   +'<li><div><b>Trình bày và dẫn xem.</b> '+esc(lp.view)+' Nhấn vào: '+esc(d2.nx)+'</div></li>'
+   +'<li><div><b>Xử lý do dự.</b> Khi khách nói '+esc(lp.obj[0][0])+', hãy trả lời: “'+esc(lp.obj[0][1])+'”</div></li>'
+   +'<li><div><b>Chốt.</b> '+esc(lp.close)+'</div></li>'
+   +'<li><div><b>Theo dõi và chăm sóc sau bán.</b> '+esc(lp.follow)+' '+esc(d2.sau)+'</div></li></ol></div>';
+  return h;
+}
+function fengScripts(a){
+  var hanh=HANH[a.nap[1]],cg=a.cung,b0=a.years[0],q=[];
+  if(cg)q.push(['“Nhà hướng này có hợp tuổi tôi không?”','Anh/chị tuổi '+a.cc+', cung '+cg.n+', thuộc '+cg.g+' tứ mệnh nên hợp bốn hướng: '+goodDirs(cg).join(', ')+'. Nếu căn nhà không hướng đó cũng không sao, mình có thể đặt phòng ngủ, bếp và bàn làm việc theo hướng tốt của anh/chị để bù.']);
+  else q.push(['“Nhà hướng này có hợp tuổi tôi không?”','Em cần biết giới tính của anh/chị để tính cung phi, rồi em chỉ ra bốn hướng hợp và bốn hướng nên tránh.']);
+  q.push(['“Tôi mệnh gì, màu nào hợp?”','Anh/chị mệnh '+a.nap[0]+' ('+a.nap[1]+'). Màu hợp mệnh: '+hanh.hop.map(function(c){return c[0];}).join(', ')+'. Màu tương sinh: '+hanh.sinh.map(function(c){return c[0];}).join(', ')+'. Nên hạn chế: '+hanh.ky.map(function(c){return c[0];}).join(', ')+'.']);
+  q.push(['“Năm nay mua nhà được không?”',b0.bad===0?'Năm '+b0.y+' anh/chị tuổi mụ '+b0.age+', không phạm Kim Lâu, Tam Tai hay Hoang Ốc theo cách tính dân gian, nên khá thuận. Quyết định cuối vẫn dựa vào tài chính và nhu cầu của mình.':'Năm '+b0.y+' anh/chị tuổi mụ '+b0.age+', phạm '+[b0.kl?'Kim Lâu':'',b0.tt?'Tam Tai':'',b0.hoBad?'Hoang Ốc':''].filter(Boolean).join(', ')+' theo quan niệm dân gian. Nhiều gia đình xử lý bằng cách nhờ người hợp tuổi đứng tên hoặc chọn thời điểm ký khác. Em chỉ nêu để mình cân nhắc, quyết định là của anh/chị.']);
+  q.push(['“Số căn, số tầng nào hợp?”','Theo Hà Đồ, mệnh '+a.nap[1]+' hợp số '+hanh.so[0]+', tương sinh '+hanh.so[1]+', nên hạn chế '+hanh.so[2]+'. Mình có thể kiểm tra từng số căn ở ô bên dưới.']);
+  return '<div class="sec"><h3>Câu trả lời mẫu khi khách hỏi về phong thủy</h3><div class="grid2">'+q.map(function(x){return '<div class="tile"><h4>Khách hỏi: '+x[0]+'</h4><p class="small">'+esc(x[1])+'</p></div>';}).join('')+'</div><p class="muted small">Chỉ nêu khi khách quan tâm. Với khách không tin phong thủy, hãy bỏ qua phần này.</p></div>';
+}
+
+var TAB_NAMES=['Tổng quan khách','Gợi ý tư vấn','Thần số học','Chu kỳ & thời điểm','Cung & con giáp','Phong thủy nhà','Năm nên mua','Đối chiếu 2 người'];
+function render(a,b,isSample,c){
+  current=a;currentB=b;broker=c||null;
+  var lp=LP[a.lp],sexTxt=a.sex==='m'?'Nam':a.sex==='f'?'Nữ':'';
+  var lunTxt=a.lun[0]+'/'+a.lun[1]+(a.lun[3]?' (nhuận)':'')+'/'+a.lun[2]+' âm lịch';
+  var h='<div class="profile"><div class="lp-badge" aria-label="Số chủ đạo '+a.lp+'"><b>'+a.lp+'</b><span>Số chủ đạo</span></div>'
+   +'<div class="profile-main"><span class="eyebrow">Hồ sơ khách</span><h2>'+esc(a.name)+'</h2>'
+   +'<p class="muted">'+a.D+'/'+a.M+'/'+a.Y+' dương lịch · '+lunTxt+(sexTxt?' · '+sexTxt:'')+'</p>'
+   +'<div class="chips">'
+   +'<span class="chip"><small>Tính cách</small><strong>'+lp.t+'</strong></span>'
+   +'<span class="chip"><small>Số linh hồn</small><strong>'+a.soul+'</strong></span>'
+   +'<span class="chip"><small>Cung hoàng đạo</small><strong>'+a.sign[0]+'</strong></span>'
+   +'<span class="chip"><small>Năm sinh âm</small><strong>'+a.cc+'</strong></span>'
+   +'<span class="chip"><small>Mệnh</small><strong>'+a.nap[0]+'</strong></span>'
+   +(a.cung?'<span class="chip"><small>Cung phi</small><strong>'+a.cung.n+' · '+a.cung.g+' tứ mệnh</strong></span>':'')
+   +'</div></div></div>';
+  h+='<div class="tabs" role="tablist" aria-label="Nội dung hồ sơ">'+TAB_NAMES.map(function(t,i){return '<button class="tab" role="tab" id="t'+i+'" aria-controls="p'+i+'" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t+'</button>';}).join('')+'</div>';
+  var bodies=[tabOverview(a),tabAdvice(a),tabNumerology(a),tabCycles(a),tabZodiac(a),tabFeng(a),tabBuy(a),tabCompare(a,b)];
+  bodies.forEach(function(x,i){h+='<div class="panel" role="tabpanel" id="p'+i+'" aria-labelledby="t'+i+'"'+(i?' hidden':'')+'>'+x+'</div>';});
+  document.getElementById('out').innerHTML=h;
+  document.getElementById('msg').innerHTML=isSample?'<p class="sample-note">Đang hiển thị hồ sơ ví dụ. Nhập thông tin khách thật ở trên để xem hồ sơ của họ.</p>':'';
+  wire();
+}
+function wire(){
+  var ls=document.getElementById('lib-n');if(ls){ls.addEventListener('change',function(){document.getElementById('lib-out').innerHTML=libraryHtml(+ls.value);});}
+  var dg=document.getElementById('dp-go'),du=document.getElementById('dp-date');
+  if(dg&&du){dg.addEventListener('click',function(){checkDay(du.value);});}
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),N=tabs.length;
+  function sel(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);document.getElementById('p'+k).hidden=(k!==i);});}
+  tabs.forEach(function(t){t.addEventListener('click',function(){sel(+t.dataset.i);});
+    t.addEventListener('keydown',function(e){var i=+t.dataset.i;if(e.key==='ArrowRight'){sel((i+1)%N);tabs[(i+1)%N].focus();}if(e.key==='ArrowLeft'){sel((i+N-1)%N);tabs[(i+N-1)%N].focus();}});});
+  var c=document.getElementById('copy');if(c)c.addEventListener('click',copySummary);
+  var g=document.getElementById('unit-go'),u=document.getElementById('unit');
+  if(g&&u){var run=function(){checkUnit(u.value);};g.addEventListener('click',run);u.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run();}});}
+}
+function checkUnit(v){
+  var out=document.getElementById('unit-out'),digits=String(v).replace(/\D/g,'');
+  if(!digits){out.innerHTML='<p class="err">Nhập một số, ví dụ 1508.</p>';return;}
+  var s=reduce1(digsum(parseInt(digits,10))),hh=HADO[s],m=current.nap[1],r=relH(m,hh);
+  var last=+digits.slice(-1),h2=HADO[last],r2=relH(m,h2);
+  out.innerHTML='<div class="grid2"><div class="tile"><h4>Cộng các chữ số: '+digits+' → '+s+' (hành '+hh+')</h4>'+tag(r[0],r[1])+'<p class="small">So với mệnh '+m+'.</p></div>'
+   +'<div class="tile"><h4>Chữ số cuối: '+last+' (hành '+h2+')</h4>'+tag(r2[0],r2[1])+'<p class="small">Một số người chỉ xem số cuối của số căn hoặc số tầng.</p></div></div>';
+}
+var broker=null;
+function relLabel(x,y){
+  var dx=LPX[x],dy=LPX[y],bx=baseNum(x),by=baseNum(y);
+  var g=dx.hop.indexOf(by)>=0||dy.hop.indexOf(bx)>=0,w=dx.khac.indexOf(by)>=0||dy.khac.indexOf(bx)>=0;
+  if(bx===by)return ['Cùng nhịp','good'];
+  return g&&!w?['Hợp nhịp','good']:w&&!g?['Có giằng co','warn']:g&&w?['Lẫn lộn','info']:['Khác nhau','info'];
+}
+function rx(k,n){return ROLEX[k][n]||'';}
+function synthBlock(a){
+  var core=[['chủ đạo',a.lp],['biểu đạt',a.exp],['linh hồn',a.soul],['nhân cách',a.per],['ngày sinh',a.bday],['thái độ',a.att],['trưởng thành',a.mat]];
+  var cnt={};core.forEach(function(c){if(!c[1])return;var b=baseNum(c[1]);(cnt[b]=cnt[b]||[]).push(c[0]);});
+  var dom=Object.keys(cnt).map(Number).sort(function(x,y){return cnt[y].length-cnt[x].length||x-y;});
+  var top=dom.filter(function(n){return cnt[n].length>=2;});
+  var h='<div class="sec"><h3>Phân tích tổng hợp</h3>';
+  h+='<div class="tile"><h4>Năng lượng nổi trội trong hồ sơ</h4>'+(top.length?'<ul class="small">'+top.map(function(n){return '<li><b>Số '+n+'</b> xuất hiện '+cnt[n].length+' lần (số '+cnt[n].join(', số ')+'): '+KEY[n]+'. Đây là điều khách thể hiện rõ và nhất quán nhất.</li>';}).join('')+'</ul>':'<p class="small">Không có số nào lặp lại từ hai lần. Hồ sơ đa dạng, khách có nhiều mặt khác nhau tùy hoàn cảnh.</p>')+'</div>';
+  function pair(t,k1,v1,k2,v2,txtSame,txtDiff,txtBo){
+    if(!v1||!v2)return '';
+    var l=relLabel(v1,v2),same=baseNum(v1)===baseNum(v2);
+    return '<div class="tile"><h4>'+t+'</h4><p>'+tag(l[0],l[1])+'</p><p class="small">'+(same?txtSame:(l[0]==='Hợp nhịp'&&txtBo?txtBo:txtDiff))+'</p></div>';
+  }
+  h+='<div class="grid2">'
+   +pair('Bên ngoài và bên trong (nhân cách '+a.per+' · linh hồn '+a.soul+')','per',a.per,'soul',a.soul,
+     'Con người bên ngoài và mong muốn bên trong thống nhất. Nói gì với khách cũng nên nhất quán với điều họ khao khát: '+KEY[a.soul]+'.',
+     'Bên ngoài khách '+rx('per',a.per).replace(/^Trông /,'trông ').replace(/\.$/,'')+', nhưng bên trong họ: '+rx('soul',a.soul).replace(/^Khao khát /,'khao khát ').replace(/\.$/,'')+'. Đừng chỉ dựa vào vẻ ngoài. Hỏi những câu chạm vào điều họ khao khát.','Bên ngoài và bên trong khác nhau nhưng không mâu thuẫn. Nói chuyện phù hợp với vẻ ngoài của họ, đồng thời chạm vào điều họ khao khát: '+KEY[a.soul]+'.')
+   +pair('Hướng sống và năng lực (chủ đạo '+a.lp+' · biểu đạt '+a.exp+')','lp',a.lp,'exp',a.exp,
+     'Điều khách muốn làm và điều họ giỏi trùng nhau, nên khi quyết định họ khá tự tin.',
+     'Số chủ đạo cho thấy họ cần '+KEY[a.lp]+', trong khi năng lực nổi bật của họ lại là: '+rx('exp',a.exp).replace(/\.$/,'').toLowerCase()+'. Khi tư vấn, hãy tận dụng thế mạnh này để khách cảm thấy được tôn trọng.','Cách ra quyết định ('+KEY[a.lp]+') và năng lực nổi bật ('+rx('exp',a.exp).replace(/\.$/,'').toLowerCase()+') khác nhau nhưng bổ trợ nhau. Hãy tận dụng thế mạnh này để khách thấy được tôn trọng.')
+   +pair('Hướng sống và khao khát (chủ đạo '+a.lp+' · linh hồn '+a.soul+')','lp',a.lp,'soul',a.soul,
+     'Điều khách làm và điều khách mong muốn đi cùng một hướng. Khách ít giằng xé nội tâm.',
+     'Cách ra quyết định ('+KEY[a.lp]+') và điều họ thật sự mong muốn ('+KEY[a.soul]+') khác nhau, nên đôi lúc họ do dự. Hãy đặt câu hỏi giúp họ nói ra điều mình thật sự muốn.','Cách ra quyết định ('+KEY[a.lp]+') và điều họ mong muốn ('+KEY[a.soul]+') khác nhau nhưng bổ trợ nhau, nên khách ít giằng xé nội tâm. Khi tư vấn, hãy nói đến cả hai khía cạnh.')
+   +pair('Hiện tại và tương lai (chủ đạo '+a.lp+' · trưởng thành '+a.mat+')','lp',a.lp,'mat',a.mat,
+     'Từ 35 đến 40 tuổi trở đi khách ít thay đổi so với hiện tại.',
+     'Sau khoảng 35 đến 40 tuổi, nhu cầu của khách dịch dần về hướng: '+KEY[a.mat]+'. Nếu khách đang ở độ tuổi này, nhu cầu nhà ở có thể đang đổi theo.')
+   +'</div>';
+  var ms=core.filter(function(c){return isM(c[1]);});
+  if(ms.length)h+='<div class="tile"><h4>Số Master trong hồ sơ</h4><ul class="small">'+ms.map(function(c){return '<li><b>Số '+c[1]+' ('+c[0]+'):</b> '+esc(LPX[c[1]].tc)+' Cách đọc: khi thoải mái, khách sống theo số '+c[1]+'; khi áp lực, họ lùi về số '+baseNum(c[1])+'.</li>';}).join('')+'</ul></div>';
+  return h+'</div>';
+}
+function brokerBlock(a,c){
+  if(!c)return '<div class="sec"><h3>Hợp nhịp giữa bạn và khách</h3><p class="muted">Điền ngày sinh của anh/chị ở mục “Thông tin của anh/chị (môi giới)” rồi bấm Xem hồ sơ để biết mức hợp nhịp và cách điều chỉnh khi làm việc với khách này.</p></div>';
+  var l=relLabel(c.lp,a.lp),mine=LPX[c.lp],cu=LPX[a.lp];
+  return '<div class="sec"><h3>Hợp nhịp giữa bạn và khách</h3><p>'+tag(l[0],l[1])+' &nbsp;Bạn: '+esc(c.name)+' (số '+c.lp+' · '+LP[c.lp].t+') và khách: '+esc(a.name)+' (số '+a.lp+' · '+LP[a.lp].t+').</p>'
+   +'<div class="grid2">'
+   +'<div class="tile"><h4>Thế mạnh của bạn với khách này</h4><p class="small">Bạn có sẵn: '+NUM[c.lp].s.join('; ').toLowerCase()+'. Hãy dùng điều đó để tạo sự tin cậy.</p></div>'
+   +'<div class="tile"><h4>Điều bạn dễ vấp</h4><p class="small">Bạn có thể bộc lộ: '+NUM[c.lp].w.join('; ').toLowerCase()+'. Khách này dễ rút lui khi: '+esc(cu.rui)+'</p></div>'
+   +'<div class="tile"><h4>Cách bạn nên điều chỉnh</h4><p class="small">'+esc(cu.tv)+' Nhịp quyết định của khách: '+esc(LPX2[a.lp].qd)+'</p></div>'
+   +'<div class="tile"><h4>Khi căng thẳng</h4><p class="small">Bạn: '+esc(LPX2[c.lp].ap)+' Khách: '+esc(LPX2[a.lp].ap)+' Cả hai cần nhận ra điều này để không đẩy nhau vào thế đối đầu.</p></div></div></div>';
+}
+function pyProfile(a,yr){
+  var py=a.pyFor(yr),d=PYX[py];
+  return '<div class="sec"><h3>Hồ sơ năm cá nhân '+yr+': số '+py+(yr===a.cy?' '+tag('Hiện tại','info'):'')+'</h3><div class="grid3">'
+   +PYF.map(function(f){return '<div class="tile"><h4>'+f[1]+'</h4><p class="small">'+esc(d[f[0]])+'</p></div>';}).join('')+'</div></div>';
+}
+function libraryBlock(){
+  return '<div class="sec"><h3>Tra cứu nhanh một con số</h3><p class="muted small">Dùng khi cần xem nhanh vợ, chồng, đối tác hoặc người đi cùng của khách.</p>'
+   +'<div class="checker"><div class="field"><label for="lib-n">Chọn số</label><select id="lib-n">'+NUMS.map(function(n){return '<option value="'+n+'">'+n+(isM(n)?' (Master)':'')+'</option>';}).join('')+'</select></div></div>'
+   +'<div id="lib-out">'+libraryHtml(1)+'</div></div>';
+}
+function libraryHtml(n){
+  var nu=NUM[n];
+  return '<h4>Số '+n+' · '+esc(LPX[n].t)+'</h4><div class="grid2"><div class="block do"><h4>Điểm mạnh</h4><ul>'+li(nu.s)+'</ul></div><div class="block dont"><h4>Điểm cần lưu ý</h4><ul>'+li(nu.w)+'</ul></div></div>'+fullProfile(n,false);
+}
+function bestDays(a,n){
+  var now=new Date(),out=[];
+  for(var i=0;i<30&&out.length<n;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),p=persNums(a,dt);if(PD_TIP[p.pd][1]>0)out.push(dateTxt(dt)+' (số '+p.pd+')');}
+  return out;
+}
+function summaryText(a){
+  var lp=LP[a.lp],hanh=HANH[a.nap[1]],d2=LPX2[a.lp],pm=pmList(a).filter(function(x){return [4,6,8].indexOf(x.pm)>=0;}).slice(0,3).map(function(x){return x.mo+'/'+x.yr;});
+  var t=['HỒ SƠ KHÁCH: '+a.name,a.D+'/'+a.M+'/'+a.Y+' dương lịch · '+a.lun[0]+'/'+a.lun[1]+'/'+a.lun[2]+' âm lịch · '+a.cc+' · Mệnh '+a.nap[0]+(a.cung?' · Cung '+a.cung.n+' ('+a.cung.g+' tứ mệnh)':''),'',
+   'THẦN SỐ HỌC','Chủ đạo '+a.lp+' ('+lp.t+') · Biểu đạt '+a.exp+' · Linh hồn '+a.soul+' · Nhân cách '+a.per+' · Ngày sinh '+a.bday+' · Thái độ '+a.att+' · Trưởng thành '+a.mat,
+   'Động cơ mua: '+MOT[a.lp].mc,'Ai quyết định: '+DEC[a.lp],'Tín hiệu sắp mua: '+BUYSIG[a.lp],'Tín hiệu sắp rút: '+OUTSIG[a.lp],'Tính cách: '+LPX[a.lp].tc,'Tiền bạc: '+LPX[a.lp].tien,'Cách mua: '+LPX[a.lp].mua,'Nhịp quyết định: '+d2.qd,'Khi xem nhà họ để ý: '+d2.nx,'Khi giá cao hoặc từ chối: '+d2.tu,'Khi áp lực: '+d2.ap,'',
+   'TƯ VẤN','Nên làm: '+lp.do.join('; '),'Nên tránh: '+lp.dont.join('; '),'Giới thiệu trước: '+lp.prod,'Câu hỏi khám phá: '+lp.disc.join(' | '),'Cách chốt: '+lp.close,'Theo dõi: '+lp.follow,'Sau khi mua: '+d2.sau,'',
+   'PHONG THỦY','Cung hoàng đạo '+a.sign[0]+' · Tuổi '+a.chi,'Màu hợp: '+hanh.hop.map(function(c){return c[0];}).join(', ')+' · Màu hạn chế: '+hanh.ky.map(function(c){return c[0];}).join(', ')+' · Số hợp: '+hanh.so[0]+' và '+hanh.so[1]];
+  if(a.cung)t.push('Hướng tốt: '+['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'].map(function(k){return a.cung.d[k]+' ('+k+')';}).join(', '),'Hướng xấu: '+['Tuyệt Mệnh','Ngũ Quỷ','Lục Sát','Họa Hại'].map(function(k){return a.cung.d[k]+' ('+k+')';}).join(', '));
+  t.push('','THỜI ĐIỂM');
+  if(pm.length)t.push('Tháng dễ chốt: '+pm.join(', '));
+  var bd=bestDays(a,4);if(bd.length)t.push('Ngày nên hẹn trong 30 ngày tới: '+bd.join(', '));
+  t.push('Năm '+a.cy+' (số '+a.pyFor(a.cy)+'): '+PYX[a.pyFor(a.cy)].nh);
+  if(a.years[0].bad>=1)t.push('Lưu ý năm '+a.years[0].y+': tuổi mụ '+a.years[0].age+(a.years[0].kl?', Kim Lâu':'')+(a.years[0].tt?', Tam Tai':'')+(a.years[0].hoBad?', Hoang Ốc':''));
+  return t.join('\n');
+}
+
+function copySummary(){
+  var txt=summaryText(current),note=document.getElementById('copied'),area=document.getElementById('copyarea');
+  function fallback(){area.innerHTML='<textarea class="copybox" id="cb" readonly></textarea>';var ta=document.getElementById('cb');ta.value=txt;ta.focus();ta.select();note.textContent='Đã bôi đen sẵn, nhấn Ctrl+C để sao chép.';}
+  try{navigator.clipboard.writeText(txt).then(function(){note.textContent='Đã sao chép.';area.innerHTML='';},fallback);}catch(e){fallback();}
+}
+
+/* ---------- Form ---------- */
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('in-name').value,d=document.getElementById('in-dob').value,s=document.getElementById('in-sex').value;
+  var n2=document.getElementById('in-name2').value,d2=document.getElementById('in-dob2').value,s2=document.getElementById('in-sex2').value;
+  var msg=document.getElementById('msg'),maxY=new Date().getFullYear();
+  if(!n.trim()||!d){msg.innerHTML='<p class="err">Cần nhập họ tên và ngày sinh của khách.</p>';return;}
+  if(+d.split('-')[0]<1900||+d.split('-')[0]>maxY){msg.innerHTML='<p class="err">Năm sinh cần nằm trong khoảng 1900 đến năm hiện tại.</p>';return;}
+  if(!cleanName(n)){msg.innerHTML='<p class="err">Tên cần có ít nhất một chữ cái.</p>';return;}
+  var b=null;
+  if(d2){
+    if(+d2.split('-')[0]<1900||+d2.split('-')[0]>maxY){msg.innerHTML='<p class="err">Năm sinh của người đi cùng cần nằm trong khoảng 1900 đến năm hiện tại.</p>';return;}
+    b=analyze(n2.trim()&&cleanName(n2)?n2:'Người đi cùng',d2,s2);
+  }
+  var c=null,n3=document.getElementById('in-name3').value,d3=document.getElementById('in-dob3').value;
+  if(d3){
+    if(+d3.split('-')[0]<1900||+d3.split('-')[0]>maxY){msg.innerHTML='<p class="err">Năm sinh của anh/chị cần nằm trong khoảng 1900 đến năm hiện tại.</p>';return;}
+    c=analyze(n3.trim()&&cleanName(n3)?n3:'Môi giới',d3,'');
+  }
+  render(analyze(n,d,s),b,false,c);
+});
+(function(){
+  var n='Nguyễn Văn A',d='1988-08-15',s='m',n2='Nguyễn Thị B',d2='1986-03-22',s2='f';
+  document.getElementById('in-name').value=n;document.getElementById('in-dob').value=d;document.getElementById('in-sex').value=s;
+  document.getElementById('in-name2').value=n2;document.getElementById('in-dob2').value=d2;document.getElementById('in-sex2').value=s2;
+  document.getElementById('in-name3').value='Nguyễn Văn C';document.getElementById('in-dob3').value='1990-04-12';
+  render(analyze(n,d,s),analyze(n2,d2,s2),true,analyze('Nguyễn Văn C','1990-04-12',''));
+})();
+</script>
+
+</body></html>
