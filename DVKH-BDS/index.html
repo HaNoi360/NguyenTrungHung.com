@@ -177,6 +177,14 @@ details.more[open] summary{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+<style>
+#pdfroot{position:fixed;left:-12000px;top:0;width:794px;background:#fff;--bg:#fff;--surface:#fff;--surface-2:#EEF3F3;--fg:#10262A;--muted:#4A6165;--line:#CFDADB;--accent:#0A6A62;--accent-soft:#D4ECE8;--brass:#8F6210;--brass-soft:#F3E7CC;--good:#1B7A3E;--good-soft:#DDF1E3;--warn:#9A5B00;--warn-soft:#FBEBCB;--bad:#B3261E;--bad-soft:#FADAD6;color:var(--fg);font-size:13px}
+#pdfroot .pb{padding:5px 2px;background:#fff}
+#pdfroot .grid2,#pdfroot .obj{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pdfroot .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pdfroot .profile{grid-template-columns:auto 1fr}
+#pdfbar{align-items:center}
+</style>
 <div class="wrap">
   <header class="top">
     <span class="eyebrow">Công cụ cho môi giới bất động sản</span>
@@ -213,6 +221,12 @@ details.more[open] summary{margin-bottom:8px}
     <div id="msg"></div>
   </section>
 
+  <div class="card actions" id="pdfbar"><b>Tải hồ sơ PDF</b>
+    <button class="btn pdfbtn" type="button" id="pdf-broker">Bản cho môi giới (đầy đủ)</button>
+    <button class="btn pdfbtn ghost" type="button" id="pdf-client">Bản gửi khách (điểm tích cực)</button>
+    <span class="muted small" id="pdfst" role="status"></span></div>
+  <div id="pdfroot" aria-hidden="true"></div>
+
   <section id="out" class="card" aria-live="polite"></section>
 
   <footer>
@@ -220,6 +234,8 @@ details.more[open] summary{margin-bottom:8px}
   </footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- Lịch âm (thuật toán Hồ Ngọc Đức, múi giờ UTC+7) ---------- */
 function INT(d){return Math.floor(d);}
@@ -1403,6 +1419,95 @@ function copySummary(){
   function fallback(){area.innerHTML='<textarea class="copybox" id="cb" readonly></textarea>';var ta=document.getElementById('cb');ta.value=txt;ta.focus();ta.select();note.textContent='Đã bôi đen sẵn, nhấn Ctrl+C để sao chép.';}
   try{navigator.clipboard.writeText(txt).then(function(){note.textContent='Đã sao chép.';area.innerHTML='';},fallback);}catch(e){fallback();}
 }
+
+/* ---------- Xuất PDF ---------- */
+function headH(t){return '<h2 style="font-size:20px;color:var(--accent);margin:12px 0 4px;padding:6px 0;border-bottom:2px solid var(--accent)">'+t+'</h2>';}
+function brokerBlocks(a){
+  var B=['<div style="border-bottom:3px solid var(--accent);padding-bottom:10px"><span class="eyebrow">Tài liệu nội bộ cho môi giới · không gửi khách</span>'+document.querySelector('#out .profile').outerHTML+'</div>'];
+  [tabOverview(a),tabAdvice(a),tabNumerology(a),tabCycles(a),tabZodiac(a),tabFeng(a),tabBuy(a),tabCompare(a,currentB)].forEach(function(x,i){
+    var d=document.createElement('div');d.innerHTML=x;
+    d.querySelectorAll('.checker,.actions,#copyarea').forEach(function(e){(e.closest('.sec')||e).remove();});
+    d.querySelectorAll('details').forEach(function(e){e.setAttribute('open','');});
+    var k=[].slice.call(d.children);
+    if(!k.length)return;
+    B.push(headH(TAB_NAMES[i])+k[0].outerHTML);
+    k.slice(1).forEach(function(c){B.push(c.outerHTML);});
+  });
+  return B;
+}
+function clientBlocks(a){
+  var lp=LP[a.lp],sg=a.sign,hn=HANH[a.nap[1]],B=[],tile=function(t,b){return '<div class="tile"><h4>'+t+'</h4><p class="small">'+b+'</p></div>';};
+  var dn=[];[a.lp,a.soul,a.per].forEach(function(n){if(n&&dn.indexOf(n)<0)dn.push(n);});
+  var st=[];dn.forEach(function(n){NUM[n].s.forEach(function(x){if(st.indexOf(x)<0)st.push(x);});});
+  var mo=pmList(a).filter(function(x){return [4,6,8].indexOf(x.pm)>=0;}).slice(0,4).map(function(x){return x.mo+'/'+x.yr;});
+  var yrs=a.years.filter(function(b){return b.bad===0;}).map(function(b){return b.y+' ('+b.cc+')';});
+  var days=bestDays(a,4),py=a.pyFor(a.cy);
+  B.push('<div style="border-bottom:3px solid var(--accent);padding:6px 0 12px"><span class="eyebrow">Hồ sơ cá tính và phong thủy dành riêng cho</span><h1 style="font-size:32px;margin:4px 0">'+esc(a.name)+'</h1><p class="muted">Sinh ngày '+a.D+'/'+a.M+'/'+a.Y+' · '+a.cc+' · Mệnh '+a.nap[0]+' · Cung '+sg[0]+(broker&&broker.name!=='Môi giới'?'<br>Tư vấn bởi: '+esc(broker.name):'')+'</p></div>');
+  B.push('<div class="sec"><h3>Con người của bạn</h3><p class="lead">'+esc(lp.t)+'. Khi quyết định, bạn thể hiện sự '+KEY[a.lp]+'.</p><div class="grid2">'
+    +(a.soul?tile('Điều bạn khao khát','Bạn mong muốn một không gian mang lại cảm giác: '+KEY[a.soul]+'.'):'')
+    +(a.per?tile('Ấn tượng bạn tạo ra','Người đối diện cảm nhận ở bạn sự '+KEY[a.per]+'.'):'')+'</div></div>');
+  B.push('<div class="sec"><h3>Điểm mạnh nổi bật</h3><ul>'+li(st)+'</ul></div>');
+  B.push('<div class="sec"><h3>Cung '+sg[0]+' và tuổi '+a.chi+'</h3><div class="grid2">'
+    +tile('Cung '+sg[0]+' (hành '+sg[3]+')','Nét nổi bật: '+sg[6]+'.')+tile('Tuổi '+a.chi,CHI_D[a.chi][0]+'.')+'</div></div>');
+  var dir=a.cung?['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'].map(function(k){return a.cung.d[k];}).join(', '):'';
+  B.push('<div class="sec"><h3>Phong thủy hợp với bạn</h3><p>Mệnh <b>'+a.nap[0]+'</b> ('+a.nap[2]+').</p><h4>Màu hợp</h4>'+sw(hn.hop)+'<h4>Màu tương sinh, hỗ trợ</h4>'+sw(hn.sinh)
+    +'<div class="grid2">'+tile('Con số may mắn',hn.so[0])+tile('Hướng hợp mệnh',esc(hn.huong))+tile('Chất liệu và không gian',esc(hn.vl)+'. Dáng nhà: '+esc(hn.dang)+'.')+tile('Cảnh quan',esc(hn.cq))
+    +(dir?tile('Hướng nhà tốt (Bát Trạch, cung '+a.cung.n+')',dir):'')+'</div></div>');
+  B.push('<div class="sec"><h3>Gợi ý không gian sống phù hợp với bạn</h3><div class="grid2">'+tile('Nên xem trước',esc(lp.prod))+tile('Hợp gu cung '+sg[0],esc(sg[8]))+tile('Theo tuổi '+a.chi,esc(CHI_D[a.chi][2]))+'</div></div>');
+  var tm=[];
+  if(mo.length)tm.push(tile('Tháng thuận cho việc bàn bạc, ký kết (12 tháng tới)',mo.join(', ')));
+  if(yrs.length)tm.push(tile('Năm thuận cho việc mua nhà',yrs.join(', ')));
+  if(days.length)tm.push(tile('Ngày đẹp để hẹn xem nhà (30 ngày tới)',days.join('; ')));
+  if([1,4,6,8].indexOf(py)>=0)tm.push(tile('Năm '+a.cy+' của bạn (năm cá nhân '+py+')',esc(YEAR_MEAN[py])));
+  if(tm.length)B.push('<div class="sec"><h3>Thời điểm thuận lợi</h3><div class="grid2">'+tm.join('')+'</div></div>');
+  B.push('<p class="muted small" style="padding-top:8px">Nội dung dựa trên thần số học, tử vi và phong thủy, mang tính tham khảo văn hóa và gợi ý, không thay cho nhu cầu và quyết định của chính gia đình mình.</p>');
+  return B;
+}
+async function buildPdf(blocks){
+  var root=document.getElementById('pdfroot'),J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4'}),M=11,CW=210-2*M,PH=297-2*M,y=M,i;
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  for(i=0;i<blocks.length;i++){
+    root.innerHTML='<div class="pb">'+blocks[i]+'</div>';
+    var cv=await html2canvas(root.firstChild,{scale:2,backgroundColor:'#ffffff'}),h=cv.height*CW/cv.width;
+    if(h<=PH){if(y+h>PH+M){pdf.addPage();y=M;}pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',M,y,CW,h);y+=h;}
+    else{
+      if(y>M){pdf.addPage();y=M;}
+      var sl=Math.floor(PH*cv.width/CW),off=0;
+      while(off<cv.height){
+        var hh=Math.min(sl,cv.height-off),c2=document.createElement('canvas');c2.width=cv.width;c2.height=hh;
+        c2.getContext('2d').drawImage(cv,0,off,cv.width,hh,0,0,cv.width,hh);
+        if(off>0){pdf.addPage();y=M;}
+        var mh=hh*CW/cv.width;pdf.addImage(c2.toDataURL('image/jpeg',.9),'JPEG',M,y,CW,mh);y+=mh;off+=hh;
+      }
+    }
+  }
+  var n=pdf.getNumberOfPages();
+  for(i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(130);pdf.text('Trang '+i+'/'+n,105,293,{align:'center'});}
+  root.innerHTML='';
+  return pdf.output('blob');
+}
+async function savePdf(blob,name){
+  var d=null;
+  try{if(window.claude&&claude.use)d=await claude.use('downloads');}catch(e){}
+  if(d){await d.save({filename:name,data:blob});return;}
+  var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u);},5000);
+}
+async function exportPdf(kind){
+  var st=document.getElementById('pdfst'),bs=[].slice.call(document.querySelectorAll('.pdfbtn'));
+  if(!current)return;
+  if(!window.html2canvas||!window.jspdf){st.textContent='Chưa tải được thư viện tạo PDF. Hãy kiểm tra mạng rồi tải lại trang.';return;}
+  bs.forEach(function(b){b.disabled=true;});st.textContent='Đang tạo PDF, vui lòng đợi vài giây...';
+  try{
+    var nm=current.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'khach';
+    var blob=await buildPdf(kind==='broker'?brokerBlocks(current):clientBlocks(current));
+    await savePdf(blob,(kind==='broker'?'MoiGioi_':'GuiKhach_')+nm+'.pdf');
+    st.textContent='Đã tạo xong PDF.';
+  }catch(e){st.textContent=(e&&e.code==='declined')?'Bạn đã hủy việc tải về.':'Không tạo được PDF, vui lòng thử lại.';}
+  bs.forEach(function(b){b.disabled=false;});
+}
+document.getElementById('pdf-broker').addEventListener('click',function(){exportPdf('broker');});
+document.getElementById('pdf-client').addEventListener('click',function(){exportPdf('client');});
 
 /* ---------- Form ---------- */
 document.getElementById('f').addEventListener('submit',function(e){
