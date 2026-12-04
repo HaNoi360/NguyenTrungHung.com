@@ -912,55 +912,33 @@ function verdict(b){return b.bad===0?tag('Thuận','good'):b.bad===1?tag('Lưu �
 
 /* ---------- Các tab ---------- */
 function tabAdvice(a){
-  var lp=LP[a.lp],sg=a.sign,h='',pm=pmList(a),py=a.pyFor(a.cy);
-  var best=pm.filter(function(x){return [4,6,8].indexOf(x.pm)>=0;}).slice(0,4).map(function(x){return x.mo+'/'+x.yr;});
-  var sig=[];
-  sig.push([tag('Năm '+a.cy,'info'),'Năm cá nhân '+py+'. '+YEAR_MEAN[py]]);
-  if(best.length)sig.push([tag('Thời điểm','good'),'Các tháng dễ chốt trong 12 tháng tới: '+best.join(', ')+'. Tháng cá nhân 4, 6, 8 hợp xử lý hồ sơ, bàn gia đình, đàm phán.']);
-  if(a.dg[8]===0)sig.push([tag('Tiền bạc','warn'),'Ngày sinh không có số 8: khách thường thận trọng hoặc né nói chuyện tiền. Hãy trình bày chi phí rõ, từng bước.']);
-  if(a.dg[4]===0)sig.push([tag('Thủ tục','warn'),'Ngày sinh không có số 4: khách ít thích thủ tục chi tiết. Hãy lo hồ sơ giúp và chỉ nhờ họ ký.']);
-  if(a.dg[6]===0)sig.push([tag('Gia đình','info'),'Ngày sinh không có số 6: chuyện nhà cửa, gia đình có thể không phải động lực chính. Hỏi rõ họ mua để làm gì.']);
-  a.karma.forEach(function(k){sig.push([tag('Nợ nghiệp '+k.n,'warn'),KARMA[k.n]+' (từ '+k.src+')']);});
-  var bad=a.years.filter(function(b){return b.bad>=1;}).slice(0,2);
-  if(a.years[0].bad>=1)sig.push([tag('Năm '+a.years[0].y,'warn'),'Tuổi mụ '+a.years[0].age+(a.years[0].kl?', phạm Kim Lâu':'')+(a.years[0].tt?', phạm Tam Tai':'')+(a.years[0].hoBad?', Hoang Ốc '+a.years[0].ho:'')+'. Nếu khách quan tâm, hãy bàn việc mượn tuổi hoặc chọn năm khác.']);
-  var h2='<p class="lead">'+esc(lp.s)+'</p>';
-  h2+='<div class="sec"><h3>Chân dung nhanh</h3><p>Bên ngoài (số nhân cách '+a.per+'), khách tạo ấn tượng '+KEY[a.per]+'. Bên trong (số linh hồn '+a.soul+'), họ khao khát '+KEY[a.soul]+'. Khi ra quyết định (số chủ đạo '+a.lp+'), họ thể hiện '+KEY[a.lp]+'. Cung '+sg[0]+' và tuổi '+a.chi+' bổ sung nét '+sg[6]+'; '+CHI_D[a.chi][0].toLowerCase()+'.</p></div>';
-  h2+='<div class="sec"><h3>Tín hiệu cần lưu ý</h3><div class="signals">'+sig.map(function(s){return '<div class="signal"><div>'+s[0]+'</div><p>'+esc(s[1])+'</p></div>';}).join('')+'</div></div>';
-  h2+='<div class="grid2"><div class="block do"><h3>Nên làm</h3><ul>'+li(lp.do)+'</ul></div><div class="block dont"><h3>Nên tránh</h3><ul>'+li(lp.dont)+'</ul></div></div>';
-  h2+='<div class="grid2"><div class="sec"><h3>Giới thiệu sản phẩm trước</h3><p>'+esc(lp.prod)+'</p><p class="muted small">Gu theo cung '+sg[0]+': '+sg[8]+'. Tránh: '+sg[9]+'.</p><p class="muted small">Theo tuổi '+a.chi+': '+CHI_D[a.chi][2]+'</p></div>'
-   +'<div class="sec"><h3>Câu mở lời gợi ý</h3><p class="quote">'+esc(lp.open)+'</p></div></div>';
-  h2+='<div class="sec"><h3>Ba câu hỏi khám phá nên hỏi sớm</h3><ul>'+li(lp.disc)+'</ul></div>';
-  h2+='<div class="sec"><h3>Khi khách từ chối hoặc do dự</h3><div class="obj">'+lp.obj.map(function(o){return '<div class="tile"><h4>Khách nói: '+esc(o[0])+'</h4><p class="ans">'+esc(o[1])+'</p></div>';}).join('')+'</div></div>';
-  h2+='<div class="grid3">'
-   +'<div class="tile"><h4>Cách dẫn xem nhà</h4><p class="small">'+esc(lp.view)+'</p></div>'
-   +'<div class="tile"><h4>Cách đàm phán giá</h4><p class="small">'+esc(lp.nego)+'</p></div>'
-   +'<div class="tile"><h4>Cách chốt</h4><p class="small">'+esc(lp.close)+'</p></div>'
-   +'<div class="tile"><h4>Cách theo dõi sau buổi xem</h4><p class="small">'+esc(lp.follow)+'</p></div>'
-   +'<div class="tile"><h4>Thái độ với tiền</h4><p class="small">'+esc(NUM[a.lp].m)+'</p></div>'
-   +'<div class="tile"><h4>Cách trò chuyện</h4><p class="small">'+esc(NUM[a.lp].t)+'</p></div></div>';
-  h2+='<div class="sec"><h3>Mẹo theo cung '+sg[0]+'</h3><p>'+esc(sg[7])+'</p></div>';
-  h2+='<div class="actions"><button class="btn ghost" id="copy" type="button">Sao chép tóm tắt</button><span class="muted small" id="copied"></span></div><div id="copyarea"></div>';
-  return h2;
+  var lp=LP[a.lp],h='<p class="lead">'+esc(lp.s)+'</p>';
+  h+='<div class="grid2"><div class="block do"><h3>Nên làm</h3><ul>'+li(lp.do)+'</ul></div><div class="block dont"><h3>Nên tránh</h3><ul>'+li(lp.dont)+'</ul></div></div>';
+  h+='<div class="sec"><h3>Khi khách từ chối hoặc do dự</h3><div class="obj">'+lp.obj.map(function(o){return '<div class="tile"><h4>Khách nói: '+esc(o[0])+'</h4><p class="ans">'+esc(o[1])+'</p></div>';}).join('')+'</div></div>';
+  h+='<div class="sec"><h3>Cách đàm phán giá</h3><p>'+esc(lp.nego)+'</p></div>';
+  h+='<div class="actions"><button class="btn ghost" id="copy" type="button">Sao chép tóm tắt</button><span class="muted small" id="copied"></span></div><div id="copyarea"></div>';
+  return h;
 }
 function baseNum(n){return n===11?2:n===22?4:n===33?6:n;}
 function chainTxt(n){return chain(n).join(' → ');}
-function fullProfile(n,stack){
+function fullProfile(n,stack,skip){
   var d=LPX[n],d2=LPX2[n];if(!d)return '';
-  var all=FIELDS.map(function(f){return [f[1],d[f[0]]];}).concat(FIELDS2.map(function(f){return [f[1],d2[f[0]]];}));
+  skip=skip||[];var all=FIELDS.map(function(f){return [f[1],d[f[0]],f[0]];}).concat(FIELDS2.map(function(f){return [f[1],d2[f[0]],f[0]];})).filter(function(x){return skip.indexOf(x[2])<0;});
   return '<div class="'+(stack?'stack':'grid2')+'">'+all.map(function(x){return '<div class="tile"><h4>'+x[0]+'</h4><p class="small">'+esc(x[1])+'</p></div>';}).join('')
-   +'<div class="tile"><h4>Hợp nhịp với số</h4><p class="small">'+d.hop.join(', ')+'</p></div><div class="tile"><h4>Cần chú ý khi gặp số</h4><p class="small">'+d.khac.join(', ')+'</p></div></div>';
+   +(skip.length?'':'<div class="tile"><h4>Hợp nhịp với số</h4><p class="small">'+d.hop.join(', ')+'</p></div><div class="tile"><h4>Cần chú ý khi gặp số</h4><p class="small">'+d.khac.join(', ')+'</p></div>')+'</div>';
 }
+var _seenN={};
 function numCard2(label,key,n){
   if(!LPX[n])return '<div class="card num"><div class="n">0</div><div><h3>'+label+'</h3><p>Tên nhập vào không có chữ cái thuộc nhóm này nên không tính được. Hãy nhập đầy đủ họ tên khách.</p></div></div>';
-  var d=LPX[n],nu=NUM[n];
+  var d=LPX[n],nu=NUM[n],first=!_seenN[n];_seenN[n]=1;
   return '<div class="card num"><div class="n">'+n+'<small>'+mtag(n)+'</small></div><div><h3>'+label+'</h3><p>'+esc(ROLE[key])+'</p>'
-   +'<p><b>Ở số '+n+':</b> '+esc(ROLEX[key][n])+'</p><p class="muted small">Ý nghĩa chung của số '+n+': '+esc(d.t)+'</p>'
-   +'<span class="lbl g">Điểm mạnh</span><ul>'+li(nu.s)+'</ul><span class="lbl b">Điểm cần lưu ý</span><ul>'+li(nu.w)+'</ul>'
-   +'<details class="more"><summary>Xem hồ sơ đầy đủ của số '+n+'</summary>'+fullProfile(n,true)+'</details></div></div>';
+   +'<p><b>Ở số '+n+':</b> '+esc(ROLEX[key][n])+'</p>'
+   +(first?'<p class="muted small">Ý nghĩa chung của số '+n+': '+esc(d.t)+'</p><span class="lbl g">Điểm mạnh</span><ul>'+li(nu.s)+'</ul><span class="lbl b">Điểm cần lưu ý</span><ul>'+li(nu.w)+'</ul>':'<p class="muted small">Số '+n+' đã xuất hiện ở thẻ phía trên, điểm mạnh và điểm cần lưu ý giống nhau nên không nhắc lại.</p>')
+   +'</div></div>';
 }
 function wordSum(w){var s=0;cleanName(w).split('').forEach(function(c){s+=VAL[c];});return s;}
 function tabNumerology(a){
-  var h='<p class="muted">Tính theo bảng chữ cái Pythagoras (A=1, B=2 ... I=9, J=1 ...). Tên được bỏ dấu tiếng Việt trước khi tính. Số 11, 22, 33 là số Master và được giữ nguyên.</p>';
+  _seenN={};var h='<p class="muted">Tính theo bảng chữ cái Pythagoras (A=1, B=2 ... I=9, J=1 ...). Tên được bỏ dấu tiếng Việt trước khi tính. Số 11, 22, 33 là số Master và được giữ nguyên.</p>';
   var words=a.name.trim().split(/\s+/),lpSum=reduceM(a.D)+reduceM(a.M)+reduceM(a.Y),altSum=digsum(a.D)+digsum(a.M)+digsum(a.Y);
   h+=summaryTable(a);
   h+=synthBlock(a)+brokerBlock(a,broker);
@@ -974,7 +952,7 @@ function tabNumerology(a){
    +'<li>Tổng cả tên: '+chainTxt(words.reduce(function(t,w){return t+wordSum(w);},0))+'</li></ul></div></div></div>';
   h+=letterTable(a);
   /* 2. Số chủ đạo */
-  h+='<div class="sec"><h3>Số chủ đạo '+a.lp+' · '+LP[a.lp].t+'</h3><p class="lead">'+esc(LPX[a.lp].t)+'</p>'+fullProfile(a.lp,false)+'</div>';
+  h+='<div class="sec"><h3>Số chủ đạo '+a.lp+' · '+LP[a.lp].t+'</h3><p class="lead">'+esc(LPX[a.lp].t)+'</p>'+fullProfile(a.lp,false,['t','tien','tv','rui','qd','nx','tu','sau'])+'<p class="muted small">Các mục về tiền bạc, cách tư vấn, điều khiến khách rút lui, nhịp quyết định đã có ở tab Tổng quan nên không nhắc lại.</p></div>';
   /* 3. Hợp nhịp với các số */
   h+='<div class="sec"><h3>Mức hợp nhịp với từng số chủ đạo</h3><div class="chips">'
    +[1,2,3,4,5,6,7,8,9].map(function(k){var d=LPX[a.lp],g=d.hop.indexOf(k)>=0,b=d.khac.indexOf(k)>=0;
@@ -1078,7 +1056,7 @@ function tabCycles(a){
   var pm=pmList(a),py0=a.pyFor(a.cy),py1=a.pyFor(a.cy+1),age=a.cy-a.Y;
   var h=dayPlanner(a)+pyProfile(a,a.cy)+pyProfile(a,a.cy+1)+cycle9(a);
   h+='<div class="sec"><h3>12 tháng tới: lúc nào nên đẩy, lúc nào nên chờ</h3><div class="tbl-wrap"><table><thead><tr><th>Tháng</th><th>Số tháng</th><th>Trạng thái</th><th>Gợi ý cho môi giới</th></tr></thead><tbody>'
-   +pm.map(function(x,i){var m=MONTH_HINT[x.pm];return '<tr'+(i===0?' class="now"':'')+'><td class="y">'+x.mo+'/'+x.yr+'</td><td class="nw">'+x.pm+'</td><td class="nw">'+tag(m[0],m[2]?'good':'warn')+'</td><td>'+m[1]+'</td></tr>';}).join('')
+   +(function(){var fp={};return pm.map(function(x,i){var m=MONTH_HINT[x.pm],f=fp[x.pm];if(!f)fp[x.pm]=x.mo+'/'+x.yr;return '<tr'+(i===0?' class="now"':'')+'><td class="y">'+x.mo+'/'+x.yr+'</td><td class="nw">'+x.pm+'</td><td class="nw">'+tag(m[0],m[2]?'good':'warn')+'</td><td>'+(f?'<span class="muted">Giống tháng '+f+'.</span>':m[1])+'</td></tr>';}).join('');})()
    +'</tbody></table></div></div>';
   var names=['Đỉnh cao 1','Đỉnh cao 2','Đỉnh cao 3','Đỉnh cao 4'];
   h+='<div class="sec"><h3>Bốn đỉnh cao và thử thách trong đời</h3><div class="tbl-wrap"><table><thead><tr><th>Giai đoạn</th><th>Tuổi</th><th>Năm</th><th>Số đỉnh cao</th><th>Ý nghĩa</th><th>Thử thách</th></tr></thead><tbody>'
@@ -1221,7 +1199,6 @@ function moneyFlags(a){
 }
 function sensitive(a){
   var d=LPX[a.lp],sg=SIGNX[a.sign[0]],cx=CHIX[a.chi],out=[];
-  out.push(['Theo số chủ đạo '+a.lp,'Khách dễ rút lui khi: '+lc(d.rui)+'.']);
   out.push(['Theo cung '+a.sign[0],'Nhạy cảm với: '+lc(sg.nhay)+'.']);
   out.push(['Theo tuổi '+a.chi,'Không thích: '+lc(cx.ky)+'.']);
   [4,6,8].forEach(function(n){if(a.dg[n]===0)out.push(['Ngày sinh thiếu số '+n,DIG[n][1]+'.']);});
@@ -1262,10 +1239,10 @@ function tabOverview(a){
   /* 5. Cần hỏi trực tiếp */
   h+='<div class="sec"><h3>Những điều cần hỏi trực tiếp để xác minh</h3><p class="muted small">Hồ sơ chỉ là gợi ý. Những điểm dưới đây cần khách xác nhận bằng lời.</p><ul>'
    +'<li><b>Ngân sách và nguồn tiền:</b> '+(a.dg[8]===0?'Khách có thể ngại nói. Đưa khoảng giá để họ phản hồi.':'Hỏi trực tiếp mức tối đa và tỷ lệ vay nếu có.')+'</li>'
-   +'<li><b>Người quyết định cuối:</b> '+esc(DEC[a.lp])+'</li>'
-   +'<li><b>Mục đích mua:</b> '+esc(MOT[a.lp].mc)+' Xác nhận bằng câu: “'+esc(MOT[a.lp].xn)+'”</li>'
-   +'<li><b>Thời gian cần nhà:</b> '+esc(d2.qd)+'</li>'
-   +'<li><b>Tiêu chí bắt buộc và có thể bỏ:</b> '+esc(d2.nx)+' Hỏi điều nào là bắt buộc.</li>'
+   +'<li><b>Người quyết định cuối:</b> Hỏi: “Ngoài anh/chị, còn ai cùng quyết định không?”</li>'
+   +'<li><b>Mục đích mua:</b> Xác nhận bằng câu: “'+esc(MOT[a.lp].xn)+'”</li>'
+   +'<li><b>Thời gian cần nhà:</b> Hỏi khi nào khách cần dọn vào hoặc xuống tiền.</li>'
+   +'<li><b>Tiêu chí bắt buộc và có thể bỏ:</b> Hỏi điều nào là bắt buộc, điều nào có thể bỏ.</li>'
    +'<li><b>Họ đang xem những nơi nào khác:</b> Để biết đối thủ và mức giá khách đang so sánh.</li></ul></div>';
   /* 6. Kế hoạch */
   h+='<div class="sec"><h3>Kế hoạch làm việc với khách này</h3><ol class="steps">'
@@ -1282,13 +1259,11 @@ function fengScripts(a){
   var hanh=HANH[a.nap[1]],cg=a.cung,b0=a.years[0],q=[];
   if(cg)q.push(['“Nhà hướng này có hợp tuổi tôi không?”','Anh/chị tuổi '+a.cc+', cung '+cg.n+', thuộc '+cg.g+' tứ mệnh nên hợp bốn hướng: '+goodDirs(cg).join(', ')+'. Nếu căn nhà không hướng đó cũng không sao, mình có thể đặt phòng ngủ, bếp và bàn làm việc theo hướng tốt của anh/chị để bù.']);
   else q.push(['“Nhà hướng này có hợp tuổi tôi không?”','Em cần biết giới tính của anh/chị để tính cung phi, rồi em chỉ ra bốn hướng hợp và bốn hướng nên tránh.']);
-  q.push(['“Tôi mệnh gì, màu nào hợp?”','Anh/chị mệnh '+a.nap[0]+' ('+a.nap[1]+'). Màu hợp mệnh: '+hanh.hop.map(function(c){return c[0];}).join(', ')+'. Màu tương sinh: '+hanh.sinh.map(function(c){return c[0];}).join(', ')+'. Nên hạn chế: '+hanh.ky.map(function(c){return c[0];}).join(', ')+'.']);
   q.push(['“Năm nay mua nhà được không?”',b0.bad===0?'Năm '+b0.y+' anh/chị tuổi mụ '+b0.age+', không phạm Kim Lâu, Tam Tai hay Hoang Ốc theo cách tính dân gian, nên khá thuận. Quyết định cuối vẫn dựa vào tài chính và nhu cầu của mình.':'Năm '+b0.y+' anh/chị tuổi mụ '+b0.age+', phạm '+[b0.kl?'Kim Lâu':'',b0.tt?'Tam Tai':'',b0.hoBad?'Hoang Ốc':''].filter(Boolean).join(', ')+' theo quan niệm dân gian. Nhiều gia đình xử lý bằng cách nhờ người hợp tuổi đứng tên hoặc chọn thời điểm ký khác. Em chỉ nêu để mình cân nhắc, quyết định là của anh/chị.']);
-  q.push(['“Số căn, số tầng nào hợp?”','Theo Hà Đồ, mệnh '+a.nap[1]+' hợp số '+hanh.so[0]+', tương sinh '+hanh.so[1]+', nên hạn chế '+hanh.so[2]+'. Mình có thể kiểm tra từng số căn ở ô bên dưới.']);
   return '<div class="sec"><h3>Câu trả lời mẫu khi khách hỏi về phong thủy</h3><div class="grid2">'+q.map(function(x){return '<div class="tile"><h4>Khách hỏi: '+x[0]+'</h4><p class="small">'+esc(x[1])+'</p></div>';}).join('')+'</div><p class="muted small">Chỉ nêu khi khách quan tâm. Với khách không tin phong thủy, hãy bỏ qua phần này.</p></div>';
 }
 
-var TAB_NAMES=['Tổng quan khách','Gợi ý tư vấn','Thần số học','Chu kỳ & thời điểm','Cung & con giáp','Phong thủy nhà','Năm nên mua','Đối chiếu 2 người'];
+var TAB_NAMES=['Tổng quan khách','Nên làm & nên tránh','Thần số học','Chu kỳ & thời điểm','Cung & con giáp','Phong thủy nhà','Năm nên mua','Đối chiếu 2 người'];
 function render(a,b,isSample,c){
   current=a;currentB=b;broker=c||null;
   var lp=LP[a.lp],sexTxt=a.sex==='m'?'Nam':a.sex==='f'?'Nữ':'';
