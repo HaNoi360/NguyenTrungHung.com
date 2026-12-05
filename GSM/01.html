@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;line-height:1.25}h1{font-size:1.5rem;font-weight:700}h2{font-s
 .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.1rem}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px)}
 .foot>div{max-width:720px;margin:0 auto;display:flex;gap:10px}.foot .btn{flex:1}
-nav.tabs{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}nav.tabs button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:500;color:var(--mute);min-height:52px}
+nav.tabs{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0}nav.tabs button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:500;color:var(--mute);min-height:52px}
 nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav.tabs button.on{color:var(--pri);font-weight:700}
 .ring{position:relative;width:104px;height:104px;flex:none}.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
 .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.nav button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
@@ -62,6 +62,10 @@ nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-
 .big{font-size:2.4rem;font-weight:700;line-height:1}.pass{color:var(--ok)}.fail{color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600;color:var(--mute);font-size:.8rem}
 .rv{padding:14px 0;border-bottom:1px solid var(--line)}.rv .t{font-weight:600;margin:6px 0}
+.rd p{margin:12px 0}.rd .lh{margin:24px 0 8px;font-size:1.1rem;color:var(--pri)}.ls{margin:8px 0;padding-left:20px}.ls li{margin:6px 0}
+.tw{overflow-x:auto;margin:12px -4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.lt{min-width:100%;font-size:.88rem}.lt th,.lt td{padding:9px 10px;vertical-align:top;border-bottom:1px solid var(--line)}.lt thead th{background:var(--pri2);color:var(--pri);white-space:nowrap}.lt tbody th{font-weight:600;color:var(--ink);font-size:.88rem}.lt tr:last-child>*{border-bottom:0}
+.tip,.say,.key{margin:14px 0;padding:14px;border-radius:14px;font-size:.94rem}.tip{background:var(--acc2);border-left:4px solid var(--acc)}.say{background:var(--pri2);border-left:4px solid var(--pri)}.key{background:var(--card);border:1.5px solid var(--pri);margin-top:24px}
+.tip b,.say b{display:block;margin-bottom:4px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -74,22 +78,24 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:8px 4px;
 <script>
 "use strict";
 const KEY="gsm_learn_v1",PASS=80,MAXBOX=2;
-const S={bank:null,map:{},prog:{},hist:[],marks:{},view:"home",sess:null,err:""};
+const S={bank:null,map:{},lessons:[],lmap:{},prog:{},hist:[],marks:{},read:{},persona:"all",view:"home",sess:null,err:""};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const L="ABCD",ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',learn:'<path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 21V5M9 7h6"/>',exam:'<path d="M9 3h6l1 2h3v16H5V5h3zM9 12l2 2 4-4"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
-function save(){try{localStorage.setItem(KEY,JSON.stringify({bank:S.bank,prog:S.prog,hist:S.hist,marks:S.marks}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.bank){S.prog=d.prog||{};S.hist=d.hist||[];S.marks=d.marks||{};setBank(d.bank)}}catch(e){}}
-function setBank(b){S.bank=b;S.map={};b.questions.forEach(q=>S.map[q.id]=q)}
+const L="ABCD",ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',lessons:'<path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 21V5M9 7h6"/>',practice:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',exam:'<path d="M9 3h6l1 2h3v16H5V5h3zM9 12l2 2 4-4"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({bank:S.bank,prog:S.prog,hist:S.hist,marks:S.marks,read:S.read,persona:S.persona}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.bank){S.prog=d.prog||{};S.hist=d.hist||[];S.marks=d.marks||{};S.read=d.read||{};S.persona=d.persona||"all";setBank(d.bank)}}catch(e){}}
+function setBank(b){S.bank=b;S.map={};b.questions.forEach(q=>S.map[q.id]=q);S.lessons=b.lessons||[];S.lmap={};S.lessons.forEach(l=>S.lmap[l.id]=l)}
 function validate(j){if(!j||!Array.isArray(j.questions)||!j.questions.length)throw Error("Không tìm thấy danh sách câu hỏi (questions).");
  j.questions.forEach((q,i)=>{if(!q.id||!q.question||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)throw Error("Câu hỏi thứ "+(i+1)+" không đúng định dạng.")});
+ if(j.lessons&&(!Array.isArray(j.lessons)||j.lessons.some(l=>!l.id||!l.title||!Array.isArray(l.blocks))))throw Error("Phần bài học (lessons) không đúng định dạng.");
  if(!Array.isArray(j.topics)){const t=[...new Set(j.questions.map(q=>q.topic||"Khác"))];j.topics=t.map(x=>({id:x,name:x}))}return j}
-async function readFile(f){try{const j=validate(JSON.parse(await f.text()));const ids=new Set(j.questions.map(q=>q.id));
+async function readFile(f){try{const j=validate(JSON.parse(await f.text()));const ov=S.bank&&S.bank.meta&&S.bank.meta.version,nv=j.meta&&j.meta.version;if(S.bank&&ov!==nv){S.prog={};S.marks={};S.read={}}const ids=new Set(j.questions.map(q=>q.id));
  Object.keys(S.prog).forEach(k=>{if(!ids.has(k))delete S.prog[k]});setBank(j);S.err="";S.view="home";S.sess=null;save()}catch(e){S.err="Không đọc được tệp: "+e.message}render()}
 const tname=id=>(S.bank.topics.find(t=>t.id===id)||{name:id}).name;
 const box=id=>S.prog[id]?S.prog[id].b:-1;
 const mastered=ids=>ids.filter(i=>box(i)>=MAXBOX).length;
-const all=()=>S.bank.questions.map(q=>q.id);
-const byTopic=t=>S.bank.questions.filter(q=>q.topic===t).map(q=>q.id);
+const okP=q=>S.persona==="all"||!q.persona||q.persona==="C"||q.persona===S.persona;
+const all=()=>S.bank.questions.filter(okP).map(q=>q.id);
+const byTopic=t=>S.bank.questions.filter(q=>q.topic===t&&okP(q)).map(q=>q.id);
 const wrongIds=()=>all().filter(i=>S.prog[i]&&S.prog[i].b===0&&S.prog[i].w>0);
 const markIds=()=>all().filter(i=>S.marks[i]);
 const newIds=()=>all().filter(i=>!S.prog[i]);
@@ -100,35 +106,52 @@ function ring(p){const c=2*Math.PI*44;return `<div class="ring"><svg width="104"
 function ringD(p,col){const c=2*Math.PI*44;return `<div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><span>${p}%</span></div>`}
 const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 /* ---------- views ---------- */
-function vWelcome(){return `<div class="mt2"><h1>Greenera Southmark</h1><p class="mute">Chương trình học &amp; thi dành cho tư vấn viên. Chạy hoàn toàn offline trên trình duyệt.</p></div>
+function vWelcome(){return `<div class="mt2"><h1>Greenera Southmark</h1><p class="mute">Bài học, luyện tập tình huống và thi thử dành cho tư vấn viên. Chạy hoàn toàn offline trên trình duyệt.</p></div>
 <div class="drop mt2" id="drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-<h2 class="mt">Mở tệp câu hỏi (.json)</h2><p class="mute">Chọn tệp <b>greenera_southmark_cau_hoi.json</b> hoặc kéo thả vào đây.</p><button class="btn p mt" data-a="open">Chọn tệp</button></div>${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`}
-function vHome(){if(!S.bank)return vWelcome();const ids=all(),m=mastered(ids),p=Math.round(m/ids.length*100),w=wrongIds().length;
- return `<div class="row"><div><p class="mute" style="margin:0">Xin chào 👋</p><h1>${esc(S.bank.meta&&S.bank.meta.title||"Bộ câu hỏi")}</h1></div></div>
-<div class="card hero mt"><div class="row">${ring(p)}<div style="position:relative;z-index:1"><h2>Đã thuộc ${m}/${ids.length} câu</h2><p class="mute" style="margin:4px 0 0">Trả lời đúng liên tiếp 2 lần để tính là “đã thuộc”.</p></div></div>
-<div class="grid2 mt" style="position:relative;z-index:1"><button class="btn p" data-a="learnAll">Học tiếp</button><button class="btn g" data-a="quick">Thi nhanh</button></div></div>
+<h2 class="mt">Mở tệp câu hỏi (.json)</h2><p class="mute">Chọn tệp <b>greenera_southmark_hoc_lieu_cau_hoi.json</b> hoặc kéo thả vào đây.</p><button class="btn p mt" data-a="open">Chọn tệp</button></div>${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`}
+function personaChips(){const P=[["all","Tất cả"],["O","Khách mua ở"],["D","Khách đầu tư"]];return `<div class="chips">${P.map(p=>`<button class="${S.persona===p[0]?"on":""}" data-a="persona" data-p="${p[0]}">${p[1]}</button>`).join("")}</div>`}
+const nextLesson=()=>S.lessons.find(l=>!S.read[l.id]);
+function readerHTML(l){const B=l.blocks.map(b=>{switch(b.type){
+ case "h":return `<h2 class="lh">${esc(b.text)}</h2>`;
+ case "p":return `<p>${esc(b.text)}</p>`;
+ case "ul":return `<ul class="ls">${b.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+ case "table":return `<div class="tw"><table class="lt"><thead><tr>${b.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ case "tip":return `<div class="tip"><b>💡 Lưu ý tư vấn</b>${esc(b.text.replace(/^Lưu ý tư vấn:\s*/,""))}</div>`;
+ case "say":return `<div class="say"><b>💬 Câu trả lời mẫu</b>${esc(b.text)}</div>`;
+ default:return ""}}).join("");
+ return `<span class="chip">${esc(tname(l.topic))}</span> <span class="mute">· ${l.minutes||5} phút đọc</span><h1 style="margin-top:8px">${esc(l.title)}</h1><p class="mute">${esc(l.summary||"")}</p><div class="rd">${B}</div>${l.key&&l.key.length?`<div class="key"><h3>🎯 Ghi nhớ</h3><ul class="ls">${l.key.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}`}
+function vRead(){const l=S.lmap[S.sess.id],i=S.lessons.indexOf(l);return `<div class="top"><div class="row"><button class="ib" data-a="exit" aria-label="Quay lại">←</button><div class="sp mute">Bài ${i+1}/${S.lessons.length}</div></div></div>${readerHTML(l)}`}
+function vLessons(){if(!S.bank)return vWelcome();if(!S.lessons.length)return `<h1>Bài học</h1><p class="mute">Tệp hiện tại chưa có bài học. Hãy mở tệp phiên bản mới (greenera_southmark_hoc_lieu_cau_hoi.json).</p><button class="btn p mt" data-a="open">Mở tệp khác</button>`;
+ const rd=S.lessons.filter(l=>S.read[l.id]).length;
+ return `<h1>Bài học</h1><p class="mute">Đọc kiến thức theo từng chủ đề, sau đó luyện tập tình huống để ghi nhớ.</p><div class="card mt"><h3>Đã đọc ${rd}/${S.lessons.length} bài</h3><div class="bar" style="margin-top:10px"><i style="width:${rd/S.lessons.length*100}%"></i></div></div>`+S.bank.topics.map(t=>{const x=S.lessons.filter(l=>l.topic===t.id);if(!x.length)return "";return `<h2 class="mt2">${esc(t.name)}</h2><div class="mt">${x.map(l=>`<button class="item" data-a="read" data-l="${esc(l.id)}"><div class="row"><span class="chip ${S.read[l.id]?"":"l"}">${S.read[l.id]?"✓ Đã đọc":"Chưa đọc"}</span><span class="sp"></span><span class="mute">${l.minutes||5} phút</span></div><h3 style="margin-top:8px">${esc(l.title)}</h3><div class="mute" style="margin-top:2px">${esc(l.summary||"")}</div></button>`).join("")}</div>`}).join("")}
+function vHome(){if(!S.bank)return vWelcome();const ids=all(),m=mastered(ids),p=ids.length?Math.round(m/ids.length*100):0,w=wrongIds().length,nl=nextLesson(),rd=S.lessons.filter(l=>S.read[l.id]).length;
+ return `<p class="mute" style="margin:0">Xin chào 👋</p><h1>${esc(S.bank.meta&&S.bank.meta.title||"Bộ câu hỏi")}</h1>
+<h3 class="mt" style="font-size:.9rem;color:var(--mute)">Tôi đang tư vấn cho</h3><div style="margin-top:8px">${personaChips()}</div>
+<div class="card hero mt2"><div class="row">${ring(p)}<div style="position:relative;z-index:1"><h2>Đã thuộc ${m}/${ids.length} câu</h2><p class="mute" style="margin:4px 0 0">Trả lời đúng liên tiếp 2 lần để tính là “đã thuộc”.</p></div></div>
+<div class="grid2 mt" style="position:relative;z-index:1">${nl?`<button class="btn p" data-a="read" data-l="${esc(nl.id)}">Đọc bài tiếp</button>`:`<button class="btn p" data-a="learnAll">Luyện tập</button>`}<button class="btn g" data-a="quick">Thi nhanh</button></div></div>
+${S.lessons.length?`<h2 class="mt2">Lộ trình bài học</h2><div class="card mt"><div class="row"><h3 class="sp">Đã đọc ${rd}/${S.lessons.length} bài</h3><button class="btn g" data-a="tab" data-v="lessons" style="min-height:40px">Tất cả</button></div><div class="bar" style="margin-top:10px"><i style="width:${rd/S.lessons.length*100}%"></i></div>${nl?`<button class="item" style="margin-top:12px" data-a="read" data-l="${esc(nl.id)}"><div class="mute">Bài tiếp theo · ${nl.minutes||5} phút</div><h3>${esc(nl.title)}</h3></button>`:`<p class="mute" style="margin:12px 0 0">Bạn đã đọc hết các bài. Hãy luyện tập và thi thử.</p>`}</div>`:""}
 <h2 class="mt2">Ôn tập thông minh</h2><div class="grid2 mt"><button class="item" data-a="learnWrong" ${w?"":"disabled"}><span class="big" style="font-size:1.6rem">${w}</span><div class="mute">Câu cần ôn lại</div></button><button class="item" data-a="learnMarks"><span class="big" style="font-size:1.6rem">${markIds().length}</span><div class="mute">Câu đã đánh dấu ★</div></button></div>
-<h2 class="mt2">Chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id),mm=mastered(x);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${mm}/${x.length}</span></div><div class="bar mt" style="margin-top:10px"><i style="width:${x.length?mm/x.length*100:0}%"></i></div></button>`}).join("")}</div>`}
-function vLearnHub(){if(!S.bank)return vWelcome();const n=newIds().length;
- return `<h1>Học</h1><p class="mute">Mỗi lượt gồm 10 câu, ưu tiên câu chưa học và câu hay sai. Có giải thích sau mỗi câu.</p>
-<div class="mt">${[["learnAll","Học tổng hợp","Trộn tất cả chủ đề",""],["learnNew","Câu chưa học","Còn "+n+" câu",n?"":"disabled"],["learnWrong","Ôn câu sai",wrongIds().length+" câu",wrongIds().length?"":"disabled"],["learnMarks","Câu đã đánh dấu ★",markIds().length+" câu",markIds().length?"":"disabled"]].map(a=>`<button class="item" data-a="${a[0]}" ${a[3]}><h3>${a[1]}</h3><div class="mute">${a[2]}</div></button>`).join("")}</div>
+<h2 class="mt2">Luyện tập theo chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id),mm=mastered(x);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${mm}/${x.length}</span></div><div class="bar" style="margin-top:10px"><i style="width:${x.length?mm/x.length*100:0}%"></i></div></button>`}).join("")}</div>`}
+function vPractice(){if(!S.bank)return vWelcome();const n=newIds().length;
+ return `<h1>Luyện tập</h1><p class="mute">Mỗi lượt 10 câu tình huống, ưu tiên câu chưa học và câu hay sai. Có giải thích và liên kết về bài học liên quan.</p><div class="mt">${personaChips()}</div>
+<div class="mt">${[["learnAll","Luyện tập tổng hợp","Trộn tất cả chủ đề",""],["learnNew","Câu chưa học","Còn "+n+" câu",n?"":"disabled"],["learnWrong","Ôn câu sai",wrongIds().length+" câu",wrongIds().length?"":"disabled"],["learnMarks","Câu đã đánh dấu ★",markIds().length+" câu",markIds().length?"":"disabled"]].map(a=>`<button class="item" data-a="${a[0]}" ${a[3]}><h3>${a[1]}</h3><div class="mute">${a[2]}</div></button>`).join("")}</div>
 <h2 class="mt2">Theo chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${x.length} câu</span></div></button>`}).join("")}</div>`}
 const cfg={n:40,topics:[]};
 function vExamCfg(){if(!S.bank)return vWelcome();const tot=all().length,sel=cfg.topics.length?cfg.topics:S.bank.topics.map(t=>t.id),pool=sel.flatMap(byTopic).length,n=Math.min(cfg.n,pool);
- return `<h1>Thi thử</h1><p class="mute">Đề thi lấy ngẫu nhiên, không hiện đáp án trong lúc làm. Đạt từ ${PASS}%.</p>
+ return `<h1>Thi thử</h1><p class="mute">Đề thi lấy ngẫu nhiên, không hiện đáp án trong lúc làm. Đạt từ ${PASS}%.</p><h3 class="mt2">Đối tượng khách</h3><div class="mt" style="margin-top:10px">${personaChips()}</div>
 <h3 class="mt2">Số câu</h3><div class="chips mt" style="margin-top:10px">${[20,40,60,100].map(x=>`<button class="${cfg.n===x?"on":""}" data-a="cn" data-n="${x}">${x} câu</button>`).join("")}</div>
 <h3 class="mt2">Chủ đề</h3><div class="chips mt" style="margin-top:10px"><button class="${cfg.topics.length?"":"on"}" data-a="ct" data-t="">Tất cả</button>${S.bank.topics.map(t=>`<button class="${cfg.topics.includes(t.id)?"on":""}" data-a="ct" data-t="${esc(t.id)}">${esc(t.name)}</button>`).join("")}</div>
 <div class="card mt2"><div class="row"><div class="sp"><h3>${n} câu</h3><div class="mute">Thời gian ${Math.ceil(n*0.75)} phút</div></div><div class="mute">Kho: ${pool}/${tot} câu</div></div></div><button class="btn p w mt2" data-a="start" ${pool?"":"disabled"}>Bắt đầu thi</button>`}
 function vStats(){if(!S.bank)return vWelcome();const ps=Object.values(S.prog),c=ps.reduce((a,p)=>a+p.c,0),w=ps.reduce((a,p)=>a+p.w,0),acc=c+w?Math.round(c/(c+w)*100):0;
  return `<h1>Thống kê</h1><div class="grid2 mt"><div class="card"><div class="big">${acc}%</div><div class="mute">Tỷ lệ đúng (${c+w} lượt)</div></div><div class="card"><div class="big">${mastered(all())}</div><div class="mute">Câu đã thuộc / ${all().length}</div></div></div>
-<h2 class="mt2">Theo chủ đề</h2><div class="card mt"><table><tr><th>Chủ đề</th><th>Thuộc</th><th>Đúng</th></tr>${S.bank.topics.map(t=>{const x=byTopic(t.id),a=x.reduce((s,i)=>s+(S.prog[i]?S.prog[i].c:0),0),b=x.reduce((s,i)=>s+(S.prog[i]?S.prog[i].w:0),0);return `<tr><td>${esc(t.name)}</td><td>${mastered(x)}/${x.length}</td><td>${a+b?Math.round(a/(a+b)*100)+"%":"–"}</td></tr>`}).join("")}</table></div>
+<div class="card mt"><div class="row"><h3 class="sp">Bài học đã đọc</h3><b>${S.lessons.filter(l=>S.read[l.id]).length}/${S.lessons.length}</b></div></div><h2 class="mt2">Theo chủ đề</h2><div class="card mt"><table><tr><th>Chủ đề</th><th>Thuộc</th><th>Đúng</th></tr>${S.bank.topics.map(t=>{const x=byTopic(t.id),a=x.reduce((s,i)=>s+(S.prog[i]?S.prog[i].c:0),0),b=x.reduce((s,i)=>s+(S.prog[i]?S.prog[i].w:0),0);return `<tr><td>${esc(t.name)}</td><td>${mastered(x)}/${x.length}</td><td>${a+b?Math.round(a/(a+b)*100)+"%":"–"}</td></tr>`}).join("")}</table></div>
 <h2 class="mt2">Lịch sử thi</h2><div class="card mt">${S.hist.length?`<table><tr><th>Ngày</th><th>Điểm</th><th>Kết quả</th></tr>${S.hist.slice(-10).reverse().map(h=>`<tr><td>${new Date(h.t).toLocaleDateString("vi-VN")}</td><td>${h.c}/${h.n} (${h.p}%)</td><td class="${h.p>=PASS?"pass":"fail"}">${h.p>=PASS?"Đạt":"Chưa đạt"}</td></tr>`).join("")}</table>`:`<p class="mute" style="margin:0">Chưa có bài thi nào.</p>`}</div>
 <div class="grid2 mt2"><button class="btn" data-a="open">Đổi tệp câu hỏi</button><button class="btn" data-a="reset">Xóa tiến độ</button></div>`}
 function qCard(q,s,exam){const a=s.ans[q.id],done=!exam&&a!==undefined;
  return `<div class="row"><span class="chip">${esc(tname(q.topic))}</span>${q.level?`<span class="chip l">${esc(q.level)}</span>`:""}<span class="sp"></span><button class="ib" data-a="mark" aria-label="Đánh dấu câu hỏi" aria-pressed="${!!S.marks[q.id]}" style="${S.marks[q.id]?"color:var(--acc)":""}">${S.marks[q.id]?"★":"☆"}</button></div>
 <div class="q">${esc(q.question)}</div>${q.options.map((o,i)=>{let c="";if(exam){if(a===i)c="sel"}else if(done){if(i===q.answer)c="ok";else if(i===a)c="no"}
  return `<button class="opt ${c}" data-a="ans" data-i="${i}" ${done?"disabled":""}><b>${done&&i===q.answer?"✓":done&&i===a?"✗":L[i]}</b><span>${esc(o)}</span></button>`}).join("")}
-${done?`<div class="exp"><b>${a===q.answer?"Chính xác!":"Chưa đúng."}</b> ${esc(q.explanation||"")}</div>`:""}`}
+${done?`<div class="exp"><b>${a===q.answer?"Chính xác!":"Chưa đúng."}</b> ${esc(q.explanation||"")}</div>${q.lesson&&S.lmap[q.lesson]?`<button class="btn w mt" data-a="lessonRef" data-l="${esc(q.lesson)}">📖 Đọc lại bài học liên quan</button>`:""}`:""}`}
 function vSess(){const s=S.sess;
  if(s.mode==="learn"){if(s.i>=s.ids.length)return vLearnEnd();const q=S.map[s.ids[s.i]];
   return `<div class="top"><div class="row"><button class="ib" data-a="exit" aria-label="Thoát">✕</button><div class="sp"><div class="mute">${esc(s.title)} · Câu ${s.i+1}/${s.ids.length}</div><div class="bar" style="margin-top:6px"><i style="width:${s.i/s.ids.length*100}%"></i></div></div></div></div>${qCard(q,s,false)}`}
@@ -139,21 +162,22 @@ function vLearnEnd(){const s=S.sess,ok=s.ids.filter(i=>s.ans[i]===S.map[i].answe
  return `<div class="card hero mt2" style="text-align:center"><div class="row" style="justify-content:center">${ring(p)}</div><h2 class="mt">Đúng ${ok}/${s.ids.length} câu</h2><p class="mute">${p>=80?"Rất tốt! Hãy tiếp tục phát huy.":p>=50?"Khá ổn, ôn lại các câu sai để chắc hơn.":"Đừng lo, lặp lại sẽ giúp bạn nhớ lâu hơn."}</p></div>
 ${s.ids.some(i=>s.ans[i]!==S.map[i].answer)?`<h2 class="mt2">Các câu cần xem lại</h2>${review(s,true)}`:""}`}
 function review(s,onlyWrong){return s.ids.map(id=>{const q=S.map[id],a=s.ans[id],ok=a===q.answer;if(onlyWrong&&ok)return "";
- return `<div class="rv"><span class="chip">${esc(tname(q.topic))}</span> <b class="${ok?"pass":"fail"}">${ok?"✓ Đúng":a===undefined?"✗ Bỏ trống":"✗ Sai"}</b><div class="t">${esc(q.question)}</div>${ok?"":`<div class="mute">Bạn chọn: ${a===undefined?"—":esc(q.options[a])}</div>`}<div style="color:var(--ok)">Đáp án: ${esc(q.options[q.answer])}</div><div class="mute" style="margin-top:4px">${esc(q.explanation||"")}</div></div>`}).join("")}
+ return `<div class="rv"><span class="chip">${esc(tname(q.topic))}</span> <b class="${ok?"pass":"fail"}">${ok?"✓ Đúng":a===undefined?"✗ Bỏ trống":"✗ Sai"}</b><div class="t">${esc(q.question)}</div>${ok?"":`<div class="mute">Bạn chọn: ${a===undefined?"—":esc(q.options[a])}</div>`}<div style="color:var(--ok)">Đáp án: ${esc(q.options[q.answer])}</div><div class="mute" style="margin-top:4px">${esc(q.explanation||"")}</div>${q.lesson&&S.lmap[q.lesson]?`<button class="btn g" style="min-height:36px;padding:0 12px;margin-top:6px" data-a="lessonRef" data-l="${esc(q.lesson)}">📖 Xem bài học</button>`:""}</div>`}).join("")}
 function vResult(){const r=S.sess.res,pass=r.p>=PASS;
  return `<div class="card mt2" style="text-align:center"><p class="mute" style="margin:0">Kết quả bài thi</p><div class="row" style="justify-content:center;margin-top:8px">${ringD(r.p,pass?"var(--ok)":"var(--bad)")}</div><h2 class="mt ${pass?"pass":"fail"}">${pass?"ĐẠT":"CHƯA ĐẠT"}</h2><p class="mute">${r.c}/${r.n} câu đúng · ${r.blank} bỏ trống · thời gian ${fmt(r.sec)}</p></div>
 <h2 class="mt2">Theo chủ đề</h2><div class="card mt"><table>${r.topics.map(t=>`<tr><td>${esc(tname(t[0]))}</td><td>${t[1]}/${t[2]}</td></tr>`).join("")}</table></div>
 <div class="chips mt2"><button class="${S.sess.f!=="w"?"on":""}" data-a="rf" data-f="a">Tất cả</button><button class="${S.sess.f==="w"?"on":""}" data-a="rf" data-f="w">Câu sai / bỏ trống</button></div><div>${review(S.sess,S.sess.f==="w")}</div>`}
 /* ---------- render ---------- */
 function render(){const app=$("#app"),foot=$("#foot"),tabs=$("#tabs"),s=S.sess;let h,f="",t=false;
- if(s){h=s.mode==="result"?vResult():vSess();
+ if(s){h=s.mode==="result"?vResult():s.mode==="read"?vRead():vSess();
   if(s.mode==="learn"){f=s.i>=s.ids.length?`<div class="grid2" style="width:100%"><button class="btn" data-a="exit">Về trang chủ</button><button class="btn p" data-a="again">Học tiếp</button></div>`:s.ans[s.ids[s.i]]!==undefined?`<button class="btn p" data-a="next">${s.i+1>=s.ids.length?"Xem kết quả":"Câu tiếp theo →"}</button>`:""}
   else if(s.mode==="exam")f=`<button class="btn" data-a="prev" ${s.i?"":"disabled"}>← Trước</button>${s.i+1>=s.ids.length?`<button class="btn a" data-a="submit">Nộp bài</button>`:`<button class="btn p" data-a="next">Sau →</button>`}`;
+  else if(s.mode==="read"){const l=S.lmap[s.id],n=S.bank.questions.filter(q=>q.lesson===s.id).length,last=S.lessons.indexOf(l)===S.lessons.length-1;f=`${n?`<button class="btn" data-a="practiceLesson">Luyện tập (${n})</button>`:""}<button class="btn p" data-a="readNext">${last?"Hoàn thành":"Đã đọc · Bài tiếp"}</button>`}
   else f=`<button class="btn" data-a="exit">Về trang chủ</button><button class="btn p" data-a="tab" data-v="exam">Thi lại</button>`}
- else{h={home:vHome,learn:vLearnHub,exam:vExamCfg,stats:vStats}[S.view]();t=!!S.bank}
+ else{h={home:vHome,lessons:vLessons,practice:vPractice,exam:vExamCfg,stats:vStats}[S.view]();t=!!S.bank}
  app.innerHTML=h;foot.hidden=!f;foot.innerHTML=f?`<div>${f}</div>`:"";
  tabs.hidden=!t;
- $("#tabnav").innerHTML=[["home","Trang chủ"],["learn","Học"],["exam","Thi"],["stats","Thống kê"]].map(x=>`<button class="${S.view===x[0]?"on":""}" data-a="tab" data-v="${x[0]}" ${S.view===x[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join("");
+ $("#tabnav").innerHTML=[["home","Trang chủ"],["lessons","Bài học"],["practice","Luyện tập"],["exam","Thi"],["stats","Thống kê"]].map(x=>`<button class="${S.view===x[0]?"on":""}" data-a="tab" data-v="${x[0]}" ${S.view===x[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join("");
   const d=$("#drop");if(d){["dragover","dragenter"].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.add("over")}));["dragleave","drop"].forEach(e=>d.addEventListener(e,()=>d.classList.remove("over")))}
  if(S.keep){S.keep=false;const e=$(".exp");if(e)e.scrollIntoView({block:"nearest",behavior:"smooth"})}else window.scrollTo(0,0)}
 function modal(h){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;m.addEventListener("click",e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
@@ -172,6 +196,11 @@ function finish(){const s=S.sess;if(!s||s.mode!=="exam")return;clearInterval(tim
 function go(d){const s=S.sess;s.i=Math.max(0,Math.min(s.ids.length-1,s.i+d));render()}
 const act={
  open:()=>$("#file").click(),
+ read:d=>{S.sess={mode:"read",id:d.l};render()},
+ readNext:()=>{const s=S.sess;S.read[s.id]=Date.now();save();const i=S.lessons.findIndex(l=>l.id===s.id),n=S.lessons[i+1];if(n)S.sess={mode:"read",id:n.id};else{S.sess=null;S.view="lessons"}render()},
+ practiceLesson:()=>{const id=S.sess.id;S.read[id]=S.read[id]||Date.now();save();learn(S.bank.questions.filter(q=>q.lesson===id).map(q=>q.id),S.lmap[id].title,10)},
+ lessonRef:d=>{const l=S.lmap[d.l];if(l)modal(readerHTML(l)+`<button class="btn p w mt2" data-a="close">Đóng</button>`)},
+ persona:d=>{S.persona=d.p;save();render()},
  tab:d=>{S.view=d.v;S.sess=null;clearInterval(timer);render()},
  learnAll:()=>learn(all(),"Học tổng hợp"),learnNew:()=>learn(newIds(),"Câu chưa học"),
  learnWrong:()=>learn(wrongIds(),"Ôn câu sai",15),learnMarks:()=>learn(markIds(),"Câu đã đánh dấu",15),
@@ -193,7 +222,7 @@ const act={
  doreset:()=>{S.prog={};S.hist=[];S.marks={};save();closeM();render()}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled&&act[b.dataset.a])act[b.dataset.a](b.dataset)});
-document.addEventListener("keydown",e=>{const s=S.sess;if(!s||document.querySelector(".modal")||s.mode==="result"||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase(),i="1234abcd".indexOf(k);
+document.addEventListener("keydown",e=>{const s=S.sess;if(!s||document.querySelector(".modal")||s.mode==="result"||s.mode==="read"||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase(),i="1234abcd".indexOf(k);
  if(i>=0&&k.length===1){const q=S.map[s.ids[s.i]];if(q&&i%4<q.options.length)act.ans({i:i%4})}else if(k==="enter"||k==="arrowright"){if(s.mode==="exam")go(1);else if(s.ans[s.ids[s.i]]!==undefined||s.i>=s.ids.length)act.next()}else if(k==="arrowleft"&&s.mode==="exam")go(-1)});
 $("#file").addEventListener("change",e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=""});
 ["dragover","drop"].forEach(ev=>window.addEventListener(ev,e=>{e.preventDefault();if(ev==="drop"&&e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])}));

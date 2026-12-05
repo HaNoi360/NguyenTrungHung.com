@@ -1,0 +1,6509 @@
+{
+ "meta": {
+  "title": "Bộ học liệu & câu hỏi Greenera Southmark",
+  "version": "2.0",
+  "language": "vi",
+  "created": "2026-12-05",
+  "total": 300,
+  "personas": {
+   "O": "Khách mua ở",
+   "D": "Khách đầu tư",
+   "C": "Chung"
+  },
+  "sources": [
+   "GS Tiêu chuẩn bàn giao",
+   "CSBH Quỹ bán trực tiếp CĐT (16/11/2026)",
+   "CSBH Quỹ chuyển nhượng thứ cấp (16/11/2026)",
+   "GSM full 2 tòa Lavish - Seren",
+   "Tài liệu đào tạo đại lý"
+  ]
+ },
+ "topics": [
+  {
+   "id": "TQ",
+   "name": "Tổng quan dự án"
+  },
+  {
+   "id": "VT",
+   "name": "Vị trí & hạ tầng"
+  },
+  {
+   "id": "TI",
+   "name": "Tiện ích"
+  },
+  {
+   "id": "SP",
+   "name": "Sản phẩm & căn hộ"
+  },
+  {
+   "id": "BG",
+   "name": "Bàn giao & hoàn thiện"
+  },
+  {
+   "id": "CQ",
+   "name": "Chính sách Quỹ CĐT"
+  },
+  {
+   "id": "TC",
+   "name": "Chính sách Quỹ thứ cấp"
+  },
+  {
+   "id": "TV",
+   "name": "Tư vấn & tình huống"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "topic": "TQ",
+   "title": "Tổng quan dự án Greenera Southmark",
+   "summary": "Nắm nhanh thông tin nền: vị trí, quy mô, các đơn vị liên quan và chuẩn xanh EDGE.",
+   "minutes": 5,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Thông tin nhanh"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hạng mục",
+      "Thông tin"
+     ],
+     "rows": [
+      [
+       "Tên dự án",
+       "Greenera Southmark"
+      ],
+      [
+       "Vị trí",
+       "486 Ngọc Hồi, Thanh Trì, Hà Nội"
+      ],
+      [
+       "Tổng diện tích",
+       "24.282 m²"
+      ],
+      [
+       "Số tòa",
+       "3 tòa, cao 25–30 tầng: Ivy (SM1), Lavish (SM2), Seren (SM3)"
+      ],
+      [
+       "Quy mô",
+       "830 căn hộ"
+      ],
+      [
+       "Mật độ xây dựng",
+       "33,1%"
+      ],
+      [
+       "Loại hình",
+       "Căn hộ cao cấp, căn hộ sân vườn, Duplex, Shophouse"
+      ],
+      [
+       "Pháp lý",
+       "Sở hữu lâu dài"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Các đơn vị liên quan"
+    },
+    {
+     "type": "p",
+     "text": "Khi khách hỏi “dự án của ai?”, hãy phân biệt rõ vai trò từng đơn vị:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Chủ đầu tư: CTCP Tổng Bách Hóa (TBH).",
+      "Đơn vị phát triển dự án: Tân Hoàng Minh Group (đồng thời thiết kế cơ điện).",
+      "Tư vấn chiến lược và phân phối: Ramond Holdings.",
+      "Tư vấn, thiết kế kiến trúc cảnh quan: Stellar Corp.",
+      "Tư vấn, thiết kế kết cấu: CT TNHH CCU.",
+      "Tổng thầu xây dựng: Delta Group."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Mật độ xây dựng 33,1% nghĩa là gì?"
+    },
+    {
+     "type": "p",
+     "text": "Chỉ khoảng một phần ba diện tích đất được dùng để xây công trình; phần còn lại dành cho cảnh quan, lối đi và tiện ích ngoài trời. Với người mua ở, đây là lợi thế về không gian xanh và mật độ cư dân thoải mái hơn."
+    },
+    {
+     "type": "h",
+     "text": "Định vị và chuẩn xanh"
+    },
+    {
+     "type": "p",
+     "text": "Dự án định vị là dự án cao cấp đầu tiên định hình phong cách sống hạng sang phía Nam Hà Nội. Thông điệp: “Sống giá trị từng khoảnh khắc – Embrace the moment”."
+    },
+    {
+     "type": "p",
+     "text": "Dự án đáp ứng bộ tiêu chí EDGE cấp độ 1, do Tổ chức Tài chính Quốc tế IFC cấp:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tiết kiệm năng lượng 23,17%.",
+      "Giảm tiêu thụ nước 30,89%.",
+      "Tối ưu vật liệu 22%."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bốn nhóm vật liệu xanh được nhấn mạnh: gỗ công nghiệp MDF, gạch không nung, kính hộp Low-E, sơn tường nội ngoại thất. Dự án hướng tới Net Zero."
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Với khách mua ở, hãy nói EDGE đồng nghĩa với hóa đơn điện nước thấp hơn và môi trường sống tốt hơn. Với khách đầu tư, đây là điểm khác biệt về chất lượng sản phẩm."
+    }
+   ],
+   "key": [
+    "Greenera Southmark: 3 tòa, 830 căn, sở hữu lâu dài, đạt EDGE cấp 1.",
+    "CĐT là TBH; Tân Hoàng Minh Group phát triển; Ramond Holdings phân phối."
+   ]
+  },
+  {
+   "id": "L02",
+   "topic": "VT",
+   "title": "Vị trí và hạ tầng phía Nam Hà Nội",
+   "summary": "Câu chuyện hạ tầng là lý do đầu tư và lý do an cư: Ga Ngọc Hồi, Quốc lộ 1A, Cầu Ngọc Hồi, Đường 70.",
+   "minutes": 6,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Bối cảnh vĩ mô (theo tài liệu đào tạo)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Mục tiêu tăng trưởng 10%.",
+      "Mục tiêu tăng trưởng tín dụng năm 2026 khoảng 15%.",
+      "Hà Nội phát triển 4 khu vực: Bắc (ngoại giao, logistic), Tây (khoa học, giáo dục), Đông (sinh thái, giải trí) và Nam (động mạch chủ kinh tế).",
+      "Phía Nam là thủ phủ giao thương, điểm đón dòng vốn FDI và logistics, có hạ tầng quy hoạch quy mô lớn; dân số dự kiến khoảng 4 triệu người vào năm 2035; còn thiếu nguồn cung căn hộ cao cấp."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tứ trụ hạ tầng"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hạng mục",
+      "Con số nổi bật"
+     ],
+     "rows": [
+      [
+       "Quốc lộ 1A",
+       "Mở rộng tối đa 90 m, 16 làn xe"
+      ],
+      [
+       "Tổ hợp Ga Ngọc Hồi",
+       "Lớn nhất miền Bắc; 251 ha (≈14 lần SVĐ Mỹ Đình); đầu tư 19.000 tỷ đồng (≈3,8 lần Ga T2 Nội Bài)"
+      ],
+      [
+       "Cầu Ngọc Hồi",
+       "Tổng đầu tư 12.000 tỷ đồng"
+      ],
+      [
+       "Đường 70 kéo dài",
+       "2.500 tỷ đồng, kết nối phía Nam với trung tâm"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Ngoài ra còn Thành phố Olympic (16.000 ha) và tổng cộng 9 điểm nhấn hạ tầng: SVĐ Hùng Vương, Metro, Ga Ngọc Hồi, khu đô thị Olympic, Quốc lộ 1A, Đường 70, đường Vành đai 3.5 và Vành đai 4, Cầu Ngọc Hồi và Cầu Mễ Sở, sân bay phía Nam Hà Nội."
+    },
+    {
+     "type": "h",
+     "text": "Mô hình TOD"
+    },
+    {
+     "type": "p",
+     "text": "TOD là phát triển đô thị theo định hướng giao thông công cộng: đi lại nhanh, môi trường bền vững, tiện ích đầy đủ. Tài liệu nêu bất động sản quanh khu TOD tại Hàn Quốc tăng giá trị khoảng 30–50% sau khi có TOD. Ga Ngọc Hồi cũng được giới thiệu như đối trọng hạ tầng Bắc – Nam với Ga Thủ Thiêm."
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Chỉ trích dẫn số liệu theo tài liệu dự án. Không cam kết mức tăng giá hay lợi nhuận cho khách."
+    }
+   ],
+   "key": [
+    "Tứ trụ: Quốc lộ 1A, Ga Ngọc Hồi, Cầu Ngọc Hồi, Đường 70.",
+    "Ga Ngọc Hồi 251 ha, 19.000 tỷ; Cầu 12.000 tỷ; Đường 70 là 2.500 tỷ."
+   ]
+  },
+  {
+   "id": "L03",
+   "topic": "TI",
+   "title": "Tiện ích và chất lượng sống",
+   "summary": "Hơn 30 tiện ích nội khu, điểm nhấn Harmonia Oasis, bể bơi bốn mùa và các thiết kế an toàn, riêng tư.",
+   "minutes": 5,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tiện ích nổi bật"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Hơn 30 tiện ích (30++), vận hành 365 ngày.",
+      "Harmonia Oasis: ốc đảo trong thành phố, lấy cảm hứng từ huyền thoại Huacachina, điểm nhấn là “Tấm Gương Nước”.",
+      "Suối Harmonia: dòng chảy cuộc sống tinh khiết.",
+      "Cầu cảnh quan (trải nghiệm sống vườn tầm) và Cầu Sunset nối Lavish với hai tòa kế cận.",
+      "Khu thể thao, sân chơi liên hoàn, sân Pickle ball, sân bóng rổ, Lola Camping BBQ, Cầu Lumis, chòi nghỉ Rhythm."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tiện ích trong nhà"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Tòa",
+      "Tiện ích"
+     ],
+     "rows": [
+      [
+       "Lavish",
+       "Bể bơi bốn mùa, Gym, Kid Cafe, Gaming Zone, tổ hợp Aerobic và Yoga, Learning Zone"
+      ],
+      [
+       "Seren",
+       "Phòng sinh hoạt cộng đồng, khu thư giãn, khu đọc sách"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bể bơi bốn mùa"
+    },
+    {
+     "type": "p",
+     "text": "Tiêu chuẩn nghỉ dưỡng 5 sao, kích thước 30 m × 14 m, diện tích 412 m². Khu người lớn sâu 1,2 m; khu trẻ em sâu 0,45 m."
+    },
+    {
+     "type": "h",
+     "text": "Sảnh, thang máy và hành lang (tòa Lavish)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Sảnh có cửa xoay khách sạn, kính Low-E khổ lớn cách âm, cách nhiệt, hệ lam nhôm phong cách Modern Luxury.",
+      "8 thang máy, tỷ lệ 1,5 căn/thang: giảm thời gian chờ giờ cao điểm.",
+      "Hành lang: cửa căn hộ 1,5 cánh, chống cháy 60 phút."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Sky Garden"
+    },
+    {
+     "type": "p",
+     "text": "Ba phong cách thiết kế: Modern, Japanese, Modern Luxury."
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Khi khách là gia đình có trẻ nhỏ, nhấn mạnh Kid Cafe, khu trẻ em của bể bơi và sân chơi. Khi khách trẻ, nhấn mạnh Gym, Gaming Zone, Pickle ball."
+    }
+   ],
+   "key": [
+    "Bể bơi bốn mùa 412 m², sâu 1,2 m và 0,45 m.",
+    "Lavish 8 thang máy, 1,5 căn/thang; cửa căn hộ chống cháy 60 phút."
+   ]
+  },
+  {
+   "id": "L04",
+   "topic": "SP",
+   "title": "Tòa Lavish – sản phẩm và diện tích",
+   "summary": "Tra cứu nhanh diện tích tim tường, thông thủy và cách bố trí từng loại căn tòa Lavish.",
+   "minutes": 6,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tổng quan tòa Lavish"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "30 tầng, 12 căn/sàn, 324 căn.",
+      "Diện tích 78–290 m².",
+      "Loại căn: 2PN, 3PN, 4PN, 3PN Dual-key, 3PN sân vườn, 4PN sân vườn, Duplex.",
+      "Mặt bằng tầng điển hình: tầng 3–28 (mỗi tầng có 4 căn 2PN)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bảng diện tích (m²)"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Loại căn",
+      "Tim tường",
+      "Thông thủy",
+      "Bố trí nổi bật"
+     ],
+     "rows": [
+      [
+       "2PN",
+       "85,0",
+       "78,6",
+       "Khu chung 32,3; master 13,7; PN2 12,9; 2 WC; 2 logia"
+      ],
+      [
+       "3PN Dual-key",
+       "133,2",
+       "124,5",
+       "Khu chung 47,1; master 18,0; 3 WC"
+      ],
+      [
+       "3PN",
+       "138,5",
+       "129,4",
+       "Khu chung 43,1; master 17,6; 3 WC"
+      ],
+      [
+       "3PN sân vườn",
+       "132,7",
+       "124,7",
+       "Khu chung 39,5; master 20,9; lô gia sân vườn 15,0"
+      ],
+      [
+       "4PN",
+       "156,4",
+       "146,3",
+       "Khu chung 47,9; master 16,2; 3 WC"
+      ],
+      [
+       "4PN sân vườn",
+       "155,3",
+       "145,2",
+       "Khu chung 39,6; master 16,1; lô gia sân vườn 15,3"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tim tường và thông thủy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tim tường: diện tích tính đến tim của tường bao.",
+      "Thông thủy: diện tích sử dụng thực tế bên trong, tính tới mép trong của tường.",
+      "Ví dụ 2PN: 85,0 − 78,6 = 6,4 m² chênh lệch."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Gợi ý tư vấn theo nhu cầu"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Gia đình trẻ 3–4 người: 2PN với khu chung 32,3 m².",
+      "Gia đình đông người hoặc nhiều thế hệ: 3PN, 4PN; 3PN Dual-key linh hoạt khi cần không gian riêng cho người thân.",
+      "Khách thích cây xanh: căn sân vườn."
+     ]
+    }
+   ],
+   "key": [
+    "2PN: 85,0 / 78,6 m². 3PN: 138,5 / 129,4 m². 4PN: 156,4 / 146,3 m².",
+    "Lavish 324 căn, 30 tầng, 12 căn/sàn."
+   ]
+  },
+  {
+   "id": "L05",
+   "topic": "SP",
+   "title": "Tòa Seren – sản phẩm và diện tích",
+   "summary": "Tòa Seren dành cho khách cần căn nhỏ gọn hơn: 1PN, 2PN, 2PN sân vườn và 3PN.",
+   "minutes": 4,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tổng quan tòa Seren"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "25 tầng, 12 căn/sàn, 276 căn.",
+      "Diện tích 47–111 m² (thông thủy).",
+      "Loại căn: 1PN, 2PN, 3PN, 2PN sân vườn. Không có 4PN.",
+      "Mặt bằng tầng điển hình: tầng 3–25.",
+      "Sảnh Seren: tinh tế và chỉn chu, thiết kế như một khoảng đệm yên tĩnh."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bảng diện tích (m²)"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Loại căn",
+      "Tim tường",
+      "Thông thủy",
+      "Bố trí nổi bật"
+     ],
+     "rows": [
+      [
+       "1PN",
+       "51,4",
+       "47,0",
+       "Khu chung 26,0; phòng ngủ 11,0; WC 3,96; lô gia 4,25"
+      ],
+      [
+       "2PN",
+       "82,7",
+       "76,3",
+       "Khu chung 20,9; master 14,1; PN2 12,4; 2 WC"
+      ],
+      [
+       "2PN sân vườn",
+       "95,1",
+       "88,4",
+       "Master 12,6; PN2 12,3; lô gia sân vườn 9,0"
+      ],
+      [
+       "3PN (lớn)",
+       "119,0",
+       "111,0",
+       "Master 21,2; 3 phòng ngủ"
+      ],
+      [
+       "3PN (nhỏ)",
+       "106,5",
+       "98,6",
+       "Khu chung 34,4; master 18,1; 3 phòng ngủ"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Seren phù hợp khách độc thân, cặp đôi, gia đình nhỏ hoặc khách đầu tư cần tổng vốn thấp hơn. Lavish phù hợp gia đình cần diện tích lớn."
+    }
+   ],
+   "key": [
+    "Seren: 25 tầng, 276 căn, có 1PN nhưng không có 4PN.",
+    "1PN 51,4/47,0; 2PN 82,7/76,3; 2PN sân vườn 95,1/88,4."
+   ]
+  },
+  {
+   "id": "L06",
+   "topic": "BG",
+   "title": "Bàn giao hoàn thiện liền tường – chi tiết từng hạng mục",
+   "summary": "Biết chính xác căn hộ được bàn giao những gì để trả lời khách mua ở về việc “dọn vào ở ngay”.",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Sàn, tường, trần"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Khu vực",
+      "Vật liệu bàn giao"
+     ],
+     "rows": [
+      [
+       "Sàn phòng khách, phòng ngủ, lối đi",
+       "Gỗ công nghiệp cao cấp, len chân tường cùng loại (Wilson, Newsky, Hansol hoặc tương đương)"
+      ],
+      [
+       "Sàn bếp, sàn vệ sinh",
+       "Gạch granite chống trơn (Changyih, Taicera, Viglacera hoặc tương đương)"
+      ],
+      [
+       "Tường phòng khách, bếp, phòng ngủ",
+       "Trát, bả, sơn nước (Valspar, Nippon, Jotun hoặc tương đương)"
+      ],
+      [
+       "Tường vệ sinh",
+       "Gạch granite"
+      ],
+      [
+       "Trần bếp, vệ sinh",
+       "Thạch cao chống ẩm, sơn bả"
+      ],
+      [
+       "Trần phòng khách, lối đi, phòng ngủ",
+       "Thạch cao, sơn bả hoàn thiện"
+      ],
+      [
+       "Trần logia",
+       "Sơn bả theo thiết kế"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Trần và khung xương thạch cao: Vĩnh Tường, Boral/Knauf, Zinca Pro hoặc tương đương."
+    },
+    {
+     "type": "h",
+     "text": "Cửa"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Cửa chính: gỗ công nghiệp cao cấp, chống cháy, đảm bảo tiêu chuẩn PCCC.",
+      "Khóa thông minh nhập khẩu 5 tính năng: mã số, thẻ từ, vân tay, chìa key, Face ID và kết nối điện thoại (Bosch, Hafele, Kaadas hoặc tương đương).",
+      "Cửa phòng ngủ và cửa phòng vệ sinh: gỗ công nghiệp cao cấp, chống ẩm.",
+      "Cửa sổ, cửa đi logia: khung nhôm, kính hộp Low-E (Eurowindow, BM Window, Ngọc Diệp, Sunspace, Sinh Nam Mental hoặc tương đương)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bếp"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tủ bếp gỗ công nghiệp cao cấp (An Cường, Formica, Minh Long hoặc tương đương); phụ kiện bản lề, giá bát (Hafele, Cariny, Blum).",
+      "Mặt bàn: đá nhân tạo (Vicostone hoặc tương đương) hoặc đá granite.",
+      "Thiết bị: bếp từ, hút mùi (Hafele, Electrolux, Fagor, Brandt); chậu, vòi rửa (Hafele, Teka, Grohe); bình nóng lạnh (Ferroli, Ariston)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Vệ sinh"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Chậu rửa, bồn cầu, vòi rửa, vòi sen, vòi xịt: Grohe, Toto, Axent và Innoci nhập khẩu hoặc tương đương.",
+      "Vách tắm đứng kính cường lực; tủ lavabo và gương; bình nóng lạnh cục bộ cho từng WC."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Nội thất, điện, điều hòa"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tủ quần áo gỗ công nghiệp cao cấp, chống ẩm, bàn giao ở phòng ngủ chính.",
+      "Điều hòa âm trần 2 chiều (Mitsubishi Heavy, Toshiba, LG, Samsung hoặc tương đương).",
+      "Ổ cắm, công tắc: Schneider, Panasonic, Hager, Legrand; cáp điện LS Vina, Cadivi, Taisin; đèn chiếu sáng Fawookidi, Duhal, AC.",
+      "Ổ cắm điện thoại, internet, truyền hình; video doorphone (Panasonic, Comax, Aiphone) với chuông cửa kết nối xuống tầng 1.",
+      "Cấp nước ống PPR, thoát nước uPVC (Tiền Phong, Đệ Nhất, Bình Minh)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "An toàn và lan can"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "PCCC: đầu báo cháy và chữa cháy đến từng phòng theo thiết kế được phê duyệt (Notifier, Honeywell, Hochiki).",
+      "Lan can logia phòng khách bằng kính cường lực; louver kim loại sơn tĩnh điện hoặc sơn epoxy."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Danh mục có thể điều chỉnh nhưng cam kết lựa chọn tương đương về chất lượng. Thông số chính thức và chi tiết do Hợp đồng mua bán quy định. Luôn nói rõ điều này khi khách hỏi thương hiệu cụ thể."
+    }
+   ],
+   "key": [
+    "Hoàn thiện liền tường có sẵn bếp, thiết bị vệ sinh, tủ bếp, tủ quần áo phòng ngủ chính và điều hòa.",
+    "Thương hiệu “hoặc tương đương”; chốt theo HĐMB."
+   ]
+  },
+  {
+   "id": "L07",
+   "topic": "BG",
+   "title": "Bàn giao thô và so sánh với hoàn thiện",
+   "summary": "Hiểu rõ phần khách phải tự làm khi nhận bàn giao thô, để tư vấn chi phí hoàn thiện nội thất.",
+   "minutes": 4,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "So sánh nhanh"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hạng mục",
+      "Hoàn thiện liền tường",
+      "Bàn giao thô"
+     ],
+     "rows": [
+      [
+       "Sàn phòng khách, ngủ, bếp",
+       "Gỗ công nghiệp / granite",
+       "Bê tông cốt thép, đã cán phẳng"
+      ],
+      [
+       "Sàn vệ sinh",
+       "Granite chống trơn",
+       "BTCT, đã chống thấm và cán nền (logia cũng vậy)"
+      ],
+      [
+       "Tường",
+       "Trát, bả, sơn; vệ sinh ốp gạch",
+       "Trát mặt trong tường bao; tường ngăn trong và vệ sinh không trát"
+      ],
+      [
+       "Trần",
+       "Thạch cao sơn bả",
+       "BTCT không trát"
+      ],
+      [
+       "Cửa chính + khóa thông minh",
+       "Có",
+       "Có"
+      ],
+      [
+       "Cửa phòng ngủ, cửa vệ sinh",
+       "Có",
+       "Không cung cấp"
+      ],
+      [
+       "Cửa sổ, cửa logia Low-E",
+       "Có",
+       "Có"
+      ],
+      [
+       "Bếp, thiết bị vệ sinh, nội thất",
+       "Có",
+       "Không cung cấp"
+      ],
+      [
+       "Điện",
+       "Hoàn thiện ổ cắm, công tắc, đèn",
+       "Đầu chờ cấp điện, mạng đến tủ điện chính"
+      ],
+      [
+       "Cấp thoát nước",
+       "PPR / uPVC",
+       "PPR / uPVC"
+      ],
+      [
+       "Doorphone, PCCC, lan can, louver",
+       "Có",
+       "Có"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Khi nào nên chọn bản thô?"
+    },
+    {
+     "type": "p",
+     "text": "Khách muốn tự thiết kế nội thất theo phong cách riêng, hoặc có đơn vị thi công quen thuộc. Khách cần dọn vào ở sớm và không muốn chi thêm chi phí hoàn thiện nên chọn hoàn thiện liền tường."
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Trong chính sách Quỹ thứ cấp có “gói hoàn thiện căn hộ” tương đương chiết khấu 1% tổng giá trị giao dịch (chưa gồm VAT và KPBT). Hãy giải thích rõ đây là chiết khấu, không phải thêm đồ nội thất."
+    }
+   ],
+   "key": [
+    "Bản thô vẫn có cửa chính, khóa thông minh, cửa sổ, doorphone, PCCC.",
+    "Bản thô không có cửa phòng, bếp, thiết bị vệ sinh, nội thất."
+   ]
+  },
+  {
+   "id": "L08",
+   "topic": "CQ",
+   "title": "Quỹ CĐT – khuyến mại và thủ tục",
+   "summary": "Chính sách bán hàng Quỹ bán trực tiếp Chủ đầu tư, áp dụng từ 16/11/2026.",
+   "minutes": 5,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Phạm vi áp dụng"
+    },
+    {
+     "type": "p",
+     "text": "Áp dụng từ 16/11/2026 đến khi có chính sách thay thế, cho khách mua căn hộ tại tòa Lavish (SM2) và tòa Seren (SM3). Với Quỹ CĐT, “Tổng giá trị giao dịch” chính là giá Hợp đồng mua bán (HĐMB) giữa CĐT và khách."
+    },
+    {
+     "type": "h",
+     "text": "Khuyến mại"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tặng 02 năm đầu phí quản lý, tính từ ngày đến hạn bàn giao theo thông báo của CĐT.",
+      "Quà tặng theo loại căn, trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT) khi ký HĐMB:"
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Loại căn",
+      "Quà tặng"
+     ],
+     "rows": [
+      [
+       "2PN, 2PN sân vườn",
+       "700.000.000 đồng"
+      ],
+      [
+       "1PN",
+       "500.000.000 đồng"
+      ],
+      [
+       "3PN, 3PN Dual-key, 3PN sân vườn, 4PN, 4PN sân vườn",
+       "200.000.000 đồng"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Thủ tục ký hồ sơ"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Bước",
+      "Thời hạn",
+      "Số tiền"
+     ],
+     "rows": [
+      [
+       "Ký Thỏa thuận đặt cọc (TTĐC)",
+       "Khi nộp tiền đặt trước",
+       "100.000.000 đồng/căn"
+      ],
+      [
+       "Ký HĐMB",
+       "10 ngày kể từ ngày ký TTĐC",
+       "10% Tổng giá trị giao dịch (gồm VAT)"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Thuật ngữ cần nhớ"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "KPBT: kinh phí bảo trì.",
+      "Khách ký thủ tục từ 16/11/2026 đến khi có chính sách mới được hưởng quà tặng khi đáp ứng đủ điều kiện."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Khách hay hỏi “quà 700 triệu là tiền mặt hay trừ giá?” Câu trả lời: quà tặng được trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT) khi ký HĐMB."
+    }
+   ],
+   "key": [
+    "Quà tặng: 2PN 700 triệu; 1PN 500 triệu; 3PN, 4PN 200 triệu.",
+    "Cọc 100 triệu; ký HĐMB trong 10 ngày với 10%."
+   ]
+  },
+  {
+   "id": "L09",
+   "topic": "CQ",
+   "title": "Quỹ CĐT – các phương án thanh toán",
+   "summary": "Tiến độ chuẩn 14 đợt và ba phương án thanh toán sớm bằng vốn tự có.",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tiến độ chuẩn (14 đợt)"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Đợt",
+      "Mốc",
+      "Tỷ lệ (Tổng giá trị giao dịch)"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ký HĐMB (10 ngày sau TTĐC)",
+       "10% (gồm VAT)"
+      ],
+      [
+       "2",
+       "15/12/2026",
+       "10%"
+      ],
+      [
+       "3",
+       "15/02/2027",
+       "5%"
+      ],
+      [
+       "4–12",
+       "15/03, 15/04, 15/05, 15/06, 15/07, 15/08, 15/09, 15/10, 15/11/2027",
+       "mỗi đợt 5%"
+      ],
+      [
+       "13",
+       "Theo thông báo bàn giao (dự kiến Quý 4/2027)",
+       "25% + VAT của 5% + 100% KPBT"
+      ],
+      [
+       "14",
+       "Khi cấp GCN hoặc bên mua tự làm thủ tục xin cấp GCN, tùy thời điểm nào đến trước",
+       "5% (chưa gồm VAT)"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Lưu ý: không có đợt 15/01/2027. Từ 15/02 đến 15/11/2027 là 10 đợt, tổng 50%. Đến hết đợt 15/11/2027 khách đã đóng lũy kế 70%."
+    },
+    {
+     "type": "h",
+     "text": "Thanh toán trước hạn"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Lãi chiết khấu tương đương 8%/năm trên số tiền và số ngày trả trước hạn, ít nhất 07 ngày trước ngày đến hạn từng đợt.",
+      "Áp dụng cho khách thanh toán tròn đợt; mức chiết khấu có thể thay đổi không cần báo trước.",
+      "Tiền lãi được giảm trừ vào đợt thanh toán khi được cấp GCN (hoặc bên mua tự làm thủ tục).",
+      "Ví dụ: trả sớm 400 triệu, trước 10 ngày: 400 triệu × 8% × 10/365 ≈ 876.700 đồng."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Thanh toán sớm bằng vốn tự có (TTS)"
+    },
+    {
+     "type": "p",
+     "text": "Hoàn tất trong 15 ngày kể từ ngày ký HĐMB, không muộn hơn 31/12/2026. Chiết khấu trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Phương án",
+      "Thanh toán",
+      "Chiết khấu"
+     ],
+     "rows": [
+      [
+       "1",
+       "95% (chưa gồm VAT và KPBT) + 100% VAT",
+       "15%"
+      ],
+      [
+       "2",
+       "70% giá trị giao dịch (gồm VAT)",
+       "10%"
+      ],
+      [
+       "3",
+       "50% giá trị giao dịch (gồm VAT)",
+       "8%"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Tiến độ TTS 70%: đợt 1 là 10%, đợt 2 là 60%, đợt cuối 25% + VAT của 5% + 100% KPBT khi bàn giao, và 5% (chưa VAT) khi cấp GCN."
+    },
+    {
+     "type": "p",
+     "text": "Tiến độ TTS 50%: đợt 1 là 10%, đợt 2 là 40%, bốn đợt 5% vào 15/08, 15/09, 15/10, 15/11/2027, rồi 25% + VAT của 5% + KPBT khi bàn giao, và 5% khi cấp GCN."
+    },
+    {
+     "type": "h",
+     "text": "Quy tắc chung"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Hạn thanh toán trùng ngày nghỉ, lễ, Tết: gia hạn đến ngày làm việc đầu tiên sau đó.",
+      "Ký HĐMB vượt quá một số đợt: gộp vào đợt kế tiếp, khách có 15 ngày để thanh toán hết phần phát sinh (không áp dụng nếu quá hạn).",
+      "Nếu hạn theo Thông báo bàn giao vượt ngày các đợt sau, tỷ lệ được cộng dồn vào đợt theo Thông báo bàn giao."
+     ]
+    }
+   ],
+   "key": [
+    "Tiến độ chuẩn: 10% – 10% – 10 đợt × 5% – 25% + VAT + KPBT – 5%.",
+    "TTS: 15% / 10% / 8%, hạn 15 ngày và không muộn hơn 31/12/2026."
+   ]
+  },
+  {
+   "id": "L10",
+   "topic": "CQ",
+   "title": "Quỹ CĐT – vay vốn và hỗ trợ lãi suất",
+   "summary": "Vay tới 70% với MB Bank, CĐT hỗ trợ lãi đến hết 31/12/2027 và đảm bảo lãi tối đa 6,5%/năm.",
+   "minutes": 6,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Chính sách hỗ trợ lãi suất (HTLS)"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Nội dung",
+      "Chi tiết"
+     ],
+     "rows": [
+      [
+       "Mức vay",
+       "Tối đa 70% Tổng giá trị giao dịch (gồm VAT)"
+      ],
+      [
+       "Ngân hàng",
+       "MB Bank"
+      ],
+      [
+       "Thời gian HTLS",
+       "Từ ngày giải ngân đến hết 31/12/2027"
+      ],
+      [
+       "Ân hạn nợ gốc",
+       "Có, trong thời gian HTLS"
+      ],
+      [
+       "Phí trả nợ trước hạn",
+       "Trong thời gian HTLS, CĐT hỗ trợ 1 lần"
+      ],
+      [
+       "Sau HTLS",
+       "Khách chi trả phí theo quy định ngân hàng"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tiến độ khi vay"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Đợt",
+      "Mốc",
+      "Ai thanh toán",
+      "Tỷ lệ"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ký HĐMB",
+       "Khách",
+       "10%"
+      ],
+      [
+       "2",
+       "15/12/2026",
+       "Khách",
+       "10%"
+      ],
+      [
+       "3",
+       "Giải ngân",
+       "Ngân hàng",
+       "70%"
+      ],
+      [
+       "4",
+       "Thông báo bàn giao (dự kiến Q4/2027)",
+       "Khách",
+       "5% + VAT của 5% + 100% KPBT"
+      ],
+      [
+       "5",
+       "Khi cấp GCN",
+       "Khách",
+       "5% (chưa gồm VAT)"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Vốn tự có trước bàn giao chỉ 20% (10% + 10%)."
+    },
+    {
+     "type": "h",
+     "text": "Đảm bảo lãi suất"
+    },
+    {
+     "type": "p",
+     "text": "Khách chọn HTLS được đảm bảo lãi suất tối đa 6,5%/năm trong 12 tháng kể từ ngày đầu tiên sau khi hết thời gian HTLS."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Lãi thực tế của ngân hàng ≤ 6,5%: khách trả theo lãi thực tế.",
+      "Lãi thực tế > 6,5%: khách trả 6,5%, CĐT trả phần vượt trên dư nợ gốc trong hạn còn lại.",
+      "Hỗ trợ chấm dứt khi khách tất toán hoặc hết 12 tháng, tùy thời điểm nào đến trước."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Điều kiện và lưu ý"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Chỉ áp dụng cho khách cá nhân đứng tên trong HĐMB. Khách doanh nghiệp được hỗ trợ tối đa bằng mức của khách cá nhân; phần vượt do doanh nghiệp tự chi trả.",
+      "Tỷ lệ vay tối đa thực tế do ngân hàng thẩm định theo hợp đồng tín dụng.",
+      "Chỉ hỗ trợ khách đủ điều kiện vay và hoàn thành thủ tục tại ngân hàng do CĐT chỉ định.",
+      "Khách chọn ưu đãi tài chính thì vốn tự có không được tính lãi thanh toán sớm."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Khách đầu tư hay hỏi dòng tiền. Điểm mạnh: vốn tự có trước bàn giao 20%, ân hạn gốc và được hỗ trợ lãi đến hết 31/12/2027, trong khi bàn giao dự kiến Quý 4/2027. Điểm cần nói rõ: sau HTLS khách tự chịu lãi (tối đa 6,5%/năm trong 12 tháng đầu)."
+    }
+   ],
+   "key": [
+    "Vay 70%, MB Bank, HTLS đến 31/12/2027, đảm bảo lãi 6,5%/năm trong 12 tháng.",
+    "Khách đóng 10% + 10% trước bàn giao; ngân hàng 70%."
+   ]
+  },
+  {
+   "id": "L11",
+   "topic": "TC",
+   "title": "Quỹ chuyển nhượng thứ cấp – khái niệm và khuyến mại",
+   "summary": "Hiểu căn “thứ cấp” là gì, phần chênh lệch là gì và các khuyến mại riêng của quỹ này.",
+   "minutes": 6,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Quỹ thứ cấp là gì?"
+    },
+    {
+     "type": "p",
+     "text": "Là danh sách các căn do Nhà đầu tư (NĐT) thứ cấp (công ty đã mua nhà ở thuộc dự án) chuyển nhượng lại cho khách. Chính sách áp dụng từ 16/11/2026 đến khi có chính sách thay thế, cho căn hộ tòa Lavish (SM2) và Seren (SM3) thuộc danh sách quỹ này."
+    },
+    {
+     "type": "h",
+     "text": "Ba khái niệm cần phân biệt"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Thuật ngữ",
+      "Ý nghĩa"
+     ],
+     "rows": [
+      [
+       "Giá HĐMB",
+       "Giá theo Hợp đồng mua bán giữa Chủ đầu tư và NĐT thứ cấp"
+      ],
+      [
+       "Tổng giá trị giao dịch",
+       "Tổng số tiền khách phải thanh toán (đã gồm VAT và KPBT)"
+      ],
+      [
+       "Phần chênh lệch",
+       "Phần tăng thêm giữa Tổng giá trị giao dịch và giá HĐMB"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Ví dụ: giá HĐMB 4 tỷ, khách trả thêm 1 tỷ cho NĐT thứ cấp thì phần chênh lệch là 1 tỷ."
+    },
+    {
+     "type": "h",
+     "text": "Khuyến mại"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tặng 02 năm đầu phí quản lý kể từ ngày đến hạn bàn giao theo thông báo của CĐT.",
+      "Quà tặng theo loại căn, trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT) khi ký VBCN: 2PN, 2PN sân vườn 700 triệu; 1PN 500 triệu; 3PN, 3PN Dual-key, 3PN sân vườn, 4PN, 4PN sân vườn 200 triệu.",
+      "Quà tặng gói hoàn thiện căn hộ: tương đương chiết khấu 1% Tổng giá trị giao dịch (chưa gồm VAT và KPBT) tại thời điểm ký VBCN. Đây là điểm khác so với Quỹ CĐT."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Thủ tục"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Bước",
+      "Thời hạn",
+      "Số tiền"
+     ],
+     "rows": [
+      [
+       "Ký TTĐC",
+       "Khi nộp tiền đặt trước",
+       "100.000.000 đồng/căn"
+      ],
+      [
+       "Ký VBCN (văn bản chuyển nhượng)",
+       "15 ngày kể từ ngày ký TTĐC",
+       "5% giá HĐMB (gồm VAT) + 15% phần chênh lệch"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Với Quỹ CĐT khách ký HĐMB trong 10 ngày; với Quỹ thứ cấp khách ký VBCN trong 15 ngày."
+    }
+   ],
+   "key": [
+    "Quỹ thứ cấp có thêm “phần chênh lệch” và quà gói hoàn thiện 1%.",
+    "Ký VBCN trong 15 ngày: 5% giá HĐMB + 15% phần chênh lệch."
+   ]
+  },
+  {
+   "id": "L12",
+   "topic": "TC",
+   "title": "Quỹ thứ cấp – thanh toán, TTS và vay vốn",
+   "summary": "Tiến độ chuẩn 14 đợt, ba phương án TTS và chính sách vay do NĐT thứ cấp hỗ trợ lãi.",
+   "minutes": 9,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tiến độ chuẩn (14 đợt)"
+    },
+    {
+     "type": "p",
+     "text": "Mỗi đợt gồm hai thành phần: tỷ lệ trên giá HĐMB (gồm VAT) và tỷ lệ trên phần chênh lệch."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Đợt",
+      "Mốc",
+      "Giá HĐMB",
+      "Phần chênh lệch"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ký VBCN (15 ngày sau TTĐC)",
+       "5%",
+       "15%"
+      ],
+      [
+       "2",
+       "15/12/2026",
+       "15%",
+       "15%"
+      ],
+      [
+       "3–11",
+       "15/02, 15/03, 15/04, 15/05, 15/06, 15/07, 15/08, 15/09, 15/10/2027",
+       "5% mỗi đợt",
+       "5% mỗi đợt"
+      ],
+      [
+       "12",
+       "15/11/2027",
+       "5%",
+       "25%"
+      ],
+      [
+       "13",
+       "Theo thông báo bàn giao (dự kiến Q4/2027)",
+       "25% + VAT của 5% + 100% KPBT",
+       "–"
+      ],
+      [
+       "14",
+       "Khi cấp GCN hoặc bên mua tự làm thủ tục",
+       "5% (chưa gồm VAT)",
+       "–"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Phần chênh lệch được thanh toán đủ 100% đến đợt 12 (15/11/2027)."
+    },
+    {
+     "type": "h",
+     "text": "Thanh toán trước hạn"
+    },
+    {
+     "type": "p",
+     "text": "Lãi chiết khấu 8%/năm trên 70% giá HĐMB (gồm VAT) và 100% phần chênh lệch (chưa gồm KPBT), trả trước ít nhất 07 ngày. Khác Quỹ CĐT: tiền lãi được giảm trừ vào đợt thanh toán khi nhận Thông báo bàn giao căn hộ."
+    },
+    {
+     "type": "h",
+     "text": "Thanh toán sớm bằng vốn tự có (TTS)"
+    },
+    {
+     "type": "p",
+     "text": "Hoàn tất trong 15 ngày kể từ ngày ký VBCN, không muộn hơn 31/12/2026. Chiết khấu trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Phương án",
+      "Thanh toán",
+      "Chiết khấu"
+     ],
+     "rows": [
+      [
+       "1",
+       "95% giá HĐMB (chưa VAT và KPBT) + 100% VAT + 100% phần chênh lệch",
+       "15%"
+      ],
+      [
+       "2",
+       "70% giá HĐMB (gồm VAT) + 100% phần chênh lệch",
+       "10%"
+      ],
+      [
+       "3",
+       "50% giá HĐMB (gồm VAT) + 60% phần chênh lệch",
+       "8%"
+      ],
+      [
+       "Đợt",
+       "Mốc",
+       "TTS 70%",
+       "TTS 50%"
+      ],
+      [
+       "1",
+       "Ký VBCN",
+       "5% + 15% CL",
+       "5% + 15% CL"
+      ],
+      [
+       "2",
+       "Trong 15 ngày, không muộn hơn 31/12/2026",
+       "65% + 85% CL",
+       "45% + 45% CL"
+      ],
+      [
+       "3–5",
+       "15/08, 15/09, 15/10/2027",
+       "–",
+       "5% + 5% CL mỗi đợt"
+      ],
+      [
+       "6",
+       "15/11/2027",
+       "–",
+       "5% + 25% CL"
+      ],
+      [
+       "Bàn giao",
+       "Q4/2027",
+       "25% + VAT 5% + KPBT",
+       "25% + VAT 5% + KPBT"
+      ],
+      [
+       "GCN",
+       "Khi cấp GCN",
+       "5% chưa VAT",
+       "5% chưa VAT"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "(CL: phần chênh lệch.)"
+    },
+    {
+     "type": "h",
+     "text": "Vay vốn"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Vay tối đa 70% giá HĐMB (gồm VAT); NĐT thứ cấp hỗ trợ lãi suất từ ngày giải ngân đến hết 31/12/2027; ngân hàng giải ngân: MB Bank; ân hạn nợ gốc trong thời gian HTLS.",
+      "Phí trả nợ trước hạn trong thời gian HTLS: NĐT thứ cấp hỗ trợ 1 lần.",
+      "Đảm bảo lãi suất tối đa 6,5%/năm trong 12 tháng sau HTLS; phần vượt do NĐT thứ cấp chi trả."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Đợt",
+      "Mốc",
+      "Khách thanh toán",
+      "Ngân hàng"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ký VBCN",
+       "5% + 15% CL",
+       "–"
+      ],
+      [
+       "2",
+       "15/12/2026",
+       "15% + 45% CL",
+       "–"
+      ],
+      [
+       "3",
+       "15/02/2027",
+       "5% + 40% CL",
+       "70% giá HĐMB"
+      ],
+      [
+       "4",
+       "Thông báo bàn giao",
+       "VAT của 5% + 100% KPBT",
+       "–"
+      ],
+      [
+       "5",
+       "Khi cấp GCN",
+       "5% chưa VAT",
+       "–"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Khách doanh nghiệp: được hỗ trợ tối đa bằng mức khách cá nhân. Khách chọn ưu đãi tài chính thì vốn tự có không được tính lãi thanh toán sớm."
+    }
+   ],
+   "key": [
+    "Thứ cấp: mỗi đợt có hai thành phần (giá HĐMB và chênh lệch).",
+    "TTS 15%/10%/8% tương ứng 95%+VAT / 70% / 50% giá HĐMB kèm phần chênh lệch."
+   ]
+  },
+  {
+   "id": "L13",
+   "topic": "TV",
+   "title": "So sánh Quỹ CĐT và Quỹ thứ cấp",
+   "summary": "Bảng đối chiếu để tư vấn khách chọn quỹ phù hợp.",
+   "minutes": 4,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Giống nhau"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Cùng áp dụng từ 16/11/2026 cho Lavish và Seren; cùng quà tặng theo loại căn (700 / 500 / 200 triệu); tặng 02 năm phí quản lý.",
+      "Cùng đặt cọc 100 triệu/căn; cùng lãi chiết khấu 8%/năm cho trả trước hạn (≥ 07 ngày).",
+      "Cùng ba phương án TTS: 15%, 10%, 8%; cùng vay tối đa 70%, MB Bank, HTLS đến hết 31/12/2027, đảm bảo lãi suất 6,5%/năm."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Khác nhau"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Nội dung",
+      "Quỹ CĐT",
+      "Quỹ thứ cấp"
+     ],
+     "rows": [
+      [
+       "Bên bán",
+       "Chủ đầu tư",
+       "NĐT thứ cấp (công ty đã mua)"
+      ],
+      [
+       "Văn bản ký",
+       "HĐMB, trong 10 ngày",
+       "VBCN, trong 15 ngày"
+      ],
+      [
+       "Số tiền ký",
+       "10% giá trị giao dịch",
+       "5% giá HĐMB + 15% phần chênh lệch"
+      ],
+      [
+       "Phần chênh lệch",
+       "Không có",
+       "Có"
+      ],
+      [
+       "Quà gói hoàn thiện 1%",
+       "Không có",
+       "Có"
+      ],
+      [
+       "Lãi trả sớm trừ vào",
+       "Đợt cấp GCN",
+       "Đợt nhận Thông báo bàn giao"
+      ],
+      [
+       "Bên hỗ trợ lãi suất",
+       "CĐT",
+       "NĐT thứ cấp"
+      ],
+      [
+       "Các đợt đóng thêm",
+       "10 đợt 5% (15/02–15/11/2027)",
+       "9 đợt 5% + 5% CL, rồi đợt 15/11/2027"
+      ],
+      [
+       "Vay: vốn tự có trước bàn giao",
+       "10% + 10%",
+       "5%+15% CL; 15%+45% CL; 5%+40% CL"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Cách chọn"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Muốn quy trình đơn giản, giá rõ ràng theo HĐMB với CĐT: Quỹ CĐT.",
+      "Có thể đáp ứng thêm phần chênh lệch để mua căn trong quỹ thứ cấp: so sánh tổng giá trị giao dịch và quà tặng, gói hoàn thiện 1%."
+     ]
+    }
+   ],
+   "key": [
+    "Quỹ thứ cấp = Quỹ CĐT + phần chênh lệch + quà gói hoàn thiện 1%.",
+    "Bên hỗ trợ lãi: CĐT hoặc NĐT thứ cấp."
+   ]
+  },
+  {
+   "id": "L14",
+   "topic": "TV",
+   "title": "Tư vấn khách mua để ở",
+   "summary": "Checklist nhu cầu và câu trả lời mẫu dựa trên tài liệu dự án cho khách mua ở.",
+   "minutes": 7,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Khách mua ở quan tâm gì?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Mối quan tâm",
+      "Thông tin để trả lời"
+     ],
+     "rows": [
+      [
+       "Căn đã bàn giao những gì",
+       "Hoàn thiện liền tường có bếp, thiết bị vệ sinh, tủ bếp, tủ quần áo phòng ngủ chính, điều hòa âm trần 2 chiều"
+      ],
+      [
+       "Diện tích sử dụng thực",
+       "Dùng diện tích thông thủy; 2PN Lavish 78,6 m², 3PN 129,4 m²"
+      ],
+      [
+       "Tiện ích cho gia đình",
+       "Bể bơi bốn mùa, Kid Cafe, sân chơi, Gym, Yoga, Learning Zone"
+      ],
+      [
+       "An toàn",
+       "Cửa chính chống cháy; cửa căn hộ chống cháy 60 phút; PCCC đến từng phòng; khóa thông minh"
+      ],
+      [
+       "Thoải mái, ít ồn, tiết kiệm",
+       "Kính hộp Low-E; EDGE giảm 23,17% năng lượng, 30,89% nước"
+      ],
+      [
+       "Chi phí ngoài giá bán",
+       "VAT, KPBT; tặng 02 năm phí quản lý"
+      ],
+      [
+       "Thời điểm nhận nhà",
+       "Thông báo bàn giao, dự kiến Quý 4/2027"
+      ],
+      [
+       "Vay mua nhà",
+       "Vay tối đa 70%, MB Bank, HTLS đến hết 31/12/2027"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Câu trả lời mẫu"
+    },
+    {
+     "type": "say",
+     "text": "“Căn hoàn thiện đã có bếp và điều hòa chưa?” – “Dạ có ạ. Căn hoàn thiện liền tường bàn giao tủ bếp, bếp từ, hút mùi, chậu vòi rửa, bình nóng lạnh, thiết bị vệ sinh, tủ quần áo phòng ngủ chính và điều hòa âm trần 2 chiều. Thương hiệu là tương đương danh mục và chốt chi tiết trong hợp đồng.”"
+    },
+    {
+     "type": "say",
+     "text": "“Em chưa đủ tiền ngay, có vay được không?” – “Dạ khách có thể vay tối đa 70%, ngân hàng MB. Chủ đầu tư hỗ trợ lãi suất và ân hạn gốc đến hết 31/12/2027. Trước bàn giao khách chỉ cần tự có 20% theo tiến độ vay.”"
+    },
+    {
+     "type": "say",
+     "text": "“Bao giờ tôi được vào ở?” – “Dự kiến Quý 4/2027, theo thông báo bàn giao của chủ đầu tư.”"
+    },
+    {
+     "type": "h",
+     "text": "Lưu ý khi tư vấn"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Luôn nói diện tích thông thủy khi khách hỏi “ở được bao nhiêu mét”.",
+      "Hỏi số thành viên và nhu cầu phòng làm việc trước khi gợi ý 2PN, 3PN hay 4PN.",
+      "Nhắc rằng thông số chính thức do HĐMB quy định."
+     ]
+    }
+   ],
+   "key": [
+    "Mua ở: tư vấn theo thông thủy, bàn giao, tiện ích, an toàn, chi phí và dòng tiền."
+   ]
+  },
+  {
+   "id": "L15",
+   "topic": "TV",
+   "title": "Tư vấn khách đầu tư",
+   "summary": "Cách trình bày dòng tiền, hạ tầng, ưu đãi và rủi ro cho khách đầu tư mà không cam kết lợi nhuận.",
+   "minutes": 7,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Khách đầu tư quan tâm gì?"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Mối quan tâm",
+      "Thông tin để trả lời"
+     ],
+     "rows": [
+      [
+       "Vốn ban đầu",
+       "Cọc 100 triệu; ký HĐMB 10%; vay 70% thì vốn tự có trước bàn giao 20% (Quỹ CĐT)"
+      ],
+      [
+       "Dòng tiền",
+       "Ân hạn gốc và HTLS đến hết 31/12/2027; đảm bảo lãi tối đa 6,5%/năm trong 12 tháng sau HTLS"
+      ],
+      [
+       "Giá mua thực tế",
+       "Quà tặng trừ vào giá (700 / 500 / 200 triệu); chiết khấu TTS 15%, 10%, 8%"
+      ],
+      [
+       "Tiềm năng hạ tầng",
+       "Ga Ngọc Hồi 251 ha, QL1A 90 m, Cầu Ngọc Hồi, Đường 70"
+      ],
+      [
+       "Pháp lý",
+       "Sở hữu lâu dài"
+      ],
+      [
+       "Loại căn",
+       "1PN, 2PN quà tặng cao (500 và 700 triệu); 3PN, 4PN quà 200 triệu"
+      ],
+      [
+       "Quỹ thứ cấp",
+       "Có thêm phần chênh lệch, quà gói hoàn thiện 1%, bên hỗ trợ lãi là NĐT thứ cấp"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Câu trả lời mẫu"
+    },
+    {
+     "type": "say",
+     "text": "“Vốn ban đầu khoảng bao nhiêu?” – “Khoảng 10% ký HĐMB cùng đợt 10% ngày 15/12/2026, tức 20% trước bàn giao nếu vay 70%, chưa tính các khoản VAT và KPBT khi bàn giao.”"
+    },
+    {
+     "type": "say",
+     "text": "“Lãi suất sau hỗ trợ thì sao?” – “Chủ đầu tư hỗ trợ lãi đến hết 31/12/2027. Sau đó khách được đảm bảo lãi tối đa 6,5%/năm trong 12 tháng, phần vượt do chủ đầu tư chi trả.”"
+    },
+    {
+     "type": "say",
+     "text": "“Giá sẽ tăng bao nhiêu?” – “Em không cam kết mức tăng. Tài liệu dự án chỉ nêu các dự án hạ tầng và mô hình TOD, kinh nghiệm tại Hàn Quốc ghi nhận giá trị bất động sản quanh TOD tăng 30–50%.”"
+    },
+    {
+     "type": "h",
+     "text": "Rủi ro cần nói rõ"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Sau thời gian HTLS khách tự chịu lãi vay (có mức đảm bảo tối đa trong 12 tháng).",
+      "Chiết khấu thanh toán sớm có thể thay đổi mà không báo trước.",
+      "Danh mục vật liệu và thông số có thể điều chỉnh; chốt theo HĐMB.",
+      "Ưu đãi tài chính chỉ áp dụng cho khách đủ điều kiện vay theo ngân hàng chỉ định."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Lưu ý tư vấn: Không cam kết lợi nhuận, thời gian bán lại hay giá thuê. Chỉ cung cấp số liệu có trong tài liệu và gợi ý khách tự đánh giá."
+    }
+   ],
+   "key": [
+    "Đầu tư: nhấn vào vốn thấp, dòng tiền, ưu đãi, hạ tầng; luôn nêu rủi ro."
+   ]
+  },
+  {
+   "id": "L16",
+   "topic": "TV",
+   "title": "Cách tính nhanh chính sách thanh toán",
+   "summary": "Công thức và ví dụ để báo số tiền từng đợt cho khách trong vài giây.",
+   "minutes": 7,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Công thức cơ bản"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Số tiền đợt = tỷ lệ × Tổng giá trị giao dịch (Quỹ CĐT).",
+      "Quỹ thứ cấp: số tiền đợt = tỷ lệ × giá HĐMB + tỷ lệ × phần chênh lệch.",
+      "Tiền vay tối đa = 70% × giá trị giao dịch (hoặc giá HĐMB đối với Quỹ thứ cấp).",
+      "Lãi trả sớm = số tiền × 8% × số ngày trả trước / 365 (ít nhất 07 ngày)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Ví dụ Quỹ CĐT"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Giá trị 7 tỷ: ký HĐMB 10% = 700 triệu.",
+      "Giá trị 8 tỷ: đợt 15/02/2027 5% = 400 triệu.",
+      "Giá trị 9 tỷ, TTS 70%: 70% = 6,3 tỷ trong 15 ngày.",
+      "Giá trị 6 tỷ, vay 70%: vay 4,2 tỷ; khách tự có 10% + 10% = 1,2 tỷ trước bàn giao."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Ví dụ Quỹ thứ cấp (giá HĐMB 4 tỷ, chênh lệch 1 tỷ)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Ký VBCN: 5% × 4 + 15% × 1 = 200 + 150 = 350 triệu.",
+      "Đợt 15/12/2026: 15% × 4 + 15% × 1 = 750 triệu.",
+      "TTS 70%: 70% × 4 + 100% × 1 = 3,8 tỷ (đợt 2 là 65% × 4 + 85% × 1 = 3,45 tỷ).",
+      "TTS 50%: 50% × 4 + 60% × 1 = 2,6 tỷ.",
+      "Vay 70%: 2,8 tỷ; khách tự thanh toán ba đợt đầu 0,35 + 1,05 + 0,6 = 2,0 tỷ."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Hạn TTS"
+    },
+    {
+     "type": "p",
+     "text": "Hạn là 15 ngày kể từ ngày ký nhưng không muộn hơn 31/12/2026. Ký ngày 01/12/2026 thì hạn là 16/12/2026; ký ngày 28/12/2026 thì hạn là 31/12/2026."
+    },
+    {
+     "type": "h",
+     "text": "Lãi bảo đảm"
+    },
+    {
+     "type": "p",
+     "text": "Lãi ngân hàng 8%/năm thì khách trả 6,5%, CĐT trả 1,5%. Lãi 5,8%/năm thì khách trả 5,8%."
+    }
+   ],
+   "key": [
+    "Ghi nhớ công thức: tỷ lệ × giá; thứ cấp có thêm tỷ lệ × chênh lệch.",
+    "Lãi sớm cần ít nhất 07 ngày; hạn TTS = min(ký + 15 ngày, 31/12/2026)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q001",
+   "topic": "TQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách đầu tư hỏi: “Chủ đầu tư dự án Greenera Southmark là ai?”",
+   "options": [
+    "Tân Hoàng Minh Group",
+    "Delta Group",
+    "Ramond Holdings",
+    "CTCP Tổng Bách Hóa (TBH)"
+   ],
+   "answer": 3,
+   "explanation": "Chủ đầu tư là CTCP Tổng Bách Hóa."
+  },
+  {
+   "id": "Q002",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Khách nói: “Nghe bảo dự án của Tân Hoàng Minh.” Em tư vấn thế nào là đúng?",
+   "options": [
+    "Tân Hoàng Minh Group là ngân hàng cho vay",
+    "Tân Hoàng Minh Group là đơn vị phát triển dự án; chủ đầu tư là TBH",
+    "Tân Hoàng Minh Group là đơn vị thiết kế cảnh quan",
+    "Tân Hoàng Minh Group là tổng thầu xây dựng"
+   ],
+   "answer": 1,
+   "explanation": "Tân Hoàng Minh Group là đơn vị phát triển, CĐT là TBH."
+  },
+  {
+   "id": "Q003",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Chị quan tâm chất lượng thi công và hỏi: “Tổng thầu xây dựng là ai?”",
+   "options": [
+    "CT TNHH CCU",
+    "Stellar Corp",
+    "Delta Group",
+    "Ramond Holdings"
+   ],
+   "answer": 2,
+   "explanation": "Tổng thầu là Delta Group."
+  },
+  {
+   "id": "Q004",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Anh thích không gian vườn và hỏi: “Ai thiết kế kiến trúc cảnh quan?”",
+   "options": [
+    "Stellar Corp",
+    "Delta Group",
+    "Tân Hoàng Minh Group",
+    "CT TNHH CCU"
+   ],
+   "answer": 0,
+   "explanation": "Stellar Corp tư vấn thiết kế kiến trúc cảnh quan."
+  },
+  {
+   "id": "Q005",
+   "topic": "TQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách hỏi ai là đơn vị tư vấn chiến lược và phân phối dự án?",
+   "options": [
+    "CT TNHH CCU",
+    "Stellar Corp",
+    "Ramond Holdings",
+    "Delta Group"
+   ],
+   "answer": 2,
+   "explanation": "Ramond Holdings tư vấn chiến lược và phân phối."
+  },
+  {
+   "id": "Q006",
+   "topic": "TQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Tôi mua đầu tư. Thời hạn sở hữu căn hộ tại dự án là bao lâu?",
+   "options": [
+    "Sở hữu 50 năm",
+    "Sở hữu lâu dài",
+    "Sở hữu 70 năm",
+    "Thuê 99 năm"
+   ],
+   "answer": 1,
+   "explanation": "Pháp lý của dự án là sở hữu lâu dài."
+  },
+  {
+   "id": "Q007",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách hỏi tổng quan: dự án có mấy tòa và bao nhiêu căn hộ?",
+   "options": [
+    "3 tòa, 380 căn hộ",
+    "4 tòa, 1.030 căn hộ",
+    "2 tòa, 600 căn hộ",
+    "3 tòa, 830 căn hộ"
+   ],
+   "answer": 3,
+   "explanation": "Toàn dự án có 3 tòa và 830 căn hộ."
+  },
+  {
+   "id": "Q008",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Vợ chồng tôi hỏi các tòa cao bao nhiêu tầng?",
+   "options": [
+    "Từ 25 đến 30 tầng",
+    "Từ 20 đến 25 tầng",
+    "Từ 35 đến 40 tầng",
+    "Từ 15 đến 20 tầng"
+   ],
+   "answer": 0,
+   "explanation": "Các tòa cao 25–30 tầng."
+  },
+  {
+   "id": "Q009",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Mật độ xây dựng 33,1% có ý nghĩa gì với cư dân?",
+   "options": [
+    "Chỉ 3% đất dành cho cây xanh",
+    "Khoảng một phần ba đất xây công trình, còn lại dành cho cảnh quan và tiện ích",
+    "Toàn bộ đất đều xây tòa nhà",
+    "Hơn một nửa diện tích đất là nhà ở"
+   ],
+   "answer": 1,
+   "explanation": "Mật độ 33,1% nghĩa là khoảng 1/3 đất xây dựng, phần còn lại thoáng đãng hơn."
+  },
+  {
+   "id": "Q010",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách hỏi tổng diện tích khu đất của dự án?",
+   "options": [
+    "24.282 m²",
+    "42.282 m²",
+    "22.482 m²",
+    "28.242 m²"
+   ],
+   "answer": 0,
+   "explanation": "Tổng diện tích 24.282 m²."
+  },
+  {
+   "id": "Q011",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách hỏi địa chỉ dự án để xem nhà?",
+   "options": [
+    "486 Nguyễn Trãi, Thanh Xuân, Hà Nội",
+    "468 Giải Phóng, Hoàng Mai, Hà Nội",
+    "486 Ngọc Hồi, Thanh Trì, Hà Nội",
+    "84 Ngọc Hồi, Hoàng Liệt, Hà Nội"
+   ],
+   "answer": 2,
+   "explanation": "Dự án tại 486 Ngọc Hồi, Thanh Trì, Hà Nội."
+  },
+  {
+   "id": "Q012",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Khách hỏi “chứng chỉ EDGE là gì?” Cách giải thích đúng nhất là?",
+   "options": [
+    "Chứng nhận nhà ở xã hội",
+    "Chứng nhận chất lượng nội thất",
+    "Chứng nhận an toàn phòng cháy chữa cháy",
+    "Chứng nhận công trình xanh xét việc tiết kiệm năng lượng, nước và vật liệu"
+   ],
+   "answer": 3,
+   "explanation": "EDGE là bộ tiêu chí công trình xanh về năng lượng, nước và vật liệu."
+  },
+  {
+   "id": "Q013",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Tổ chức nào cấp chứng chỉ EDGE cho dự án theo tài liệu?",
+   "options": [
+    "Hội đồng Công trình xanh Hoa Kỳ",
+    "Tổ chức Tài chính Quốc tế IFC",
+    "Bộ Xây dựng",
+    "Ngân hàng MB"
+   ],
+   "answer": 1,
+   "explanation": "Tài liệu nêu chứng chỉ do IFC cấp."
+  },
+  {
+   "id": "Q014",
+   "topic": "TQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Tôi quan tâm hóa đơn điện nước. EDGE của dự án nêu mức tiết kiệm nào?",
+   "options": [
+    "Tiết kiệm năng lượng 50%, giảm nước 50%",
+    "Tiết kiệm năng lượng 30,89%, giảm nước 23,17%",
+    "Tiết kiệm năng lượng 22%, giảm nước 22%",
+    "Tiết kiệm năng lượng 23,17%, giảm tiêu thụ nước 30,89%"
+   ],
+   "answer": 3,
+   "explanation": "Năng lượng 23,17%, nước 30,89%."
+  },
+  {
+   "id": "Q015",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Mức tối ưu vật liệu theo tiêu chí EDGE của dự án là bao nhiêu?",
+   "options": [
+    "12%",
+    "30,89%",
+    "22%",
+    "23,17%"
+   ],
+   "answer": 2,
+   "explanation": "Tối ưu vật liệu 22%."
+  },
+  {
+   "id": "Q016",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Nhóm nào KHÔNG thuộc bốn nhóm vật liệu xanh được nhấn mạnh?",
+   "options": [
+    "Đá marble tự nhiên nhập khẩu",
+    "Gạch không nung",
+    "Gỗ công nghiệp MDF",
+    "Kính hộp Low-E"
+   ],
+   "answer": 0,
+   "explanation": "Bốn nhóm là MDF, gạch không nung, kính Low-E và sơn tường nội ngoại thất."
+  },
+  {
+   "id": "Q017",
+   "topic": "TQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Khách đầu tư hỏi dự án khác biệt gì về định vị?",
+   "options": [
+    "Khu nhà ở xã hội lớn nhất Hà Nội",
+    "Dự án cao cấp đầu tiên định hình phong cách sống hạng sang phía Nam Hà Nội",
+    "Khu nghỉ dưỡng ven biển",
+    "Khu thương mại bán lẻ thuần túy"
+   ],
+   "answer": 1,
+   "explanation": "Định vị: cao cấp đầu tiên định hình phong cách sống hạng sang phía Nam Hà Nội."
+  },
+  {
+   "id": "Q018",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Loại hình nào KHÔNG nằm trong danh mục sản phẩm của dự án?",
+   "options": [
+    "Shophouse",
+    "Căn hộ Duplex",
+    "Căn hộ cao cấp",
+    "Biệt thự đơn lập"
+   ],
+   "answer": 3,
+   "explanation": "Dự án có căn hộ cao cấp, sân vườn, Duplex và Shophouse."
+  },
+  {
+   "id": "Q019",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Khách hỏi: tòa Lavish và tòa Seren ký hiệu là gì?",
+   "options": [
+    "Lavish là SM2, Seren là SM3",
+    "Lavish là SM3, Seren là SM2",
+    "Lavish là SM1, Seren là SM2",
+    "Lavish là SM2, Seren là SM1"
+   ],
+   "answer": 0,
+   "explanation": "Lavish là SM2 và Seren là SM3."
+  },
+  {
+   "id": "Q020",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Thông số vật liệu, diện tích trong tài liệu quảng cáo sẽ được chốt chính thức ở đâu?",
+   "options": [
+    "Trong tin nhắn tư vấn",
+    "Trên website dự án",
+    "Trong hợp đồng ký giữa chủ đầu tư và khách hàng",
+    "Trong tờ rơi bán hàng"
+   ],
+   "answer": 2,
+   "explanation": "Thông số chính thức quy định trong hợp đồng."
+  },
+  {
+   "id": "Q021",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L01",
+   "question": "Thông điệp tiếng Anh “Embrace the moment” đi kèm câu nào?",
+   "options": [
+    "Sống giá trị từng khoảnh khắc",
+    "Sống sang phía Nam Hà Nội",
+    "Hồng tâm đắt giá",
+    "Nơi an trú bình yên"
+   ],
+   "answer": 0,
+   "explanation": "Slogan: Sống giá trị từng khoảnh khắc – Embrace the moment."
+  },
+  {
+   "id": "Q022",
+   "topic": "TQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Đơn vị nào thiết kế cơ điện cho dự án?",
+   "options": [
+    "Delta Group",
+    "Stellar Corp",
+    "Tân Hoàng Minh Group",
+    "CT TNHH CCU"
+   ],
+   "answer": 2,
+   "explanation": "Thiết kế cơ điện do Tân Hoàng Minh Group thực hiện."
+  },
+  {
+   "id": "Q023",
+   "topic": "TQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L01",
+   "question": "Khách hỏi đơn vị nào tư vấn và thiết kế kết cấu công trình?",
+   "options": [
+    "Ramond Holdings",
+    "CT TNHH CCU",
+    "Delta Group",
+    "Stellar Corp"
+   ],
+   "answer": 1,
+   "explanation": "Kết cấu do CT TNHH CCU tư vấn, thiết kế."
+  },
+  {
+   "id": "Q024",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Khách đầu tư hỏi: “Vì sao nên quan tâm phía Nam Hà Nội?” Ý nào đúng theo tài liệu?",
+   "options": [
+    "Là vùng sinh thái giải trí hoàn toàn",
+    "Là khu vực duy nhất không có quy hoạch hạ tầng",
+    "Là khu trung tâm ngoại giao",
+    "Là động mạch chủ kinh tế, thu hút FDI và logistics, còn thiếu nguồn cung căn hộ cao cấp"
+   ],
+   "answer": 3,
+   "explanation": "Phía Nam được mô tả là động mạch chủ kinh tế."
+  },
+  {
+   "id": "Q025",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Dân số khu vực phía Nam Hà Nội dự kiến đến năm 2035 là bao nhiêu?",
+   "options": [
+    "Khoảng 2 triệu người",
+    "Khoảng 8 triệu người",
+    "Khoảng 4 triệu người",
+    "Khoảng 1 triệu người"
+   ],
+   "answer": 2,
+   "explanation": "Dự kiến khoảng 4 triệu người vào 2035."
+  },
+  {
+   "id": "Q026",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Khách hỏi quy mô Tổ hợp Ga Ngọc Hồi?",
+   "options": [
+    "251 ha, lớn nhất miền Bắc",
+    "512 ha",
+    "152 ha",
+    "25 ha"
+   ],
+   "answer": 0,
+   "explanation": "Ga Ngọc Hồi rộng 251 ha, lớn nhất miền Bắc."
+  },
+  {
+   "id": "Q027",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Quy mô 251 ha của Ga Ngọc Hồi tương đương khoảng bao nhiêu lần SVĐ Mỹ Đình?",
+   "options": [
+    "Khoảng 4 lần",
+    "Khoảng 14 lần",
+    "Khoảng 41 lần",
+    "Khoảng 24 lần"
+   ],
+   "answer": 1,
+   "explanation": "Tương đương khoảng 14 lần SVĐ Mỹ Đình."
+  },
+  {
+   "id": "Q028",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Tổng vốn đầu tư Tổ hợp Ga Ngọc Hồi là bao nhiêu?",
+   "options": [
+    "91.000 tỷ đồng",
+    "12.000 tỷ đồng",
+    "2.500 tỷ đồng",
+    "19.000 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "Tổng đầu tư 19.000 tỷ đồng."
+  },
+  {
+   "id": "Q029",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Vốn đầu tư Ga Ngọc Hồi tương đương khoảng bao nhiêu lần Ga T2 Nội Bài?",
+   "options": [
+    "Khoảng 13 lần",
+    "Khoảng 3,8 lần",
+    "Khoảng 8,3 lần",
+    "Khoảng 1,8 lần"
+   ],
+   "answer": 1,
+   "explanation": "Tài liệu nêu khoảng 3,8 lần."
+  },
+  {
+   "id": "Q030",
+   "topic": "VT",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Tôi hay đi về trung tâm bằng ô tô. Quốc lộ 1A được mở rộng thế nào?",
+   "options": [
+    "Tối đa 50 m, 6 làn xe",
+    "Tối đa 60 m, 8 làn xe",
+    "Tối đa 120 m, 20 làn xe",
+    "Tối đa 90 m, 16 làn xe"
+   ],
+   "answer": 3,
+   "explanation": "QL1A mở rộng tối đa 90 m, 16 làn xe."
+  },
+  {
+   "id": "Q031",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Khách hỏi tổng đầu tư Cầu Ngọc Hồi?",
+   "options": [
+    "12.000 tỷ đồng",
+    "19.000 tỷ đồng",
+    "21.000 tỷ đồng",
+    "2.500 tỷ đồng"
+   ],
+   "answer": 0,
+   "explanation": "Cầu Ngọc Hồi 12.000 tỷ đồng."
+  },
+  {
+   "id": "Q032",
+   "topic": "VT",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Đường 70 kéo dài có vai trò gì với cư dân phía Nam?",
+   "options": [
+    "Kết nối sân bay với cảng biển",
+    "Kết nối Hà Nội với Hải Phòng",
+    "Kết nối phía Nam với trung tâm",
+    "Kết nối Tây Hồ với Long Biên"
+   ],
+   "answer": 2,
+   "explanation": "Đường 70 kéo dài kết nối phía Nam với trung tâm."
+  },
+  {
+   "id": "Q033",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Mức đầu tư của tuyến Đường 70 kéo dài là bao nhiêu?",
+   "options": [
+    "2.500 tỷ đồng",
+    "5.200 tỷ đồng",
+    "19.000 tỷ đồng",
+    "12.000 tỷ đồng"
+   ],
+   "answer": 0,
+   "explanation": "Đường 70 kéo dài 2.500 tỷ đồng."
+  },
+  {
+   "id": "Q034",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Hạng mục nào KHÔNG thuộc “tứ trụ hạ tầng” phía Nam thủ đô?",
+   "options": [
+    "Ga Ngọc Hồi",
+    "Quốc lộ 1A mở rộng",
+    "Cầu Nhật Tân",
+    "Đường 70"
+   ],
+   "answer": 2,
+   "explanation": "Tứ trụ: QL1A, Ga Ngọc Hồi, Cầu Ngọc Hồi, Đường 70."
+  },
+  {
+   "id": "Q035",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "TOD là mô hình gì?",
+   "options": [
+    "Mô hình nhà ở xã hội",
+    "Khu đô thị ven biển",
+    "Khu công nghiệp công nghệ cao",
+    "Phát triển đô thị theo định hướng giao thông công cộng"
+   ],
+   "answer": 3,
+   "explanation": "TOD là phát triển đô thị theo định hướng giao thông công cộng."
+  },
+  {
+   "id": "Q036",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Theo tài liệu, bất động sản quanh khu TOD tại Hàn Quốc tăng giá trị khoảng bao nhiêu?",
+   "options": [
+    "3% – 5%",
+    "30% – 50%",
+    "10% – 15%",
+    "80% – 100%"
+   ],
+   "answer": 1,
+   "explanation": "Tài liệu nêu mức tăng 30–50%."
+  },
+  {
+   "id": "Q037",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L02",
+   "question": "Khách hỏi: “Mua đây giá sẽ tăng bao nhiêu?” Cách trả lời đúng là?",
+   "options": [
+    "Không cam kết mức tăng, chỉ dẫn số liệu hạ tầng và TOD theo tài liệu dự án",
+    "Nói chắc chắn giá gấp đôi sau 2 năm",
+    "Cam kết giá tăng ít nhất 30%",
+    "Từ chối trả lời mọi câu hỏi về hạ tầng"
+   ],
+   "answer": 0,
+   "explanation": "Không cam kết lợi nhuận; chỉ trích dẫn thông tin trong tài liệu."
+  },
+  {
+   "id": "Q038",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Ga Ngọc Hồi được giới thiệu như đối trọng hạ tầng với ga nào phía Nam?",
+   "options": [
+    "Ga Biên Hòa",
+    "Ga Sài Gòn",
+    "Ga Đà Nẵng",
+    "Ga Thủ Thiêm"
+   ],
+   "answer": 3,
+   "explanation": "Ga Ngọc Hồi đối trọng với Ga Thủ Thiêm."
+  },
+  {
+   "id": "Q039",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Quy mô Thành phố Olympic được nêu trong tài liệu là bao nhiêu?",
+   "options": [
+    "1.600 ha",
+    "26.000 ha",
+    "16.000 ha",
+    "6.000 ha"
+   ],
+   "answer": 2,
+   "explanation": "Thành phố Olympic 16.000 ha."
+  },
+  {
+   "id": "Q040",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Phần “cú huých hạ tầng phía Nam” tóm tắt thành bao nhiêu điểm nhấn?",
+   "options": [
+    "12 điểm nhấn",
+    "9 điểm nhấn",
+    "5 điểm nhấn",
+    "3 điểm nhấn"
+   ],
+   "answer": 1,
+   "explanation": "Có 9 điểm nhấn hạ tầng."
+  },
+  {
+   "id": "Q041",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Hạng mục nào KHÔNG thuộc 9 điểm nhấn hạ tầng phía Nam?",
+   "options": [
+    "Cầu Ngọc Hồi và Cầu Mễ Sở",
+    "Đường Vành đai 3.5 và Vành đai 4",
+    "Sân bay phía Nam Hà Nội",
+    "Cảng container Lạch Huyện"
+   ],
+   "answer": 3,
+   "explanation": "Lạch Huyện ở Hải Phòng, không thuộc nhóm điểm nhấn."
+  },
+  {
+   "id": "Q042",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Mục tiêu tăng trưởng kinh tế được nêu trong tài liệu vĩ mô là bao nhiêu?",
+   "options": [
+    "6%",
+    "12%",
+    "10%",
+    "8%"
+   ],
+   "answer": 2,
+   "explanation": "Mục tiêu tăng trưởng 10%."
+  },
+  {
+   "id": "Q043",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Mục tiêu tăng trưởng tín dụng 2026 được nêu là bao nhiêu?",
+   "options": [
+    "Khoảng 20%",
+    "Khoảng 15%",
+    "Khoảng 10%",
+    "Khoảng 5%"
+   ],
+   "answer": 1,
+   "explanation": "Tín dụng 2026 hướng tới tăng 15%."
+  },
+  {
+   "id": "Q044",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Trong bốn khu vực phát triển của Hà Nội, phía Tây định hướng theo thế mạnh nào?",
+   "options": [
+    "Khoa học và giáo dục",
+    "Sinh thái và giải trí",
+    "Động mạch chủ kinh tế",
+    "Ngoại giao và logistic"
+   ],
+   "answer": 0,
+   "explanation": "Phía Tây: khoa học và giáo dục."
+  },
+  {
+   "id": "Q045",
+   "topic": "VT",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L02",
+   "question": "Phía Đông Hà Nội được định hướng theo thế mạnh nào?",
+   "options": [
+    "Ngoại giao và logistic",
+    "Sinh thái và giải trí",
+    "Khoa học và giáo dục",
+    "Tài chính ngân hàng"
+   ],
+   "answer": 1,
+   "explanation": "Phía Đông: sinh thái và giải trí."
+  },
+  {
+   "id": "Q046",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L02",
+   "question": "Chênh lệch vốn đầu tư giữa Tổ hợp Ga Ngọc Hồi (19.000 tỷ) và Cầu Ngọc Hồi (12.000 tỷ) là?",
+   "options": [
+    "5.000 tỷ đồng",
+    "31.000 tỷ đồng",
+    "17.000 tỷ đồng",
+    "7.000 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "19.000 − 12.000 = 7.000 tỷ."
+  },
+  {
+   "id": "Q047",
+   "topic": "VT",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L02",
+   "question": "Tổng vốn đầu tư của Cầu Ngọc Hồi và Đường 70 kéo dài là bao nhiêu?",
+   "options": [
+    "21.500 tỷ đồng",
+    "31.500 tỷ đồng",
+    "14.500 tỷ đồng",
+    "9.500 tỷ đồng"
+   ],
+   "answer": 2,
+   "explanation": "12.000 + 2.500 = 14.500 tỷ."
+  },
+  {
+   "id": "Q048",
+   "topic": "VT",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L02",
+   "question": "Dự án nằm cạnh hai trục đường nào theo tổng mặt bằng?",
+   "options": [
+    "Đường Ngọc Hồi và Đường 70 (Phan Trọng Tuệ)",
+    "Đường Nguyễn Trãi và Tố Hữu",
+    "Đường Giải Phóng và Lê Duẩn",
+    "Đường Láng và Trường Chinh"
+   ],
+   "answer": 0,
+   "explanation": "Mặt bằng thể hiện đường Ngọc Hồi và Đường 70."
+  },
+  {
+   "id": "Q049",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L03",
+   "question": "Gia đình tôi có con nhỏ. Dự án có tiện ích nào phù hợp cho bé?",
+   "options": [
+    "Kid Cafe, khu trẻ em ở bể bơi và sân chơi liên hoàn",
+    "Bãi biển nhân tạo",
+    "Sân golf 18 lỗ",
+    "Rạp chiếu phim IMAX"
+   ],
+   "answer": 0,
+   "explanation": "Dự án có Kid Cafe, khu bể bơi trẻ em và sân chơi."
+  },
+  {
+   "id": "Q050",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L03",
+   "question": "Bể bơi tại tòa Lavish dùng được quanh năm không?",
+   "options": [
+    "Không, chỉ dùng mùa hè",
+    "Có, là bể bơi bốn mùa tiêu chuẩn nghỉ dưỡng 5 sao",
+    "Chỉ có bể bơi ngoài trời",
+    "Không có bể bơi"
+   ],
+   "answer": 1,
+   "explanation": "Bể bơi bốn mùa tiêu chuẩn nghỉ dưỡng 5 sao."
+  },
+  {
+   "id": "Q051",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Diện tích bể bơi bốn mùa là bao nhiêu?",
+   "options": [
+    "250 m²",
+    "800 m²",
+    "120 m²",
+    "412 m²"
+   ],
+   "answer": 3,
+   "explanation": "Bể bơi rộng 412 m² (30 m × 14 m)."
+  },
+  {
+   "id": "Q052",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Con tôi 5 tuổi. Khu bể bơi trẻ em sâu bao nhiêu?",
+   "options": [
+    "0,8 m",
+    "0,2 m",
+    "0,45 m",
+    "1,2 m"
+   ],
+   "answer": 2,
+   "explanation": "Khu trẻ em sâu 0,45 m."
+  },
+  {
+   "id": "Q053",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Khu bể bơi người lớn sâu bao nhiêu?",
+   "options": [
+    "0,45 m",
+    "2,0 m",
+    "1,8 m",
+    "1,2 m"
+   ],
+   "answer": 3,
+   "explanation": "Người lớn sâu 1,2 m."
+  },
+  {
+   "id": "Q054",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Harmonia Oasis được giới thiệu là gì?",
+   "options": [
+    "Khu vui chơi công nghệ",
+    "Khu mua sắm trên mái",
+    "Ốc đảo trong thành phố lấy cảm hứng từ huyền thoại Huacachina",
+    "Bãi đỗ xe ngầm"
+   ],
+   "answer": 2,
+   "explanation": "Harmonia Oasis là ốc đảo trong thành phố."
+  },
+  {
+   "id": "Q055",
+   "topic": "TI",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Điểm nhấn của Harmonia Oasis được gọi là gì?",
+   "options": [
+    "Tấm Gương Nước",
+    "Hồ Gương Vàng",
+    "Giếng Trời",
+    "Thác Bạc"
+   ],
+   "answer": 0,
+   "explanation": "Điểm nhấn là “Tấm Gương Nước”."
+  },
+  {
+   "id": "Q056",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tôi thích đọc sách yên tĩnh. Tòa nào có khu đọc sách trong nhà?",
+   "options": [
+    "Chỉ tòa Ivy",
+    "Tòa Seren",
+    "Cả hai đều không có",
+    "Tòa Lavish"
+   ],
+   "answer": 1,
+   "explanation": "Seren có khu đọc sách, thư giãn và sinh hoạt cộng đồng."
+  },
+  {
+   "id": "Q057",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tiện ích trong nhà nào thuộc tòa Lavish?",
+   "options": [
+    "Bể bơi bốn mùa, Gym, Kid Cafe, Gaming Zone",
+    "Chỉ phòng sinh hoạt cộng đồng",
+    "Chỉ sân bóng rổ",
+    "Chỉ khu đọc sách"
+   ],
+   "answer": 0,
+   "explanation": "Lavish có bể bơi, Gym, Kid Cafe, Gaming Zone, Aerobic và Yoga."
+  },
+  {
+   "id": "Q058",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Cầu Sunset kết nối tòa Lavish với những tòa nào?",
+   "options": [
+    "Chỉ tòa Ivy",
+    "Ga Ngọc Hồi",
+    "Trung tâm thương mại",
+    "Hai tòa kế cận"
+   ],
+   "answer": 3,
+   "explanation": "Cầu Sunset nối Lavish với hai tòa kế cận."
+  },
+  {
+   "id": "Q059",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L03",
+   "question": "Tôi thích chơi pickle ball cuối tuần. Dự án có sân không?",
+   "options": [
+    "Không có sân thể thao nào",
+    "Có sân Pickle ball",
+    "Chỉ có sân tennis",
+    "Chỉ có sân golf"
+   ],
+   "answer": 1,
+   "explanation": "Danh sách tiện ích có sân Pickle ball và sân bóng rổ."
+  },
+  {
+   "id": "Q060",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L03",
+   "question": "Cuối tuần gia đình muốn BBQ ngoài trời. Dự án có tiện ích nào?",
+   "options": [
+    "Bể bơi trên mái",
+    "Rạp chiếu phim",
+    "Lola Camping BBQ",
+    "Phòng xông hơi"
+   ],
+   "answer": 2,
+   "explanation": "Có khu Lola Camping BBQ."
+  },
+  {
+   "id": "Q061",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Các phong cách Sky Garden được giới thiệu là gì?",
+   "options": [
+    "Indochine, Classic, Retro",
+    "Modern, Japanese, Modern Luxury",
+    "Tropical, Gothic, Minimalist",
+    "Scandinavian, Boho, Rustic"
+   ],
+   "answer": 1,
+   "explanation": "Sky Garden có 3 phong cách: Modern, Japanese, Modern Luxury."
+  },
+  {
+   "id": "Q062",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Giờ cao điểm tôi lo chờ thang máy. Tòa Lavish có bao nhiêu thang?",
+   "options": [
+    "4 thang máy",
+    "6 thang máy",
+    "8 thang máy",
+    "12 thang máy"
+   ],
+   "answer": 2,
+   "explanation": "Lavish có 8 thang máy."
+  },
+  {
+   "id": "Q063",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "“Tỷ lệ 1,5 căn/thang máy” có nghĩa gì với cư dân?",
+   "options": [
+    "Mỗi căn có 1,5 thang riêng",
+    "Chỉ một nửa căn được dùng thang",
+    "Mỗi tầng có 1,5 thang",
+    "Mỗi thang phục vụ ít căn hộ, giúp giảm thời gian chờ"
+   ],
+   "answer": 3,
+   "explanation": "Tỷ lệ này cho thấy ít căn dùng chung một thang."
+  },
+  {
+   "id": "Q064",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Sảnh chính tòa Lavish có chi tiết nào gợi cảm giác khách sạn?",
+   "options": [
+    "Cửa xoay tự động như khách sạn 5–6 sao",
+    "Không có cửa",
+    "Cổng sắt hoa văn",
+    "Cửa kéo cổ điển"
+   ],
+   "answer": 0,
+   "explanation": "Sảnh có cửa xoay tự động chỉ có ở khách sạn 5–6 sao."
+  },
+  {
+   "id": "Q065",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tôi lo an toàn cháy nổ. Cửa căn hộ ở hành lang Lavish có đặc điểm gì?",
+   "options": [
+    "Cửa 1 cánh, chống cháy 30 phút",
+    "Hệ cửa 1,5 cánh, chống cháy 60 phút",
+    "Cửa kính lùa",
+    "Cửa 2 cánh, chống cháy 120 phút"
+   ],
+   "answer": 1,
+   "explanation": "Hành lang có cửa 1,5 cánh chống cháy 60 phút."
+  },
+  {
+   "id": "Q066",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Kính ở sảnh Lavish có ưu điểm gì?",
+   "options": [
+    "Kính màu phản quang",
+    "Kính đơn mỏng",
+    "Kính mờ toàn bộ",
+    "Low-E khổ lớn, cách âm và cách nhiệt"
+   ],
+   "answer": 3,
+   "explanation": "Sảnh dùng hệ kính Low-E khổ lớn cách âm, cách nhiệt."
+  },
+  {
+   "id": "Q067",
+   "topic": "TI",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L03",
+   "question": "Dự án có khoảng bao nhiêu tiện ích?",
+   "options": [
+    "Hơn 50 tiện ích",
+    "Hơn 100 tiện ích",
+    "Hơn 30 tiện ích",
+    "Hơn 10 tiện ích"
+   ],
+   "answer": 2,
+   "explanation": "Tài liệu nêu 30++ tiện ích."
+  },
+  {
+   "id": "Q068",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tôi làm việc tại nhà, cần chỗ yên tĩnh để học và họp. Tiện ích nào phù hợp?",
+   "options": [
+    "Learning Zone với thư viện, khu tự học và phòng họp",
+    "Sân bóng rổ",
+    "Lola Camping BBQ",
+    "Khu vui chơi trẻ em"
+   ],
+   "answer": 0,
+   "explanation": "Learning Zone có thư viện, khu tự học yên tĩnh, phòng họp."
+  },
+  {
+   "id": "Q069",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tổ hợp thể thao trong nhà tòa Lavish gồm những gì?",
+   "options": [
+    "Sân bóng đá 11 người",
+    "Gym và Aerobic, Yoga",
+    "Sân golf và bắn cung",
+    "Rạp chiếu phim"
+   ],
+   "answer": 1,
+   "explanation": "Tổ hợp Gym, Aerobic và Yoga."
+  },
+  {
+   "id": "Q070",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "“Suối Harmonia” được mô tả bằng cụm từ nào?",
+   "options": [
+    "Phố ẩm thực trên cao",
+    "Điểm hẹn sôi động về đêm",
+    "Thung lũng trượt tuyết",
+    "Dòng chảy cuộc sống tinh khiết"
+   ],
+   "answer": 3,
+   "explanation": "Suối Harmonia: dòng chảy cuộc sống tinh khiết."
+  },
+  {
+   "id": "Q071",
+   "topic": "TI",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L03",
+   "question": "Tôi ở tòa Seren. Tiện ích trong nhà của tòa gồm những gì?",
+   "options": [
+    "Phòng sinh hoạt cộng đồng, khu thư giãn, khu đọc sách",
+    "Không có tiện ích trong nhà",
+    "Sân golf mini và rạp phim",
+    "Bể bơi bốn mùa, Gym, Gaming Zone"
+   ],
+   "answer": 0,
+   "explanation": "Seren có sinh hoạt cộng đồng, thư giãn và đọc sách."
+  },
+  {
+   "id": "Q072",
+   "topic": "SP",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Khách đầu tư vốn thấp muốn căn nhỏ nhất. Loại căn nào tòa Seren phù hợp?",
+   "options": [
+    "4PN",
+    "3PN (111,0 m²)",
+    "1PN (47,0 m² thông thủy)",
+    "2PN sân vườn"
+   ],
+   "answer": 2,
+   "explanation": "Seren có 1PN diện tích 51,4 m² tim tường, 47,0 m² thông thủy."
+  },
+  {
+   "id": "Q073",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L05",
+   "question": "Tôi ở một mình, cần căn 1PN. Nên xem tòa nào?",
+   "options": [
+    "Tòa Seren",
+    "Không tòa nào có",
+    "Cả hai tòa đều có",
+    "Tòa Lavish"
+   ],
+   "answer": 0,
+   "explanation": "Chỉ Seren có 1PN."
+  },
+  {
+   "id": "Q074",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L04",
+   "question": "Tòa Lavish có bao nhiêu căn, bao nhiêu tầng?",
+   "options": [
+    "360 căn, 28 tầng",
+    "324 căn, 30 tầng",
+    "276 căn, 25 tầng",
+    "830 căn, 30 tầng"
+   ],
+   "answer": 1,
+   "explanation": "Lavish: 324 căn, 30 tầng."
+  },
+  {
+   "id": "Q075",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L05",
+   "question": "Tòa Seren có bao nhiêu căn, bao nhiêu tầng?",
+   "options": [
+    "600 căn, 25 tầng",
+    "324 căn, 30 tầng",
+    "276 căn, 25 tầng",
+    "226 căn, 20 tầng"
+   ],
+   "answer": 2,
+   "explanation": "Seren: 276 căn, 25 tầng."
+  },
+  {
+   "id": "Q076",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Khách hỏi tòa Lavish có 1PN không?",
+   "options": [
+    "Có, 1PN diện tích 47 m²",
+    "Chỉ có 1PN Duplex",
+    "Có, nhưng chỉ ở tầng thấp",
+    "Không, Lavish gồm 2PN, 3PN, 4PN và các biến thể"
+   ],
+   "answer": 3,
+   "explanation": "Lavish không có 1PN."
+  },
+  {
+   "id": "Q077",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Khách hỏi tòa Seren có 4PN không?",
+   "options": [
+    "Chỉ có 4PN ở tầng cao",
+    "Không, Seren gồm 1PN, 2PN, 3PN và 2PN sân vườn",
+    "Có, 4PN Duplex",
+    "Có, 4PN sân vườn"
+   ],
+   "answer": 1,
+   "explanation": "Seren không có 4PN."
+  },
+  {
+   "id": "Q078",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn Duplex thuộc tòa nào theo tài liệu?",
+   "options": [
+    "Cả hai",
+    "Không tòa nào",
+    "Tòa Lavish",
+    "Tòa Seren"
+   ],
+   "answer": 2,
+   "explanation": "Danh mục loại căn của Lavish có Duplex."
+  },
+  {
+   "id": "Q079",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L04",
+   "question": "Mỗi sàn của tòa Lavish có bao nhiêu căn hộ?",
+   "options": [
+    "12 căn/sàn",
+    "10 căn/sàn",
+    "8 căn/sàn",
+    "16 căn/sàn"
+   ],
+   "answer": 0,
+   "explanation": "Lavish có 12 căn/sàn."
+  },
+  {
+   "id": "Q080",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn 2PN tòa Lavish có diện tích thông thủy là bao nhiêu?",
+   "options": [
+    "88,4 m²",
+    "85,0 m²",
+    "76,3 m²",
+    "78,6 m²"
+   ],
+   "answer": 3,
+   "explanation": "2PN Lavish: 78,6 m² thông thủy."
+  },
+  {
+   "id": "Q081",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn 2PN tòa Lavish có diện tích tim tường là bao nhiêu?",
+   "options": [
+    "78,6 m²",
+    "82,7 m²",
+    "85,0 m²",
+    "95,1 m²"
+   ],
+   "answer": 2,
+   "explanation": "2PN Lavish: 85,0 m² tim tường."
+  },
+  {
+   "id": "Q082",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Khu phòng khách, ăn, bếp và sảnh của 2PN Lavish rộng bao nhiêu?",
+   "options": [
+    "47,1 m²",
+    "32,3 m²",
+    "43,1 m²",
+    "20,9 m²"
+   ],
+   "answer": 1,
+   "explanation": "Khu chung 2PN Lavish 32,3 m²."
+  },
+  {
+   "id": "Q083",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn 3PN (thường) tòa Lavish có diện tích thông thủy là bao nhiêu?",
+   "options": [
+    "129,4 m²",
+    "124,7 m²",
+    "146,3 m²",
+    "124,5 m²"
+   ],
+   "answer": 0,
+   "explanation": "3PN Lavish: 138,5 tim tường, 129,4 thông thủy."
+  },
+  {
+   "id": "Q084",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn 4PN tòa Lavish có diện tích thông thủy là bao nhiêu?",
+   "options": [
+    "145,2 m²",
+    "129,4 m²",
+    "156,4 m²",
+    "146,3 m²"
+   ],
+   "answer": 3,
+   "explanation": "4PN Lavish: 156,4 tim tường, 146,3 thông thủy."
+  },
+  {
+   "id": "Q085",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Căn 3PN sân vườn tòa Lavish có diện tích thông thủy là bao nhiêu?",
+   "options": [
+    "124,5 m²",
+    "145,2 m²",
+    "129,4 m²",
+    "124,7 m²"
+   ],
+   "answer": 3,
+   "explanation": "3PN sân vườn: 132,7 tim tường, 124,7 thông thủy."
+  },
+  {
+   "id": "Q086",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Lô gia sân vườn của căn 3PN sân vườn Lavish rộng bao nhiêu?",
+   "options": [
+    "6,8 m²",
+    "9,0 m²",
+    "15,0 m²",
+    "15,3 m²"
+   ],
+   "answer": 2,
+   "explanation": "Lô gia sân vườn 3PN: 15,0 m²."
+  },
+  {
+   "id": "Q087",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Lô gia sân vườn của căn 4PN sân vườn Lavish rộng bao nhiêu?",
+   "options": [
+    "15,3 m²",
+    "6,1 m²",
+    "15,0 m²",
+    "5,4 m²"
+   ],
+   "answer": 0,
+   "explanation": "Lô gia sân vườn 4PN: 15,3 m²."
+  },
+  {
+   "id": "Q088",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Căn 3PN Dual-key tòa Lavish có diện tích thông thủy là bao nhiêu?",
+   "options": [
+    "133,2 m²",
+    "124,5 m²",
+    "124,7 m²",
+    "129,4 m²"
+   ],
+   "answer": 1,
+   "explanation": "3PN Dual-key: 133,2 tim tường, 124,5 thông thủy."
+  },
+  {
+   "id": "Q089",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Phòng ngủ master của căn 3PN sân vườn Lavish rộng bao nhiêu?",
+   "options": [
+    "20,9 m²",
+    "17,6 m²",
+    "18,0 m²",
+    "16,2 m²"
+   ],
+   "answer": 0,
+   "explanation": "Master 3PN sân vườn: 20,9 m²."
+  },
+  {
+   "id": "Q090",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Phòng ngủ master của căn 3PN Dual-key Lavish rộng bao nhiêu?",
+   "options": [
+    "17,6 m²",
+    "20,9 m²",
+    "18,0 m²",
+    "16,2 m²"
+   ],
+   "answer": 2,
+   "explanation": "Master 3PN Dual-key: 18,0 m²."
+  },
+  {
+   "id": "Q091",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Khách có bố mẹ ở cùng, cần 4 phòng ngủ. Loại căn nào của Lavish phù hợp?",
+   "options": [
+    "1PN",
+    "2PN",
+    "3PN Dual-key",
+    "4PN hoặc 4PN sân vườn"
+   ],
+   "answer": 3,
+   "explanation": "Lavish có 4PN và 4PN sân vườn."
+  },
+  {
+   "id": "Q092",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Khách thích cây xanh, cần căn 2PN có vườn riêng. Nên xem căn nào?",
+   "options": [
+    "1PN tòa Seren",
+    "2PN sân vườn tòa Seren",
+    "3PN Dual-key Lavish",
+    "2PN tòa Lavish"
+   ],
+   "answer": 1,
+   "explanation": "2PN sân vườn thuộc tòa Seren."
+  },
+  {
+   "id": "Q093",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Khách cần 3PN có vườn. Nên xem căn nào?",
+   "options": [
+    "3PN tòa Seren",
+    "4PN tòa Lavish",
+    "2PN tòa Seren",
+    "3PN sân vườn tòa Lavish"
+   ],
+   "answer": 3,
+   "explanation": "Lavish có 3PN sân vườn."
+  },
+  {
+   "id": "Q094",
+   "topic": "SP",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "2PN tòa Seren có diện tích tim tường và thông thủy là bao nhiêu?",
+   "options": [
+    "82,7 m² và 76,3 m²",
+    "51,4 m² và 47,0 m²",
+    "85,0 m² và 78,6 m²",
+    "95,1 m² và 88,4 m²"
+   ],
+   "answer": 0,
+   "explanation": "2PN Seren: 82,7 tim tường, 76,3 thông thủy."
+  },
+  {
+   "id": "Q095",
+   "topic": "SP",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "1PN tòa Seren có diện tích tim tường và thông thủy là bao nhiêu?",
+   "options": [
+    "44,0 m² và 40,0 m²",
+    "47,0 m² và 51,4 m²",
+    "51,4 m² và 47,0 m²",
+    "82,7 m² và 76,3 m²"
+   ],
+   "answer": 2,
+   "explanation": "1PN Seren: 51,4 tim tường, 47,0 thông thủy."
+  },
+  {
+   "id": "Q096",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L05",
+   "question": "2PN sân vườn tòa Seren có thông thủy bao nhiêu?",
+   "options": [
+    "95,1 m²",
+    "88,4 m²",
+    "76,3 m²",
+    "98,6 m²"
+   ],
+   "answer": 1,
+   "explanation": "2PN sân vườn Seren: 95,1 tim tường, 88,4 thông thủy."
+  },
+  {
+   "id": "Q097",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L05",
+   "question": "3PN lớn tòa Seren có thông thủy bao nhiêu?",
+   "options": [
+    "119,0 m²",
+    "88,4 m²",
+    "98,6 m²",
+    "111,0 m²"
+   ],
+   "answer": 3,
+   "explanation": "3PN lớn Seren: 119,0 tim tường, 111,0 thông thủy."
+  },
+  {
+   "id": "Q098",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L05",
+   "question": "3PN nhỏ hơn tòa Seren có thông thủy bao nhiêu?",
+   "options": [
+    "124,5 m²",
+    "98,6 m²",
+    "111,0 m²",
+    "88,4 m²"
+   ],
+   "answer": 1,
+   "explanation": "3PN nhỏ Seren: 106,5 tim tường, 98,6 thông thủy."
+  },
+  {
+   "id": "Q099",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L04",
+   "question": "Khi cần biết diện tích sử dụng thực tế, em nên báo diện tích nào cho khách?",
+   "options": [
+    "Diện tích cả hành lang chung",
+    "Diện tích đất của tòa",
+    "Diện tích thông thủy",
+    "Diện tích tim tường"
+   ],
+   "answer": 2,
+   "explanation": "Thông thủy là diện tích sử dụng bên trong, không tính phần tường."
+  },
+  {
+   "id": "Q100",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Chênh lệch giữa tim tường và thông thủy của 2PN Lavish là bao nhiêu?",
+   "options": [
+    "6,4 m²",
+    "12,3 m²",
+    "3,0 m²",
+    "9,0 m²"
+   ],
+   "answer": 0,
+   "explanation": "85,0 − 78,6 = 6,4 m²."
+  },
+  {
+   "id": "Q101",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L04",
+   "question": "Mặt bằng tầng điển hình tòa Lavish áp dụng cho tầng nào?",
+   "options": [
+    "Tầng 3 – 28",
+    "Tầng 2 – 25",
+    "Tầng 1 – 30",
+    "Tầng 5 – 30"
+   ],
+   "answer": 0,
+   "explanation": "Mặt bằng điển hình Lavish: tầng 03–28."
+  },
+  {
+   "id": "Q102",
+   "topic": "SP",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Mặt bằng tầng điển hình tòa Seren áp dụng cho tầng nào?",
+   "options": [
+    "Tầng 1 – 25",
+    "Tầng 5 – 30",
+    "Tầng 3 – 28",
+    "Tầng 3 – 25"
+   ],
+   "answer": 3,
+   "explanation": "Mặt bằng điển hình Seren: tầng 03–25."
+  },
+  {
+   "id": "Q103",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Mỗi tầng điển hình tòa Lavish có bao nhiêu căn 2PN?",
+   "options": [
+    "6 căn",
+    "4 căn",
+    "2 căn",
+    "8 căn"
+   ],
+   "answer": 1,
+   "explanation": "Mỗi tầng có 4 căn 2PN."
+  },
+  {
+   "id": "Q104",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Mỗi tầng điển hình tòa Lavish có tổng cộng bao nhiêu căn 4PN (kể cả sân vườn)?",
+   "options": [
+    "2 căn",
+    "6 căn",
+    "4 căn",
+    "1 căn"
+   ],
+   "answer": 2,
+   "explanation": "Có 2 căn 4PN và 2 căn 4PN sân vườn."
+  },
+  {
+   "id": "Q105",
+   "topic": "SP",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Khác biệt chính về dải diện tích giữa Seren và Lavish là gì?",
+   "options": [
+    "Cả hai đều 47–111 m²",
+    "Seren 47–111 m², Lavish 78–290 m²",
+    "Seren 78–290 m², Lavish 47–111 m²",
+    "Cả hai đều 78–290 m²"
+   ],
+   "answer": 1,
+   "explanation": "Seren nhỏ gọn hơn: 47–111 m²; Lavish 78–290 m²."
+  },
+  {
+   "id": "Q106",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L05",
+   "question": "Phòng ngủ master của 2PN Seren rộng bao nhiêu?",
+   "options": [
+    "13,7 m²",
+    "17,6 m²",
+    "14,1 m²",
+    "12,4 m²"
+   ],
+   "answer": 2,
+   "explanation": "Master 2PN Seren: 14,1 m²."
+  },
+  {
+   "id": "Q107",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L05",
+   "question": "Phòng ngủ của căn 1PN tòa Seren rộng bao nhiêu?",
+   "options": [
+    "14,1 m²",
+    "9,0 m²",
+    "13,7 m²",
+    "11,0 m²"
+   ],
+   "answer": 3,
+   "explanation": "Phòng ngủ 1PN Seren: 11,0 m²."
+  },
+  {
+   "id": "Q108",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L04",
+   "question": "Khu phòng khách, ăn, bếp và sảnh của 4PN Lavish rộng bao nhiêu?",
+   "options": [
+    "47,9 m²",
+    "32,3 m²",
+    "39,6 m²",
+    "43,1 m²"
+   ],
+   "answer": 0,
+   "explanation": "Khu chung 4PN Lavish: 47,9 m²."
+  },
+  {
+   "id": "Q109",
+   "topic": "SP",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L05",
+   "question": "Sảnh chính tòa Seren được mô tả bằng cụm từ nào?",
+   "options": [
+    "Hoành tráng cổ điển",
+    "Năng động trẻ trung",
+    "Sang trọng và thời thượng",
+    "Tinh tế và chỉn chu"
+   ],
+   "answer": 3,
+   "explanation": "Sảnh Seren: tinh tế và chỉn chu."
+  },
+  {
+   "id": "Q110",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Chị hỏi: “Căn hoàn thiện liền tường đã có sẵn bếp chưa?”",
+   "options": [
+    "Có tủ bếp, bếp từ, hút mùi, chậu và vòi rửa",
+    "Chỉ có đường nước và điện chờ",
+    "Chỉ có tủ bếp, không có thiết bị",
+    "Không có, khách tự lắp toàn bộ"
+   ],
+   "answer": 0,
+   "explanation": "Hoàn thiện liền tường bàn giao tủ bếp, bếp từ, hút mùi, chậu vòi rửa."
+  },
+  {
+   "id": "Q111",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Anh hỏi: “Căn hoàn thiện có điều hòa không?”",
+   "options": [
+    "Có, điều hòa treo tường 1 chiều",
+    "Không, chỉ chờ ống đồng",
+    "Có, điều hòa âm trần 2 chiều",
+    "Chỉ có quạt trần"
+   ],
+   "answer": 2,
+   "explanation": "Hoàn thiện có điều hòa âm trần 2 chiều."
+  },
+  {
+   "id": "Q112",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Sàn phòng khách và phòng ngủ trong căn hoàn thiện là loại nào?",
+   "options": [
+    "Bê tông đánh bóng",
+    "Gỗ công nghiệp cao cấp kèm len chân tường",
+    "Đá marble tự nhiên",
+    "Gạch granite"
+   ],
+   "answer": 1,
+   "explanation": "Sàn gỗ công nghiệp cao cấp và len chân tường cùng loại."
+  },
+  {
+   "id": "Q113",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Nhà có người già và trẻ nhỏ, sàn bếp và sàn vệ sinh dùng vật liệu gì?",
+   "options": [
+    "Gạch granite chống trơn",
+    "Gạch men bóng thường",
+    "Sàn gỗ công nghiệp",
+    "Đá cuội"
+   ],
+   "answer": 0,
+   "explanation": "Sàn bếp và vệ sinh dùng gạch granite chống trơn."
+  },
+  {
+   "id": "Q114",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Tường phòng ngủ, phòng khách và bếp được hoàn thiện thế nào?",
+   "options": [
+    "Để thô",
+    "Ốp đá toàn bộ",
+    "Trát, bả, sơn nước",
+    "Dán giấy dán tường"
+   ],
+   "answer": 2,
+   "explanation": "Tường trát, bả, sơn nước hoàn thiện."
+  },
+  {
+   "id": "Q115",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Tường phòng vệ sinh được hoàn thiện bằng gì?",
+   "options": [
+    "Sơn nước thường",
+    "Gỗ chống ẩm",
+    "Đá tự nhiên nguyên tấm",
+    "Gạch granite"
+   ],
+   "answer": 3,
+   "explanation": "Tường vệ sinh dùng gạch granite."
+  },
+  {
+   "id": "Q116",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Trần bếp và phòng vệ sinh dùng vật liệu nào?",
+   "options": [
+    "Bê tông để thô",
+    "Thạch cao chống ẩm",
+    "Nhôm Clip-in",
+    "Trần gỗ"
+   ],
+   "answer": 1,
+   "explanation": "Trần bếp, vệ sinh: thạch cao chống ẩm."
+  },
+  {
+   "id": "Q117",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Cửa chính của căn hộ có tiêu chuẩn gì về an toàn?",
+   "options": [
+    "Cửa gỗ tự nhiên không chống cháy",
+    "Gỗ công nghiệp cao cấp, chống cháy, đảm bảo tiêu chuẩn PCCC",
+    "Cửa nhôm kính",
+    "Cửa sắt hộp"
+   ],
+   "answer": 1,
+   "explanation": "Cửa chính chống cháy, đảm bảo tiêu chuẩn PCCC."
+  },
+  {
+   "id": "Q118",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Khóa thông minh cửa chính hỗ trợ những cách mở nào?",
+   "options": [
+    "Mã số, thẻ từ, vân tay, chìa key, Face ID và kết nối điện thoại",
+    "Chỉ chìa cơ",
+    "Chỉ mã số",
+    "Chỉ thẻ từ"
+   ],
+   "answer": 0,
+   "explanation": "Khóa nhập khẩu 5 tính năng như trên."
+  },
+  {
+   "id": "Q119",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Thương hiệu khóa thông minh trong danh mục là?",
+   "options": [
+    "Yale, Philips",
+    "Xiaomi, Samsung",
+    "Schneider, Hager",
+    "Bosch, Hafele, Kaadas hoặc tương đương"
+   ],
+   "answer": 3,
+   "explanation": "Khóa nhập khẩu: Bosch, Hafele, Kaadas hoặc tương đương."
+  },
+  {
+   "id": "Q120",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Cửa phòng ngủ và cửa phòng vệ sinh làm bằng vật liệu gì?",
+   "options": [
+    "Kính cường lực",
+    "Nhựa composite",
+    "Gỗ công nghiệp cao cấp, chống ẩm",
+    "Thép vân gỗ"
+   ],
+   "answer": 2,
+   "explanation": "Cửa phòng và vệ sinh bằng gỗ công nghiệp chống ẩm."
+  },
+  {
+   "id": "Q121",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L06",
+   "question": "Tôi sợ ồn và nóng. Cửa sổ của căn hộ dùng hệ nào?",
+   "options": [
+    "Khung nhôm, kính hộp Low-E",
+    "Khung thép, kính màu",
+    "Khung nhựa, kính đơn",
+    "Khung gỗ, kính đơn"
+   ],
+   "answer": 0,
+   "explanation": "Cửa sổ, cửa logia: nhôm, kính hộp Low-E cách âm cách nhiệt."
+  },
+  {
+   "id": "Q122",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Mặt bàn bếp làm bằng vật liệu gì?",
+   "options": [
+    "Gạch men",
+    "Kính cường lực",
+    "Đá nhân tạo hoặc đá granite",
+    "Gỗ ép melamine"
+   ],
+   "answer": 2,
+   "explanation": "Mặt bàn bếp: đá nhân tạo hoặc granite."
+  },
+  {
+   "id": "Q123",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Căn hộ nấu bếp bằng loại bếp nào?",
+   "options": [
+    "Bếp hồng ngoại không hút mùi",
+    "Bếp ga đôi",
+    "Chỉ để chờ, khách tự mua",
+    "Bếp từ kèm máy hút mùi"
+   ],
+   "answer": 3,
+   "explanation": "Thiết bị bếp: bếp từ, hút mùi."
+  },
+  {
+   "id": "Q124",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Nước nóng trong căn hộ được cấp thế nào?",
+   "options": [
+    "Cấp nước nóng trung tâm toàn tòa",
+    "Cấp cục bộ cho từng WC, kèm bình nóng lạnh chậu rửa bếp",
+    "Không có nước nóng",
+    "Năng lượng mặt trời tập trung"
+   ],
+   "answer": 1,
+   "explanation": "Có bình nóng lạnh cục bộ cho từng WC và chậu rửa bếp."
+  },
+  {
+   "id": "Q125",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Thiết bị vệ sinh trong danh mục thuộc nhóm thương hiệu nào?",
+   "options": [
+    "Viglacera, Inax",
+    "Grohe, Toto, Axent và Innoci nhập khẩu hoặc tương đương",
+    "American Standard, Kohler độc quyền",
+    "Cotto, Caesar"
+   ],
+   "answer": 1,
+   "explanation": "Thiết bị vệ sinh: Grohe, Toto, Axent, Innoci hoặc tương đương."
+  },
+  {
+   "id": "Q126",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Khu tắm trong căn hộ có vách ngăn không?",
+   "options": [
+    "Chỉ có vách gỗ",
+    "Chỉ có vách nhựa",
+    "Có, vách tắm đứng kính cường lực",
+    "Không, chỉ có rèm"
+   ],
+   "answer": 2,
+   "explanation": "Có vách tắm đứng kính cường lực."
+  },
+  {
+   "id": "Q127",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Tủ quần áo được bàn giao ở phòng nào?",
+   "options": [
+    "Chỉ phòng ngủ thứ hai",
+    "Tất cả phòng ngủ",
+    "Phòng khách",
+    "Phòng ngủ chính"
+   ],
+   "answer": 3,
+   "explanation": "Tủ quần áo bàn giao ở phòng ngủ chính."
+  },
+  {
+   "id": "Q128",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Phòng vệ sinh có tủ lavabo và gương không?",
+   "options": [
+    "Có, tủ lavabo và gương",
+    "Chỉ có gương",
+    "Không",
+    "Chỉ có tủ"
+   ],
+   "answer": 0,
+   "explanation": "Bàn giao tủ lavabo và gương."
+  },
+  {
+   "id": "Q129",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Hệ video doorphone cho phép làm gì?",
+   "options": [
+    "Gọi trực tiếp công an",
+    "Nhận diện biển số xe",
+    "Chuông cửa kết nối xuống tầng 1",
+    "Điều khiển giọng nói toàn nhà"
+   ],
+   "answer": 2,
+   "explanation": "Doorphone gồm chuông cửa kết nối tầng 1 và màn hình."
+  },
+  {
+   "id": "Q130",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Căn hộ bàn giao có sẵn ổ cắm điện thoại, internet, truyền hình không?",
+   "options": [
+    "Chỉ có ổ cắm điện thoại",
+    "Không",
+    "Chỉ có ổ truyền hình",
+    "Có"
+   ],
+   "answer": 3,
+   "explanation": "Danh mục có ổ cắm điện thoại, internet, truyền hình."
+  },
+  {
+   "id": "Q131",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Trong căn hộ có thiết bị phòng cháy chữa cháy không?",
+   "options": [
+    "Có, đầu báo cháy và chữa cháy đến từng phòng theo thiết kế được phê duyệt",
+    "Chỉ chuông báo cháy hành lang",
+    "Chỉ có bình chữa cháy xách tay",
+    "Không có trong căn hộ"
+   ],
+   "answer": 0,
+   "explanation": "PCCC đến từng phòng theo thiết kế được phê duyệt."
+  },
+  {
+   "id": "Q132",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Lan can logia phòng khách làm bằng vật liệu gì?",
+   "options": [
+    "Gỗ lim",
+    "Kính cường lực",
+    "Đá hoa cương",
+    "Sắt hộp sơn"
+   ],
+   "answer": 1,
+   "explanation": "Lan can kính cường lực."
+  },
+  {
+   "id": "Q133",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L06",
+   "question": "Ống cấp nước trong căn hộ là loại nào?",
+   "options": [
+    "Ống gang",
+    "Ống PPR",
+    "Ống thép mạ kẽm",
+    "Ống HDPE"
+   ],
+   "answer": 1,
+   "explanation": "Cấp nước dùng ống PPR."
+  },
+  {
+   "id": "Q134",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L06",
+   "question": "Ống thoát nước trong căn hộ là loại nào?",
+   "options": [
+    "Ống uPVC",
+    "Ống PPR",
+    "Ống đồng",
+    "Ống bê tông"
+   ],
+   "answer": 0,
+   "explanation": "Thoát nước dùng ống uPVC."
+  },
+  {
+   "id": "Q135",
+   "topic": "BG",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Khách hỏi: “Thương hiệu trong danh mục có bị thay đổi không?”",
+   "options": [
+    "Chỉ thay đổi nếu khách yêu cầu",
+    "Có thể thay bằng loại chất lượng thấp hơn",
+    "Tuyệt đối không bao giờ thay đổi",
+    "Có thể điều chỉnh nhưng cam kết lựa chọn tương đương về chất lượng"
+   ],
+   "answer": 3,
+   "explanation": "Danh mục có thể điều chỉnh, cam kết tương đương về chất lượng."
+  },
+  {
+   "id": "Q136",
+   "topic": "BG",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L06",
+   "question": "Thông số vật liệu chính thức và chi tiết được quy định ở đâu?",
+   "options": [
+    "Tin nhắn tư vấn",
+    "Website dự án",
+    "Hợp đồng mua bán",
+    "Tờ rơi quảng cáo"
+   ],
+   "answer": 2,
+   "explanation": "Thông số chính thức quy định trong Hợp đồng mua bán."
+  },
+  {
+   "id": "Q137",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Ở bản bàn giao thô, sàn phòng khách, phòng ngủ, bếp được bàn giao thế nào?",
+   "options": [
+    "Sàn gỗ hoàn thiện",
+    "Bê tông thô chưa cán",
+    "Lát gạch granite",
+    "Bê tông cốt thép đã cán lớp làm phẳng"
+   ],
+   "answer": 3,
+   "explanation": "Bàn giao thô: sàn BTCT đã cán phẳng."
+  },
+  {
+   "id": "Q138",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L07",
+   "question": "Ở bản thô, sàn vệ sinh và logia được xử lý thế nào?",
+   "options": [
+    "Chỉ sơn lót",
+    "Đã phủ lớp chống thấm và cán nền",
+    "Để bê tông thô",
+    "Đã lát gạch granite"
+   ],
+   "answer": 1,
+   "explanation": "Sàn vệ sinh và logia đã chống thấm, cán nền."
+  },
+  {
+   "id": "Q139",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L07",
+   "question": "Ở bản thô, tường trong căn hộ được xử lý thế nào?",
+   "options": [
+    "Trát mặt trong tường bao; tường ngăn trong và vệ sinh không trát",
+    "Để khối xây thô toàn bộ",
+    "Trát, bả, sơn toàn bộ",
+    "Ốp gạch toàn bộ"
+   ],
+   "answer": 0,
+   "explanation": "Thô: trát mặt trong tường bao, tường ngăn trong và vệ sinh không trát."
+  },
+  {
+   "id": "Q140",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Ở bản thô, trần bên trong căn hộ được bàn giao thế nào?",
+   "options": [
+    "Thạch cao sơn bả",
+    "Trần nhôm",
+    "Bê tông cốt thép, không trát",
+    "Trần gỗ"
+   ],
+   "answer": 2,
+   "explanation": "Thô: trần BTCT không trát."
+  },
+  {
+   "id": "Q141",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Bản bàn giao thô có cửa phòng ngủ và cửa vệ sinh không?",
+   "options": [
+    "Không cung cấp",
+    "Chỉ có cửa vệ sinh",
+    "Có, gỗ công nghiệp",
+    "Có, cửa nhôm"
+   ],
+   "answer": 0,
+   "explanation": "Bản thô không cung cấp cửa ngăn phòng, cửa vệ sinh."
+  },
+  {
+   "id": "Q142",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Bản bàn giao thô có bếp, thiết bị vệ sinh và nội thất không?",
+   "options": [
+    "Có đầy đủ",
+    "Chỉ có bếp",
+    "Không cung cấp",
+    "Chỉ có thiết bị vệ sinh"
+   ],
+   "answer": 2,
+   "explanation": "Thô: bếp, thiết bị vệ sinh, nội thất không cung cấp."
+  },
+  {
+   "id": "Q143",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L07",
+   "question": "Về điện, bản bàn giao thô cung cấp gì?",
+   "options": [
+    "Hệ thống điện hoàn thiện đủ ổ cắm",
+    "Đầu chờ cấp điện, mạng đến tủ điện chính",
+    "Không có đầu chờ",
+    "Chỉ điện hành lang"
+   ],
+   "answer": 1,
+   "explanation": "Thô: đầu chờ cấp điện, mạng đến vị trí tủ điện chính."
+  },
+  {
+   "id": "Q144",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Bản thô có cửa chính, khóa thông minh và cửa sổ không?",
+   "options": [
+    "Chỉ có cửa sổ",
+    "Không",
+    "Chỉ có khóa",
+    "Có"
+   ],
+   "answer": 3,
+   "explanation": "Bản thô vẫn có cửa chính, khóa thông minh, cửa sổ Low-E."
+  },
+  {
+   "id": "Q145",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Khách có kiến trúc sư riêng, muốn tự thiết kế nội thất. Nên tư vấn loại bàn giao nào?",
+   "options": [
+    "Không có lựa chọn nào",
+    "Chỉ căn Duplex",
+    "Hoàn thiện liền tường",
+    "Bàn giao thô"
+   ],
+   "answer": 3,
+   "explanation": "Bản thô phù hợp khách tự thiết kế nội thất."
+  },
+  {
+   "id": "Q146",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Khách muốn dọn vào ở nhanh và hạn chế chi phí hoàn thiện. Nên tư vấn loại nào?",
+   "options": [
+    "Bàn giao thô",
+    "Hoàn thiện liền tường",
+    "Chỉ căn 1PN",
+    "Chỉ căn sân vườn"
+   ],
+   "answer": 1,
+   "explanation": "Hoàn thiện liền tường đã có bếp, thiết bị vệ sinh, tủ, điều hòa."
+  },
+  {
+   "id": "Q147",
+   "topic": "BG",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Quỹ thứ cấp có “gói hoàn thiện căn hộ” tương đương bao nhiêu chiết khấu?",
+   "options": [
+    "3% Tổng giá trị giao dịch",
+    "1% giá HĐMB gồm VAT",
+    "1% Tổng giá trị giao dịch (chưa gồm VAT và KPBT)",
+    "5% phần chênh lệch"
+   ],
+   "answer": 2,
+   "explanation": "Gói hoàn thiện tương đương chiết khấu 1%."
+  },
+  {
+   "id": "Q148",
+   "topic": "BG",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L07",
+   "question": "Khách đầu tư hỏi: “Gói hoàn thiện căn hộ thứ cấp là tặng nội thất à?”",
+   "options": [
+    "Không, là mức chiết khấu tương đương 1% khi ký VBCN",
+    "Có, tặng riêng bếp",
+    "Không, là phí phải đóng thêm",
+    "Có, tặng trọn bộ nội thất"
+   ],
+   "answer": 0,
+   "explanation": "Đây là quà tặng quy đổi thành chiết khấu 1%."
+  },
+  {
+   "id": "Q149",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L06",
+   "question": "Thương hiệu sàn gỗ công nghiệp trong danh mục là?",
+   "options": [
+    "Wilson, Newsky, Hansol",
+    "Kronoswiss, Quick-Step",
+    "Viglacera, Taicera",
+    "Hafele, Blum"
+   ],
+   "answer": 0,
+   "explanation": "Sàn gỗ: Wilson, Newsky, Hansol hoặc tương đương."
+  },
+  {
+   "id": "Q150",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L06",
+   "question": "Thương hiệu điều hòa trong danh mục là?",
+   "options": [
+    "Daikin, Carrier",
+    "Panasonic, Sharp",
+    "Mitsubishi Heavy, Toshiba, LG, Samsung",
+    "Gree, Midea"
+   ],
+   "answer": 2,
+   "explanation": "Điều hòa: Mitsubishi Heavy, Toshiba, LG, Samsung hoặc tương đương."
+  },
+  {
+   "id": "Q151",
+   "topic": "BG",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L06",
+   "question": "Thương hiệu gỗ công nghiệp cho tủ bếp và tủ quần áo là?",
+   "options": [
+    "Vĩnh Tường, Zinca Pro",
+    "Hafele, Blum",
+    "Wilson, Hansol",
+    "An Cường, Formica, Minh Long"
+   ],
+   "answer": 3,
+   "explanation": "Gỗ công nghiệp: An Cường, Formica, Minh Long hoặc tương đương."
+  },
+  {
+   "id": "Q152",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Khách hỏi chính sách bán hàng Quỹ CĐT áp dụng từ ngày nào?",
+   "options": [
+    "15/12/2026",
+    "16/11/2026",
+    "01/11/2026",
+    "16/10/2026"
+   ],
+   "answer": 1,
+   "explanation": "Chính sách áp dụng từ 16/11/2026 đến khi có chính sách thay thế."
+  },
+  {
+   "id": "Q153",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Chính sách Quỹ CĐT áp dụng cho căn ở những tòa nào?",
+   "options": [
+    "Chỉ Seren",
+    "Chỉ Lavish",
+    "Ivy và Lavish",
+    "Lavish (SM2) và Seren (SM3)"
+   ],
+   "answer": 3,
+   "explanation": "Áp dụng cho cả Lavish và Seren."
+  },
+  {
+   "id": "Q154",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Mua căn 2PN theo Quỹ CĐT, quà tặng là bao nhiêu?",
+   "options": [
+    "200.000.000 đồng",
+    "500.000.000 đồng",
+    "700.000.000 đồng",
+    "300.000.000 đồng"
+   ],
+   "answer": 2,
+   "explanation": "2PN và 2PN sân vườn: 700 triệu."
+  },
+  {
+   "id": "Q155",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Mua căn 1PN theo Quỹ CĐT, quà tặng là bao nhiêu?",
+   "options": [
+    "500.000.000 đồng",
+    "700.000.000 đồng",
+    "100.000.000 đồng",
+    "200.000.000 đồng"
+   ],
+   "answer": 0,
+   "explanation": "1PN: 500 triệu."
+  },
+  {
+   "id": "Q156",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Mua căn 3PN hoặc 4PN theo Quỹ CĐT, quà tặng là bao nhiêu?",
+   "options": [
+    "300.000.000 đồng",
+    "200.000.000 đồng",
+    "700.000.000 đồng",
+    "500.000.000 đồng"
+   ],
+   "answer": 1,
+   "explanation": "3PN, 4PN và các biến thể: 200 triệu."
+  },
+  {
+   "id": "Q157",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L08",
+   "question": "Khách hỏi: “Quà tặng được trừ vào đâu?” Trả lời đúng là?",
+   "options": [
+    "Trừ vào tiền vay ngân hàng",
+    "Trừ vào phí quản lý",
+    "Trả bằng tiền mặt sau khi nhận nhà",
+    "Trừ vào Tổng giá trị giao dịch (chưa gồm VAT và KPBT) khi ký HĐMB"
+   ],
+   "answer": 3,
+   "explanation": "Quà tặng trừ vào Tổng giá trị giao dịch chưa gồm VAT và KPBT."
+  },
+  {
+   "id": "Q158",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Mua để ở, tôi được tặng phí quản lý bao lâu?",
+   "options": [
+    "06 tháng đầu",
+    "01 năm đầu",
+    "02 năm đầu",
+    "03 năm đầu"
+   ],
+   "answer": 2,
+   "explanation": "Tặng 02 năm đầu phí quản lý."
+  },
+  {
+   "id": "Q159",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L08",
+   "question": "Phí quản lý được tặng tính từ mốc nào?",
+   "options": [
+    "Ngày đến hạn bàn giao theo thông báo của CĐT",
+    "Ngày cấp GCN",
+    "Ngày ký HĐMB",
+    "Ngày ký thỏa thuận đặt cọc"
+   ],
+   "answer": 0,
+   "explanation": "Tính từ ngày đến hạn bàn giao theo thông báo của CĐT."
+  },
+  {
+   "id": "Q160",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "Số tiền đặt trước khi ký Thỏa thuận đặt cọc là bao nhiêu?",
+   "options": [
+    "200.000.000 đồng/căn",
+    "100.000.000 đồng/căn",
+    "50.000.000 đồng/căn",
+    "10% giá trị căn"
+   ],
+   "answer": 1,
+   "explanation": "Đặt trước 100 triệu/căn."
+  },
+  {
+   "id": "Q161",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L08",
+   "question": "Khách phải ký HĐMB trong bao lâu kể từ ngày ký TTĐC, và nộp bao nhiêu?",
+   "options": [
+    "30 ngày; 20%",
+    "7 ngày; 5%",
+    "10 ngày; 10% Tổng giá trị giao dịch (gồm VAT)",
+    "15 ngày; 15%"
+   ],
+   "answer": 2,
+   "explanation": "Ký HĐMB trong 10 ngày với 10%."
+  },
+  {
+   "id": "Q162",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Tiến độ chuẩn của Quỹ CĐT gồm bao nhiêu đợt thanh toán?",
+   "options": [
+    "8 đợt",
+    "14 đợt",
+    "10 đợt",
+    "12 đợt"
+   ],
+   "answer": 1,
+   "explanation": "Tiến độ chuẩn có 14 lần."
+  },
+  {
+   "id": "Q163",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Đợt 2 của tiến độ chuẩn Quỹ CĐT vào ngày nào, tỷ lệ bao nhiêu?",
+   "options": [
+    "15/12/2026 – 10%",
+    "15/01/2027 – 10%",
+    "15/12/2026 – 5%",
+    "15/02/2027 – 5%"
+   ],
+   "answer": 0,
+   "explanation": "Đợt 2: 15/12/2026, 10%."
+  },
+  {
+   "id": "Q164",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Từ đợt 3 (15/02/2027) đến đợt 12 (15/11/2027), mỗi đợt thanh toán bao nhiêu?",
+   "options": [
+    "3% Tổng giá trị giao dịch",
+    "2% Tổng giá trị giao dịch",
+    "10% Tổng giá trị giao dịch",
+    "5% Tổng giá trị giao dịch"
+   ],
+   "answer": 3,
+   "explanation": "Mỗi đợt 5%."
+  },
+  {
+   "id": "Q165",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Đợt 13 (nhận bàn giao) của tiến độ chuẩn Quỹ CĐT gồm khoản nào?",
+   "options": [
+    "5% chưa VAT",
+    "25% chưa VAT",
+    "25% + VAT của 5% + 100% KPBT",
+    "10% + KPBT"
+   ],
+   "answer": 2,
+   "explanation": "Đợt 13 theo thông báo bàn giao (dự kiến Q4/2027)."
+  },
+  {
+   "id": "Q166",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Đợt 14 (cuối) của tiến độ chuẩn Quỹ CĐT là bao nhiêu và khi nào?",
+   "options": [
+    "5% (chưa VAT) khi cấp GCN hoặc bên mua tự làm thủ tục, tùy thời điểm nào đến trước",
+    "10% khi ký HĐMB",
+    "25% khi cấp GCN",
+    "5% (gồm VAT) ngay sau bàn giao"
+   ],
+   "answer": 0,
+   "explanation": "Đợt 14: 5% chưa VAT theo GCN."
+  },
+  {
+   "id": "Q167",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Khách thanh toán sớm bằng vốn tự có, được hưởng lãi chiết khấu bao nhiêu?",
+   "options": [
+    "6,5%/năm",
+    "8%/năm",
+    "12%/năm",
+    "10%/năm"
+   ],
+   "answer": 1,
+   "explanation": "Lãi chiết khấu tương đương 8%/năm."
+  },
+  {
+   "id": "Q168",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Điều kiện thời gian để hưởng lãi chiết khấu thanh toán trước hạn là gì?",
+   "options": [
+    "Trả trước ít nhất 01 ngày",
+    "Trả vào bất kỳ lúc nào",
+    "Trả trước ít nhất 30 ngày",
+    "Trả trước ít nhất 07 ngày so với ngày đến hạn của từng đợt"
+   ],
+   "answer": 3,
+   "explanation": "Phải trả trước ít nhất 07 ngày."
+  },
+  {
+   "id": "Q169",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Lãi thanh toán sớm của tiến độ chuẩn Quỹ CĐT được giảm trừ vào đợt nào?",
+   "options": [
+    "Đợt ký HĐMB",
+    "Đợt 15/12/2026",
+    "Đợt thanh toán khi cấp GCN hoặc bên mua tự làm thủ tục xin cấp GCN",
+    "Đợt nhận bàn giao"
+   ],
+   "answer": 2,
+   "explanation": "Với Quỹ CĐT, lãi được trừ vào đợt cuối theo GCN."
+  },
+  {
+   "id": "Q170",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Mức chiết khấu thanh toán sớm 8%/năm có thể thay đổi không?",
+   "options": [
+    "Có thể thay đổi mà không cần báo trước",
+    "Không bao giờ thay đổi",
+    "Chỉ đổi khi báo trước 30 ngày",
+    "Chỉ đổi khi khách đồng ý"
+   ],
+   "answer": 0,
+   "explanation": "Chính sách ghi mức chiết khấu có thể thay đổi không cần báo trước."
+  },
+  {
+   "id": "Q171",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Ngày đến hạn thanh toán trùng ngày nghỉ, lễ, Tết thì xử lý thế nào?",
+   "options": [
+    "Bị phạt chậm trả",
+    "Phải nộp trước ngày nghỉ",
+    "Chuyển sang đợt sau",
+    "Gia hạn sang ngày làm việc đầu tiên sau ngày nghỉ"
+   ],
+   "answer": 3,
+   "explanation": "Được gia hạn sang ngày làm việc đầu tiên ngay sau đó."
+  },
+  {
+   "id": "Q172",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Nếu ngày ký HĐMB vượt qua một số đợt thanh toán thì xử lý thế nào?",
+   "options": [
+    "Bỏ qua các đợt đã quá",
+    "Gộp vào đợt tiếp theo và gia hạn 15 ngày để thanh toán hết",
+    "Phạt 8%",
+    "Hủy giao dịch"
+   ],
+   "answer": 1,
+   "explanation": "Các đợt bị vượt gộp vào đợt kế tiếp, khách có 15 ngày."
+  },
+  {
+   "id": "Q173",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Phương án TTS 1 của Quỹ CĐT yêu cầu thanh toán gì và chiết khấu bao nhiêu?",
+   "options": [
+    "95% (chưa VAT và KPBT) + 100% VAT; chiết khấu 15%",
+    "70% gồm VAT; chiết khấu 15%",
+    "50% gồm VAT; chiết khấu 15%",
+    "95% gồm VAT; chiết khấu 10%"
+   ],
+   "answer": 0,
+   "explanation": "PA1: 95% chưa VAT và KPBT + 100% VAT, chiết khấu 15%."
+  },
+  {
+   "id": "Q174",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Phương án TTS 2 của Quỹ CĐT yêu cầu thanh toán gì và chiết khấu bao nhiêu?",
+   "options": [
+    "70% gồm VAT; chiết khấu 8%",
+    "50% gồm VAT; chiết khấu 10%",
+    "95% chưa VAT; chiết khấu 10%",
+    "70% gồm VAT; chiết khấu 10%"
+   ],
+   "answer": 3,
+   "explanation": "PA2: 70% gồm VAT, chiết khấu 10%."
+  },
+  {
+   "id": "Q175",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Phương án TTS 3 của Quỹ CĐT yêu cầu thanh toán gì và chiết khấu bao nhiêu?",
+   "options": [
+    "70% gồm VAT; chiết khấu 8%",
+    "50% gồm VAT; chiết khấu 8%",
+    "50% gồm VAT; chiết khấu 10%",
+    "30% gồm VAT; chiết khấu 8%"
+   ],
+   "answer": 1,
+   "explanation": "PA3: 50% gồm VAT, chiết khấu 8%."
+  },
+  {
+   "id": "Q176",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Chiết khấu của các phương án TTS được trừ vào khoản nào, và hạn hoàn tất là khi nào?",
+   "options": [
+    "Tổng giá trị gồm VAT; trong 30 ngày",
+    "Chỉ lần 1; trong 7 ngày",
+    "Tổng giá trị giao dịch (chưa gồm VAT, KPBT); trong 15 ngày kể từ ký HĐMB, không muộn hơn 31/12/2026",
+    "Chỉ phần KPBT; trước 31/12/2027"
+   ],
+   "answer": 2,
+   "explanation": "Chiết khấu trừ vào giá chưa gồm VAT và KPBT; hạn 15 ngày nhưng không quá 31/12/2026."
+  },
+  {
+   "id": "Q177",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Tiến độ TTS 70% của Quỹ CĐT: đợt 2 là bao nhiêu?",
+   "options": [
+    "40% Tổng giá trị giao dịch",
+    "70% Tổng giá trị giao dịch",
+    "60% Tổng giá trị giao dịch (gồm VAT)",
+    "65% Tổng giá trị giao dịch"
+   ],
+   "answer": 2,
+   "explanation": "Đợt 1: 10%, đợt 2: 60% = 70%."
+  },
+  {
+   "id": "Q178",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Tiến độ TTS 50% của Quỹ CĐT: đợt 2 là bao nhiêu?",
+   "options": [
+    "45% Tổng giá trị giao dịch",
+    "60% Tổng giá trị giao dịch",
+    "50% Tổng giá trị giao dịch",
+    "40% Tổng giá trị giao dịch (gồm VAT)"
+   ],
+   "answer": 3,
+   "explanation": "Đợt 1: 10%, đợt 2: 40% = 50%."
+  },
+  {
+   "id": "Q179",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Tiến độ TTS 50% Quỹ CĐT còn các đợt 5% vào những ngày nào?",
+   "options": [
+    "Chỉ 15/11/2027",
+    "15/08, 15/09, 15/10 và 15/11/2027",
+    "15/12/2026 và 15/01/2027",
+    "15/03, 15/04, 15/05 và 15/06/2027"
+   ],
+   "answer": 1,
+   "explanation": "TTS 50% có 4 đợt 5% từ 15/08 đến 15/11/2027."
+  },
+  {
+   "id": "Q180",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Tôi chưa đủ tiền, muốn vay. Mức vay tối đa theo Quỹ CĐT là bao nhiêu?",
+   "options": [
+    "70% Tổng giá trị giao dịch (gồm VAT)",
+    "80% Tổng giá trị giao dịch",
+    "90% Tổng giá trị giao dịch",
+    "50% Tổng giá trị giao dịch"
+   ],
+   "answer": 0,
+   "explanation": "Vay tối đa 70%."
+  },
+  {
+   "id": "Q181",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Chủ đầu tư hỗ trợ lãi suất cho khoản vay đến khi nào?",
+   "options": [
+    "Hết ngày 31/12/2027",
+    "Hết ngày 31/12/2026",
+    "Hết ngày 30/06/2027",
+    "Hết ngày 31/12/2028"
+   ],
+   "answer": 0,
+   "explanation": "HTLS từ ngày giải ngân đến hết 31/12/2027."
+  },
+  {
+   "id": "Q182",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L10",
+   "question": "Ngân hàng hỗ trợ giải ngân cho chính sách ưu đãi tài chính là ngân hàng nào?",
+   "options": [
+    "BIDV",
+    "MB Bank",
+    "Techcombank",
+    "Vietcombank"
+   ],
+   "answer": 1,
+   "explanation": "Ngân hàng hỗ trợ giải ngân: MB Bank."
+  },
+  {
+   "id": "Q183",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Trong thời gian được hỗ trợ lãi suất, nợ gốc được ưu đãi thế nào?",
+   "options": [
+    "Trả gốc đều hằng tháng",
+    "Miễn hoàn toàn nợ gốc",
+    "Giảm 50% nợ gốc",
+    "Ân hạn nợ gốc"
+   ],
+   "answer": 3,
+   "explanation": "Khoản vay được ân hạn nợ gốc trong thời gian HTLS."
+  },
+  {
+   "id": "Q184",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Nếu tôi trả nợ trước hạn trong thời gian HTLS thì phí này ai chịu?",
+   "options": [
+    "Nhà thầu chi trả",
+    "Ngân hàng miễn hoàn toàn",
+    "Chủ đầu tư hỗ trợ 1 lần",
+    "Khách tự chi trả"
+   ],
+   "answer": 2,
+   "explanation": "Trong thời gian HTLS, CĐT hỗ trợ phí trả nợ trước hạn 1 lần."
+  },
+  {
+   "id": "Q185",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Sau khi hết hỗ trợ, khách được đảm bảo mức lãi tối đa bao nhiêu?",
+   "options": [
+    "5%/năm",
+    "8%/năm",
+    "10%/năm",
+    "6,5%/năm"
+   ],
+   "answer": 3,
+   "explanation": "Đảm bảo lãi suất tối đa 6,5%/năm."
+  },
+  {
+   "id": "Q186",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Đảm bảo lãi suất 6,5%/năm kéo dài bao lâu, tính từ khi nào?",
+   "options": [
+    "24 tháng kể từ ngày giải ngân",
+    "36 tháng kể từ ngày ký HĐMB",
+    "12 tháng kể từ ngày đầu tiên sau khi hết thời gian HTLS",
+    "6 tháng kể từ ngày bàn giao"
+   ],
+   "answer": 2,
+   "explanation": "Đảm bảo 12 tháng từ ngày đầu tiên sau HTLS."
+  },
+  {
+   "id": "Q187",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Lãi suất thực tế của ngân hàng cao hơn mức đảm bảo thì xử lý thế nào?",
+   "options": [
+    "Khách trả theo mức đảm bảo, CĐT chi trả phần vượt",
+    "Ngân hàng giảm lãi",
+    "Khách trả toàn bộ lãi thực tế",
+    "Khách trả 50% phần vượt"
+   ],
+   "answer": 0,
+   "explanation": "CĐT chi trả phần vượt trên dư nợ gốc trong hạn còn lại."
+  },
+  {
+   "id": "Q188",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Hỗ trợ đảm bảo lãi suất chấm dứt khi nào?",
+   "options": [
+    "Chỉ khi nhận bàn giao",
+    "Khi khách tất toán khoản vay hoặc hết 12 tháng, tùy thời điểm nào đến trước",
+    "Chỉ khi hết 12 tháng",
+    "Khi khách trả 50% dư nợ"
+   ],
+   "answer": 1,
+   "explanation": "Chấm dứt khi tất toán hoặc hết 12 tháng, thời điểm nào đến trước."
+  },
+  {
+   "id": "Q189",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Khách là doanh nghiệp được hỗ trợ lãi suất thế nào?",
+   "options": [
+    "Không được hỗ trợ",
+    "Cao hơn khách cá nhân",
+    "Được hỗ trợ không giới hạn",
+    "Tối đa bằng mức hỗ trợ cho khách cá nhân, phần vượt tự chi trả"
+   ],
+   "answer": 3,
+   "explanation": "Phần vượt mức hỗ trợ cho cá nhân do doanh nghiệp tự chi trả."
+  },
+  {
+   "id": "Q190",
+   "topic": "CQ",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "Nếu khách chọn chính sách ưu đãi tài chính thì vốn tự có có được tính lãi thanh toán sớm không?",
+   "options": [
+    "Không được tính",
+    "Được tính 10%/năm",
+    "Được tính 6,5%/năm",
+    "Được tính 8%/năm"
+   ],
+   "answer": 0,
+   "explanation": "Chọn ưu đãi tài chính thì vốn tự có không được tính lãi thanh toán sớm."
+  },
+  {
+   "id": "Q191",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Theo tiến độ vay Quỹ CĐT, trước bàn giao khách tự thanh toán những đợt nào?",
+   "options": [
+    "30% khi ký HĐMB",
+    "20% khi ký HĐMB; ngân hàng 80%",
+    "10% khi ký HĐMB và 10% ngày 15/12/2026; ngân hàng giải ngân 70%",
+    "10% và 40%; ngân hàng 50%"
+   ],
+   "answer": 2,
+   "explanation": "Khách trả 10% + 10%, ngân hàng 70%."
+  },
+  {
+   "id": "Q192",
+   "topic": "CQ",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L10",
+   "question": "Theo tiến độ vay Quỹ CĐT, đợt nhận bàn giao khách thanh toán gì?",
+   "options": [
+    "70% giá trị giao dịch",
+    "5% giá trị giao dịch + VAT của 5% + 100% KPBT",
+    "25% giá trị giao dịch + KPBT",
+    "Chỉ 100% KPBT"
+   ],
+   "answer": 1,
+   "explanation": "Đợt nhận bàn giao: 5% + VAT 5% + KPBT."
+  },
+  {
+   "id": "Q193",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L10",
+   "question": "CĐT chỉ hỗ trợ và đảm bảo lãi suất cho những khách hàng nào?",
+   "options": [
+    "Khách đủ điều kiện vay và hoàn thành thủ tục tại ngân hàng do CĐT chỉ định",
+    "Mọi khách có hợp đồng",
+    "Chỉ khách trả sớm",
+    "Chỉ khách mua 1PN"
+   ],
+   "answer": 0,
+   "explanation": "Phải đủ điều kiện vay và hoàn thành thủ tục tại ngân hàng được chỉ định."
+  },
+  {
+   "id": "Q194",
+   "topic": "CQ",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L08",
+   "question": "KPBT trong chính sách bán hàng là viết tắt của cụm từ nào?",
+   "options": [
+    "Kinh phí bàn thanh toán",
+    "Kinh phí bảo trì",
+    "Khoản phí bàn tặng",
+    "Kỳ phí bổ trợ"
+   ],
+   "answer": 1,
+   "explanation": "KPBT là kinh phí bảo trì."
+  },
+  {
+   "id": "Q195",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L11",
+   "question": "Khách hỏi: “Quỹ căn chuyển nhượng thứ cấp là gì?”",
+   "options": [
+    "Danh sách căn thuê dài hạn",
+    "Danh sách căn nhà ở xã hội",
+    "Danh sách căn do nhà đầu tư thứ cấp chuyển nhượng lại cho khách",
+    "Danh sách căn chưa mở bán của chủ đầu tư"
+   ],
+   "answer": 2,
+   "explanation": "Quỹ thứ cấp là các căn do NĐT thứ cấp chuyển nhượng."
+  },
+  {
+   "id": "Q196",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Nhà đầu tư (NĐT) thứ cấp là ai?",
+   "options": [
+    "Ngân hàng cho vay",
+    "Đơn vị tổng thầu",
+    "Chủ đầu tư dự án",
+    "Công ty đã mua nhà ở thuộc dự án"
+   ],
+   "answer": 3,
+   "explanation": "NĐT thứ cấp là công ty đã mua nhà ở thuộc dự án."
+  },
+  {
+   "id": "Q197",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Trong Quỹ thứ cấp, “giá HĐMB” là giá nào?",
+   "options": [
+    "Giá khách phải trả sau cùng",
+    "Giá theo HĐMB giữa chủ đầu tư và NĐT thứ cấp",
+    "Giá đã gồm quà tặng",
+    "Giá chưa gồm VAT"
+   ],
+   "answer": 1,
+   "explanation": "Giá HĐMB là giá giữa CĐT và NĐT thứ cấp."
+  },
+  {
+   "id": "Q198",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Trong Quỹ thứ cấp, “Tổng giá trị giao dịch” là gì?",
+   "options": [
+    "Tổng số tiền khách phải thanh toán, đã gồm VAT và KPBT",
+    "Giá trước thuế",
+    "Giá HĐMB giữa CĐT và NĐT thứ cấp",
+    "Chỉ phần chênh lệch"
+   ],
+   "answer": 0,
+   "explanation": "Là tổng tiền khách phải trả gồm VAT và KPBT."
+  },
+  {
+   "id": "Q199",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "“Phần chênh lệch” trong Quỹ thứ cấp là gì?",
+   "options": [
+    "Phần KPBT",
+    "Phần giảm giữa giá HĐMB và giá niêm yết",
+    "Phần tăng thêm giữa Tổng giá trị giao dịch và giá HĐMB",
+    "Phần VAT"
+   ],
+   "answer": 2,
+   "explanation": "Phần chênh lệch là phần tăng thêm so với giá HĐMB."
+  },
+  {
+   "id": "Q200",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Căn có giá HĐMB 4 tỷ, khách phải trả thêm 1 tỷ cho NĐT thứ cấp. Phần chênh lệch là bao nhiêu?",
+   "options": [
+    "4 tỷ đồng",
+    "3 tỷ đồng",
+    "5 tỷ đồng",
+    "1 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "Phần tăng thêm là 1 tỷ."
+  },
+  {
+   "id": "Q201",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L11",
+   "question": "Mua căn 2PN trong Quỹ thứ cấp, quà tặng là bao nhiêu?",
+   "options": [
+    "700.000.000 đồng",
+    "200.000.000 đồng",
+    "1.000.000.000 đồng",
+    "500.000.000 đồng"
+   ],
+   "answer": 0,
+   "explanation": "Quỹ thứ cấp: 2PN và 2PN sân vườn tặng 700 triệu."
+  },
+  {
+   "id": "Q202",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L11",
+   "question": "Mua căn 1PN trong Quỹ thứ cấp, quà tặng là bao nhiêu?",
+   "options": [
+    "700.000.000 đồng",
+    "500.000.000 đồng",
+    "200.000.000 đồng",
+    "300.000.000 đồng"
+   ],
+   "answer": 1,
+   "explanation": "Quỹ thứ cấp: 1PN tặng 500 triệu."
+  },
+  {
+   "id": "Q203",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Cơ bản",
+   "lesson": "L11",
+   "question": "Mua căn 3PN hoặc 4PN trong Quỹ thứ cấp, quà tặng là bao nhiêu?",
+   "options": [
+    "100.000.000 đồng",
+    "700.000.000 đồng",
+    "200.000.000 đồng",
+    "500.000.000 đồng"
+   ],
+   "answer": 2,
+   "explanation": "Quỹ thứ cấp: 3PN, 4PN tặng 200 triệu."
+  },
+  {
+   "id": "Q204",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Trong Quỹ thứ cấp, quà tặng được trừ vào thời điểm nào?",
+   "options": [
+    "Khi ký TTĐC",
+    "Khi cấp GCN",
+    "Khi nhận bàn giao",
+    "Khi ký VBCN căn hộ"
+   ],
+   "answer": 3,
+   "explanation": "Quà tặng trừ vào khi ký VBCN."
+  },
+  {
+   "id": "Q205",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Quà tặng nào có trong Quỹ thứ cấp nhưng KHÔNG thấy trong chính sách Quỹ CĐT?",
+   "options": [
+    "Hỗ trợ lãi suất",
+    "Tặng phí quản lý 02 năm",
+    "Quà tặng theo loại căn",
+    "Gói hoàn thiện căn hộ tương đương chiết khấu 1%"
+   ],
+   "answer": 3,
+   "explanation": "Quỹ thứ cấp có thêm gói hoàn thiện tương đương chiết khấu 1%."
+  },
+  {
+   "id": "Q206",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L11",
+   "question": "Số tiền đặt trước khi ký Thỏa thuận đặt cọc Quỹ thứ cấp là bao nhiêu?",
+   "options": [
+    "200.000.000 đồng/căn",
+    "100.000.000 đồng/căn",
+    "50.000.000 đồng/căn",
+    "500.000.000 đồng/căn"
+   ],
+   "answer": 1,
+   "explanation": "Đặt trước 100 triệu/căn."
+  },
+  {
+   "id": "Q207",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L11",
+   "question": "Khách phải ký VBCN trong bao nhiêu ngày kể từ ngày ký TTĐC?",
+   "options": [
+    "7 ngày",
+    "10 ngày",
+    "15 ngày",
+    "30 ngày"
+   ],
+   "answer": 2,
+   "explanation": "Quỹ thứ cấp: ký VBCN trong 15 ngày."
+  },
+  {
+   "id": "Q208",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L11",
+   "question": "Khi ký VBCN, khách Quỹ thứ cấp thanh toán gì?",
+   "options": [
+    "5% giá HĐMB (gồm VAT) + 15% phần chênh lệch",
+    "10% Tổng giá trị giao dịch",
+    "10% giá HĐMB",
+    "15% giá HĐMB + 5% phần chênh lệch"
+   ],
+   "answer": 0,
+   "explanation": "Đợt 1: 5% giá HĐMB gồm VAT + 15% phần chênh lệch."
+  },
+  {
+   "id": "Q209",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Tiến độ chuẩn Quỹ thứ cấp gồm bao nhiêu lần thanh toán?",
+   "options": [
+    "8 lần",
+    "10 lần",
+    "14 lần",
+    "12 lần"
+   ],
+   "answer": 2,
+   "explanation": "Tiến độ chuẩn có 14 lần."
+  },
+  {
+   "id": "Q210",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Đợt 15/12/2026 của tiến độ chuẩn Quỹ thứ cấp là bao nhiêu?",
+   "options": [
+    "5% giá HĐMB + 15% phần chênh lệch",
+    "10% giá HĐMB + 10% phần chênh lệch",
+    "15% giá HĐMB + 45% phần chênh lệch",
+    "15% giá HĐMB + 15% phần chênh lệch"
+   ],
+   "answer": 3,
+   "explanation": "Đợt 2: 15% giá HĐMB + 15% chênh lệch."
+  },
+  {
+   "id": "Q211",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Các đợt từ 15/02/2027 đến 15/10/2027 của Quỹ thứ cấp, mỗi đợt thanh toán bao nhiêu?",
+   "options": [
+    "10% giá HĐMB + 5% phần chênh lệch",
+    "5% giá HĐMB + 5% phần chênh lệch",
+    "5% giá HĐMB + 15% phần chênh lệch",
+    "5% giá HĐMB + 25% phần chênh lệch"
+   ],
+   "answer": 1,
+   "explanation": "Mỗi đợt 5% giá HĐMB + 5% chênh lệch."
+  },
+  {
+   "id": "Q212",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Đợt 15/11/2027 của tiến độ chuẩn Quỹ thứ cấp là bao nhiêu?",
+   "options": [
+    "5% giá HĐMB + 25% phần chênh lệch",
+    "25% giá HĐMB + 25% phần chênh lệch",
+    "5% giá HĐMB + 5% phần chênh lệch",
+    "5% giá HĐMB + 15% phần chênh lệch"
+   ],
+   "answer": 0,
+   "explanation": "Đợt 12: 5% giá HĐMB + 25% chênh lệch."
+  },
+  {
+   "id": "Q213",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Phần chênh lệch trong tiến độ chuẩn Quỹ thứ cấp được thanh toán đủ vào đợt nào?",
+   "options": [
+    "Đợt 13 (bàn giao)",
+    "Đợt 12 (15/11/2027)",
+    "Đợt 14 (cấp GCN)",
+    "Đợt 2 (15/12/2026)"
+   ],
+   "answer": 1,
+   "explanation": "Phần chênh lệch hoàn tất ở đợt 12."
+  },
+  {
+   "id": "Q214",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Đợt nhận bàn giao (đợt 13) của tiến độ chuẩn Quỹ thứ cấp gồm khoản nào?",
+   "options": [
+    "25% giá HĐMB + VAT của 5% giá HĐMB + 100% KPBT",
+    "VAT 5% + 50% KPBT",
+    "25% giá HĐMB + 100% phần chênh lệch",
+    "5% giá HĐMB chưa VAT"
+   ],
+   "answer": 0,
+   "explanation": "Đợt 13 theo thông báo bàn giao."
+  },
+  {
+   "id": "Q215",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Đợt cuối (đợt 14) của tiến độ chuẩn Quỹ thứ cấp là bao nhiêu?",
+   "options": [
+    "5% giá HĐMB (gồm VAT)",
+    "25% giá HĐMB",
+    "5% giá HĐMB (chưa gồm VAT)",
+    "10% phần chênh lệch"
+   ],
+   "answer": 2,
+   "explanation": "Đợt 14: 5% giá HĐMB chưa VAT."
+  },
+  {
+   "id": "Q216",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Lãi chiết khấu 8%/năm Quỹ thứ cấp áp dụng cho khoản thanh toán trước hạn nào?",
+   "options": [
+    "Chỉ phần chênh lệch",
+    "Toàn bộ tổng giá trị giao dịch gồm KPBT",
+    "Chỉ 5% cuối",
+    "70% giá HĐMB (gồm VAT) và 100% phần chênh lệch (chưa gồm KPBT)"
+   ],
+   "answer": 3,
+   "explanation": "Áp dụng cho 70% giá HĐMB gồm VAT và 100% phần chênh lệch."
+  },
+  {
+   "id": "Q217",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Lãi thanh toán sớm của Quỹ thứ cấp được giảm trừ vào đợt nào?",
+   "options": [
+    "Đợt thanh toán khi nhận Thông báo bàn giao căn hộ",
+    "Đợt 15/12/2026",
+    "Đợt ký VBCN",
+    "Đợt thanh toán khi cấp GCN"
+   ],
+   "answer": 0,
+   "explanation": "Quỹ thứ cấp trừ lãi vào đợt nhận thông báo bàn giao."
+  },
+  {
+   "id": "Q218",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Phương án TTS 1 của Quỹ thứ cấp yêu cầu thanh toán gì?",
+   "options": [
+    "95% giá HĐMB + 60% chênh lệch; chiết khấu 15%",
+    "50% giá HĐMB + 100% chênh lệch; chiết khấu 15%",
+    "95% giá HĐMB (chưa VAT và KPBT) + 100% VAT + 100% phần chênh lệch; chiết khấu 15%",
+    "70% giá HĐMB gồm VAT + 100% chênh lệch; chiết khấu 15%"
+   ],
+   "answer": 2,
+   "explanation": "PA1 thứ cấp có thêm 100% phần chênh lệch, chiết khấu 15%."
+  },
+  {
+   "id": "Q219",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Phương án TTS 2 của Quỹ thứ cấp yêu cầu thanh toán gì?",
+   "options": [
+    "70% giá HĐMB + 60% chênh lệch; chiết khấu 10%",
+    "70% giá HĐMB (gồm VAT) + 100% phần chênh lệch; chiết khấu 10%",
+    "50% giá HĐMB + 100% chênh lệch; chiết khấu 10%",
+    "95% giá HĐMB; chiết khấu 10%"
+   ],
+   "answer": 1,
+   "explanation": "PA2 thứ cấp: 70% + 100% chênh lệch, chiết khấu 10%."
+  },
+  {
+   "id": "Q220",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Phương án TTS 3 của Quỹ thứ cấp yêu cầu thanh toán gì?",
+   "options": [
+    "50% giá HĐMB + 100% chênh lệch; chiết khấu 8%",
+    "50% giá HĐMB + 30% chênh lệch; chiết khấu 8%",
+    "70% giá HĐMB + 60% chênh lệch; chiết khấu 8%",
+    "50% giá HĐMB (gồm VAT) + 60% phần chênh lệch; chiết khấu 8%"
+   ],
+   "answer": 3,
+   "explanation": "PA3 thứ cấp: 50% + 60% chênh lệch, chiết khấu 8%."
+  },
+  {
+   "id": "Q221",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Hạn hoàn tất thanh toán sớm của Quỹ thứ cấp là gì?",
+   "options": [
+    "15 ngày kể từ ngày ký VBCN, không muộn hơn 31/12/2026",
+    "31/12/2027",
+    "7 ngày kể từ ký VBCN",
+    "30 ngày kể từ ký TTĐC"
+   ],
+   "answer": 0,
+   "explanation": "TTS trong 15 ngày kể từ ký VBCN, không muộn hơn 31/12/2026."
+  },
+  {
+   "id": "Q222",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ TTS 70% Quỹ thứ cấp: đợt 2 là bao nhiêu?",
+   "options": [
+    "70% giá HĐMB + 100% phần chênh lệch",
+    "60% giá HĐMB + 60% phần chênh lệch",
+    "65% giá HĐMB + 85% phần chênh lệch",
+    "45% giá HĐMB + 45% phần chênh lệch"
+   ],
+   "answer": 2,
+   "explanation": "Đợt 2 TTS 70%: 65% + 85% chênh lệch."
+  },
+  {
+   "id": "Q223",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ TTS 50% Quỹ thứ cấp: đợt 2 là bao nhiêu?",
+   "options": [
+    "40% giá HĐMB + 40% phần chênh lệch",
+    "65% giá HĐMB + 85% phần chênh lệch",
+    "50% giá HĐMB + 60% phần chênh lệch",
+    "45% giá HĐMB + 45% phần chênh lệch"
+   ],
+   "answer": 3,
+   "explanation": "Đợt 2 TTS 50%: 45% + 45% chênh lệch."
+  },
+  {
+   "id": "Q224",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ TTS 50% Quỹ thứ cấp: đợt 15/11/2027 là bao nhiêu?",
+   "options": [
+    "5% giá HĐMB + 5% phần chênh lệch",
+    "5% giá HĐMB + 25% phần chênh lệch",
+    "25% giá HĐMB + 25% phần chênh lệch",
+    "5% giá HĐMB + 15% phần chênh lệch"
+   ],
+   "answer": 1,
+   "explanation": "Đợt 6 TTS 50%: 5% + 25% chênh lệch."
+  },
+  {
+   "id": "Q225",
+   "topic": "TC",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Tôi muốn vay mua căn thứ cấp. Mức vay tối đa là bao nhiêu?",
+   "options": [
+    "80% giá HĐMB",
+    "70% giá HĐMB (gồm VAT)",
+    "70% Tổng giá trị giao dịch",
+    "50% giá HĐMB"
+   ],
+   "answer": 1,
+   "explanation": "Vay tối đa 70% giá HĐMB gồm VAT."
+  },
+  {
+   "id": "Q226",
+   "topic": "TC",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Ai hỗ trợ lãi suất cho khoản vay trong Quỹ thứ cấp?",
+   "options": [
+    "Nhà đầu tư thứ cấp",
+    "Ngân hàng MB tự giảm lãi",
+    "Chủ đầu tư",
+    "Tổng thầu"
+   ],
+   "answer": 0,
+   "explanation": "NĐT thứ cấp hỗ trợ lãi suất."
+  },
+  {
+   "id": "Q227",
+   "topic": "TC",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Thời gian NĐT thứ cấp hỗ trợ lãi suất kéo dài đến khi nào?",
+   "options": [
+    "Hết ngày 31/12/2026",
+    "Hết ngày 31/12/2028",
+    "Hết ngày 31/12/2027",
+    "Hết ngày 30/06/2027"
+   ],
+   "answer": 2,
+   "explanation": "Hỗ trợ từ ngày giải ngân đến hết 31/12/2027."
+  },
+  {
+   "id": "Q228",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ vay Quỹ thứ cấp: đợt 15/12/2026 khách thanh toán bao nhiêu?",
+   "options": [
+    "10% giá HĐMB + 45% phần chênh lệch",
+    "5% giá HĐMB + 40% phần chênh lệch",
+    "15% giá HĐMB + 15% phần chênh lệch",
+    "15% giá HĐMB + 45% phần chênh lệch"
+   ],
+   "answer": 3,
+   "explanation": "Đợt 2: 15% giá HĐMB + 45% chênh lệch."
+  },
+  {
+   "id": "Q229",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ vay Quỹ thứ cấp: đợt 15/02/2027 khách thanh toán bao nhiêu?",
+   "options": [
+    "15% giá HĐMB + 45% phần chênh lệch",
+    "5% giá HĐMB + 40% phần chênh lệch",
+    "10% giá HĐMB + 40% phần chênh lệch",
+    "5% giá HĐMB + 5% phần chênh lệch"
+   ],
+   "answer": 1,
+   "explanation": "Đợt 3: 5% giá HĐMB + 40% chênh lệch, ngân hàng giải ngân 70%."
+  },
+  {
+   "id": "Q230",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Tiến độ vay Quỹ thứ cấp: đợt nhận bàn giao khách thanh toán gì?",
+   "options": [
+    "25% giá HĐMB + KPBT",
+    "70% giá HĐMB",
+    "VAT của 5% giá HĐMB + 100% KPBT",
+    "5% giá HĐMB chưa VAT"
+   ],
+   "answer": 2,
+   "explanation": "Đợt 4: VAT của 5% giá HĐMB + 100% KPBT."
+  },
+  {
+   "id": "Q231",
+   "topic": "TC",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Phí trả nợ trước hạn trong thời gian HTLS của Quỹ thứ cấp do ai hỗ trợ?",
+   "options": [
+    "Khách tự chi trả",
+    "Ngân hàng miễn phí",
+    "Chủ đầu tư hỗ trợ",
+    "NĐT thứ cấp hỗ trợ 1 lần"
+   ],
+   "answer": 3,
+   "explanation": "Trong thời gian HTLS, NĐT thứ cấp hỗ trợ 1 lần."
+  },
+  {
+   "id": "Q232",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Với Quỹ thứ cấp, nếu lãi suất thực tế cao hơn mức đảm bảo 6,5%/năm thì ai chi trả phần vượt?",
+   "options": [
+    "NĐT thứ cấp",
+    "Ngân hàng",
+    "Khách hàng",
+    "Chủ đầu tư"
+   ],
+   "answer": 0,
+   "explanation": "NĐT thứ cấp chi trả phần vượt lãi suất đảm bảo."
+  },
+  {
+   "id": "Q233",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Khách hàng doanh nghiệp được hỗ trợ lãi suất Quỹ thứ cấp thế nào?",
+   "options": [
+    "Không được hỗ trợ",
+    "Cao hơn cá nhân",
+    "Được hỗ trợ toàn bộ",
+    "Tối đa bằng mức hỗ trợ cho khách cá nhân"
+   ],
+   "answer": 3,
+   "explanation": "Phần vượt mức hỗ trợ cho cá nhân do doanh nghiệp tự chi trả."
+  },
+  {
+   "id": "Q234",
+   "topic": "TC",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L12",
+   "question": "Nếu khách chọn ưu đãi tài chính Quỹ thứ cấp thì vốn tự có có được tính lãi thanh toán sớm không?",
+   "options": [
+    "Chỉ được tính nếu trả trước 30 ngày",
+    "Chỉ được tính cho phần chênh lệch",
+    "Không được tính",
+    "Được tính"
+   ],
+   "answer": 2,
+   "explanation": "Chọn ưu đãi tài chính thì vốn tự có không tính lãi thanh toán sớm."
+  },
+  {
+   "id": "Q235",
+   "topic": "TC",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Nếu hạn thanh toán thực tế theo thông báo bàn giao vượt qua ngày của các đợt sau thì xử lý thế nào?",
+   "options": [
+    "Chuyển sang đợt cấp GCN",
+    "Cộng dồn tỷ lệ vào đợt thanh toán theo thông báo bàn giao",
+    "Khách bị phạt",
+    "Hủy các đợt sau"
+   ],
+   "answer": 1,
+   "explanation": "Tỷ lệ các đợt sau được cộng dồn vào đợt theo thông báo bàn giao."
+  },
+  {
+   "id": "Q236",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn có tổng giá trị giao dịch 7 tỷ (Quỹ CĐT, tiến độ chuẩn). Số tiền khi ký HĐMB là bao nhiêu?",
+   "options": [
+    "700 triệu đồng",
+    "1,05 tỷ đồng",
+    "140 triệu đồng",
+    "350 triệu đồng"
+   ],
+   "answer": 0,
+   "explanation": "10% × 7 tỷ = 700 triệu."
+  },
+  {
+   "id": "Q237",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn 8 tỷ (Quỹ CĐT, tiến độ chuẩn). Đợt 15/02/2027 phải thanh toán bao nhiêu?",
+   "options": [
+    "240 triệu đồng",
+    "400 triệu đồng",
+    "160 triệu đồng",
+    "800 triệu đồng"
+   ],
+   "answer": 1,
+   "explanation": "5% × 8 tỷ = 400 triệu."
+  },
+  {
+   "id": "Q238",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn 9 tỷ (Quỹ CĐT) chọn TTS 70%. Tổng số tiền thanh toán sớm trong 15 ngày là bao nhiêu?",
+   "options": [
+    "4,5 tỷ đồng",
+    "8,55 tỷ đồng",
+    "6,3 tỷ đồng",
+    "5,4 tỷ đồng"
+   ],
+   "answer": 2,
+   "explanation": "70% × 9 tỷ = 6,3 tỷ."
+  },
+  {
+   "id": "Q239",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn 10 tỷ (Quỹ CĐT) chọn TTS 50%. Tổng số tiền thanh toán sớm là bao nhiêu?",
+   "options": [
+    "5 tỷ đồng",
+    "3 tỷ đồng",
+    "4 tỷ đồng",
+    "7 tỷ đồng"
+   ],
+   "answer": 0,
+   "explanation": "50% × 10 tỷ = 5 tỷ."
+  },
+  {
+   "id": "Q240",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn 6 tỷ (Quỹ CĐT), khách vay ngân hàng 70%. Ngân hàng giải ngân bao nhiêu?",
+   "options": [
+    "4,8 tỷ đồng",
+    "3,6 tỷ đồng",
+    "1,8 tỷ đồng",
+    "4,2 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "70% × 6 tỷ = 4,2 tỷ."
+  },
+  {
+   "id": "Q241",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Căn 6 tỷ (Quỹ CĐT), phương án vay 70%. Khách tự thanh toán trước bàn giao (hai đợt đầu) bao nhiêu?",
+   "options": [
+    "1,2 tỷ đồng",
+    "1,8 tỷ đồng",
+    "2,4 tỷ đồng",
+    "0,6 tỷ đồng"
+   ],
+   "answer": 0,
+   "explanation": "(10% + 10%) × 6 tỷ = 1,2 tỷ."
+  },
+  {
+   "id": "Q242",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Theo tiến độ chuẩn Quỹ CĐT, đến hết đợt 15/11/2027 khách đã thanh toán lũy kế bao nhiêu %?",
+   "options": [
+    "95%",
+    "50%",
+    "70%",
+    "60%"
+   ],
+   "answer": 2,
+   "explanation": "10 + 10 + 10 đợt × 5% = 70%."
+  },
+  {
+   "id": "Q243",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Theo tiến độ chuẩn Quỹ CĐT, sau khi thanh toán đợt nhận bàn giao, lũy kế bao nhiêu % giá trị giao dịch (chưa tính VAT 5% và KPBT)?",
+   "options": [
+    "90%",
+    "100%",
+    "75%",
+    "95%"
+   ],
+   "answer": 3,
+   "explanation": "70% + 25% = 95%."
+  },
+  {
+   "id": "Q244",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Lãi ngân hàng thực tế sau HTLS là 8%/năm. Với chính sách đảm bảo của CĐT, khách trả bao nhiêu?",
+   "options": [
+    "6,5%/năm, ngân hàng chịu phần còn lại",
+    "6,5%/năm, CĐT trả phần 1,5%/năm",
+    "8%/năm",
+    "1,5%/năm"
+   ],
+   "answer": 1,
+   "explanation": "Khách trả 6,5%, CĐT chi trả phần vượt."
+  },
+  {
+   "id": "Q245",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Lãi ngân hàng thực tế là 5,8%/năm trong 12 tháng sau HTLS. Khách trả bao nhiêu?",
+   "options": [
+    "5,8%/năm theo lãi thực tế",
+    "6,5%/năm",
+    "8%/năm",
+    "0,7%/năm"
+   ],
+   "answer": 0,
+   "explanation": "Lãi thực tế thấp hơn mức đảm bảo thì khách trả theo lãi thực tế."
+  },
+  {
+   "id": "Q246",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Khách đóng trước một đợt tiến độ chuẩn 4 ngày so với hạn. Có được hưởng lãi chiết khấu 8%/năm không?",
+   "options": [
+    "Có, tính tròn 30 ngày",
+    "Không, vì phải trả trước ít nhất 07 ngày",
+    "Có, nhưng chỉ 4%/năm",
+    "Có, tính cho 4 ngày"
+   ],
+   "answer": 1,
+   "explanation": "Phải trước hạn ít nhất 07 ngày mới được hưởng."
+  },
+  {
+   "id": "Q247",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Khách đóng trước 400 triệu đồng, sớm 10 ngày (tiến độ chuẩn). Lãi chiết khấu khoảng bao nhiêu (8%/năm, 365 ngày)?",
+   "options": [
+    "Khoảng 3,2 triệu đồng",
+    "Khoảng 87.670 đồng",
+    "Khoảng 876.700 đồng",
+    "Khoảng 8.767.000 đồng"
+   ],
+   "answer": 2,
+   "explanation": "400 triệu × 8% × 10/365 ≈ 876.700 đồng."
+  },
+  {
+   "id": "Q248",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Tiến độ chuẩn Quỹ CĐT: tháng nào KHÔNG có đợt thanh toán ngày 15 trong khoảng 12/2026 đến 11/2027?",
+   "options": [
+    "Tháng 06/2027",
+    "Tháng 03/2027",
+    "Tháng 10/2027",
+    "Tháng 01/2027"
+   ],
+   "answer": 3,
+   "explanation": "Sau 15/12/2026 là 15/02/2027, không có đợt 15/01/2027."
+  },
+  {
+   "id": "Q249",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L09",
+   "question": "Từ 15/02/2027 đến 15/11/2027 theo tiến độ chuẩn Quỹ CĐT có tổng cộng bao nhiêu % được thanh toán?",
+   "options": [
+    "40%",
+    "60%",
+    "50%",
+    "45%"
+   ],
+   "answer": 2,
+   "explanation": "10 đợt × 5% = 50%."
+  },
+  {
+   "id": "Q250",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Chênh lệch quà tặng giữa căn 1PN và căn 4PN là bao nhiêu?",
+   "options": [
+    "300 triệu đồng",
+    "500 triệu đồng",
+    "700 triệu đồng",
+    "200 triệu đồng"
+   ],
+   "answer": 0,
+   "explanation": "500 triệu − 200 triệu = 300 triệu."
+  },
+  {
+   "id": "Q251",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Chênh lệch quà tặng giữa căn 2PN và căn 3PN là bao nhiêu?",
+   "options": [
+    "700 triệu đồng",
+    "500 triệu đồng",
+    "200 triệu đồng",
+    "300 triệu đồng"
+   ],
+   "answer": 1,
+   "explanation": "700 triệu − 200 triệu = 500 triệu."
+  },
+  {
+   "id": "Q252",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Khách mua 3PN Dual-key theo Quỹ CĐT được quà tặng bao nhiêu?",
+   "options": [
+    "500 triệu đồng",
+    "700 triệu đồng",
+    "300 triệu đồng",
+    "200 triệu đồng"
+   ],
+   "answer": 3,
+   "explanation": "3PN Dual-key thuộc nhóm 200 triệu."
+  },
+  {
+   "id": "Q253",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp: HĐMB 4 tỷ, chênh lệch 1 tỷ. Số tiền khi ký VBCN là bao nhiêu?",
+   "options": [
+    "400 triệu đồng",
+    "350 triệu đồng",
+    "200 triệu đồng",
+    "550 triệu đồng"
+   ],
+   "answer": 1,
+   "explanation": "5% × 4 tỷ + 15% × 1 tỷ = 350 triệu."
+  },
+  {
+   "id": "Q254",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp tiến độ chuẩn: HĐMB 4 tỷ, chênh lệch 1 tỷ. Đợt 15/12/2026 là bao nhiêu?",
+   "options": [
+    "750 triệu đồng",
+    "350 triệu đồng",
+    "1,05 tỷ đồng",
+    "600 triệu đồng"
+   ],
+   "answer": 0,
+   "explanation": "15% × 4 tỷ + 15% × 1 tỷ = 750 triệu."
+  },
+  {
+   "id": "Q255",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp TTS 70%: HĐMB 4 tỷ, chênh lệch 1 tỷ. Đợt 2 là bao nhiêu?",
+   "options": [
+    "2,6 tỷ đồng",
+    "3,8 tỷ đồng",
+    "3,45 tỷ đồng",
+    "2,8 tỷ đồng"
+   ],
+   "answer": 2,
+   "explanation": "65% × 4 tỷ + 85% × 1 tỷ = 3,45 tỷ."
+  },
+  {
+   "id": "Q256",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp TTS 70%: HĐMB 4 tỷ, chênh lệch 1 tỷ. Tổng thanh toán sớm là bao nhiêu?",
+   "options": [
+    "4,0 tỷ đồng",
+    "2,8 tỷ đồng",
+    "3,45 tỷ đồng",
+    "3,8 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "70% × 4 tỷ + 100% × 1 tỷ = 3,8 tỷ."
+  },
+  {
+   "id": "Q257",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp TTS 50%: HĐMB 4 tỷ, chênh lệch 1 tỷ. Tổng thanh toán sớm là bao nhiêu?",
+   "options": [
+    "2,25 tỷ đồng",
+    "3,0 tỷ đồng",
+    "2,0 tỷ đồng",
+    "2,6 tỷ đồng"
+   ],
+   "answer": 3,
+   "explanation": "50% × 4 tỷ + 60% × 1 tỷ = 2,6 tỷ."
+  },
+  {
+   "id": "Q258",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp vay 70%: HĐMB 4 tỷ. Ngân hàng giải ngân bao nhiêu?",
+   "options": [
+    "2,0 tỷ đồng",
+    "2,8 tỷ đồng",
+    "1,2 tỷ đồng",
+    "3,2 tỷ đồng"
+   ],
+   "answer": 1,
+   "explanation": "70% × 4 tỷ = 2,8 tỷ."
+  },
+  {
+   "id": "Q259",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp vay 70%: HĐMB 4 tỷ, chênh lệch 1 tỷ. Đợt 15/12/2026 khách thanh toán bao nhiêu?",
+   "options": [
+    "1,05 tỷ đồng",
+    "0,75 tỷ đồng",
+    "0,6 tỷ đồng",
+    "1,45 tỷ đồng"
+   ],
+   "answer": 0,
+   "explanation": "15% × 4 tỷ + 45% × 1 tỷ = 1,05 tỷ."
+  },
+  {
+   "id": "Q260",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Quỹ thứ cấp vay 70%: HĐMB 4 tỷ, chênh lệch 1 tỷ. Tổng tiền khách tự thanh toán trước bàn giao (ba đợt đầu) là bao nhiêu?",
+   "options": [
+    "1,45 tỷ đồng",
+    "1,0 tỷ đồng",
+    "2,0 tỷ đồng",
+    "2,8 tỷ đồng"
+   ],
+   "answer": 2,
+   "explanation": "0,35 + 1,05 + 0,6 = 2,0 tỷ."
+  },
+  {
+   "id": "Q261",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Lãi thanh toán sớm của tiến độ chuẩn được trừ vào đợt nào, khi so sánh Quỹ CĐT và Quỹ thứ cấp?",
+   "options": [
+    "CĐT: đợt bàn giao; thứ cấp: đợt cấp GCN",
+    "Cả hai ở đợt ký hợp đồng",
+    "CĐT: đợt cấp GCN; thứ cấp: đợt nhận thông báo bàn giao",
+    "Cả hai ở đợt cấp GCN"
+   ],
+   "answer": 2,
+   "explanation": "Hai quỹ trừ lãi ở hai đợt khác nhau như trên."
+  },
+  {
+   "id": "Q262",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Khách ký ngày 28/12/2026 và chọn phương án TTS (Quỹ CĐT). Hạn cuối hoàn tất thanh toán sớm là ngày nào?",
+   "options": [
+    "15/02/2027",
+    "31/12/2026",
+    "12/01/2027",
+    "28/01/2027"
+   ],
+   "answer": 1,
+   "explanation": "Hạn là 15 ngày nhưng không muộn hơn 31/12/2026."
+  },
+  {
+   "id": "Q263",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Khách ký ngày 01/12/2026 và chọn phương án TTS (Quỹ CĐT). Hạn cuối hoàn tất thanh toán sớm là ngày nào?",
+   "options": [
+    "15/12/2026",
+    "31/12/2026",
+    "01/01/2027",
+    "16/12/2026"
+   ],
+   "answer": 3,
+   "explanation": "01/12 + 15 ngày = 16/12/2026, sớm hơn 31/12/2026."
+  },
+  {
+   "id": "Q264",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Cơ bản",
+   "lesson": "L14",
+   "question": "Khách mua ở hỏi: “Bao giờ tôi được nhận nhà?” Trả lời đúng là?",
+   "options": [
+    "Dự kiến Quý 4/2027, theo thông báo bàn giao của chủ đầu tư",
+    "Sau khi cấp GCN 2 năm",
+    "Ngay sau khi ký hợp đồng",
+    "Quý 1/2026"
+   ],
+   "answer": 0,
+   "explanation": "Bàn giao dự kiến Quý 4/2027 theo thông báo của CĐT."
+  },
+  {
+   "id": "Q265",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Ngoài tiền mua căn, khi nhận bàn giao tôi phải đóng thêm khoản nào (Quỹ CĐT)?",
+   "options": [
+    "Phí quản lý 2 năm",
+    "Phí môi giới",
+    "VAT của 5% giá trị giao dịch và 100% KPBT",
+    "Thuế thu nhập cá nhân"
+   ],
+   "answer": 2,
+   "explanation": "Đợt bàn giao có VAT của 5% và 100% KPBT."
+  },
+  {
+   "id": "Q266",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Tôi vay 70% (Quỹ CĐT). Vốn tự có tôi phải chuẩn bị trước ngày bàn giao là bao nhiêu?",
+   "options": [
+    "20% (10% khi ký HĐMB và 10% ngày 15/12/2026)",
+    "5%",
+    "50%",
+    "70%"
+   ],
+   "answer": 0,
+   "explanation": "Trước bàn giao khách tự thanh toán 10% + 10%."
+  },
+  {
+   "id": "Q267",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Tôi lo sau khi hết hỗ trợ lãi, lãi suất tăng cao. Chính sách có bảo vệ gì không?",
+   "options": [
+    "Đảm bảo lãi cố định đến khi tất toán",
+    "Có, đảm bảo lãi tối đa 6,5%/năm trong 12 tháng sau HTLS",
+    "Đảm bảo 3%/năm trong 5 năm",
+    "Không có bảo vệ nào"
+   ],
+   "answer": 1,
+   "explanation": "Khách được đảm bảo lãi tối đa 6,5%/năm trong 12 tháng."
+  },
+  {
+   "id": "Q268",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Tôi chưa đủ điều kiện vay tại ngân hàng chỉ định. Có được hưởng hỗ trợ lãi suất không?",
+   "options": [
+    "Có, vì đã ký HĐMB",
+    "Có, nhưng chỉ nửa mức",
+    "Có, nếu trả sớm",
+    "Không, chỉ hỗ trợ khách đủ điều kiện vay và hoàn thành thủ tục tại ngân hàng chỉ định"
+   ],
+   "answer": 3,
+   "explanation": "Chỉ khách đủ điều kiện vay mới được hỗ trợ."
+  },
+  {
+   "id": "Q269",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách hỏi: “Tủ quần áo có ở tất cả các phòng ngủ không?” Trả lời đúng là?",
+   "options": [
+    "Không có tủ quần áo nào",
+    "Có ở tất cả phòng ngủ",
+    "Căn hoàn thiện bàn giao tủ quần áo ở phòng ngủ chính",
+    "Chỉ có ở phòng khách"
+   ],
+   "answer": 2,
+   "explanation": "Danh mục bàn giao tủ quần áo ở phòng ngủ chính."
+  },
+  {
+   "id": "Q270",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách mua ở muốn quy trình ký kết đơn giản, trực tiếp với chủ đầu tư. Nên tư vấn quỹ nào?",
+   "options": [
+    "Cả hai khác hẳn nhau",
+    "Quỹ bán trực tiếp CĐT",
+    "Quỹ thứ cấp",
+    "Không quỹ nào"
+   ],
+   "answer": 1,
+   "explanation": "Quỹ CĐT ký HĐMB trực tiếp với CĐT."
+  },
+  {
+   "id": "Q271",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Gia đình 2 người lớn và 1 bé, chưa chọn Lavish hay Seren. Cách tư vấn nào đúng?",
+   "options": [
+    "Chỉ giới thiệu căn lớn nhất",
+    "Từ chối tư vấn",
+    "Khuyên mua căn rẻ nhất",
+    "Hỏi thêm nhu cầu, ngân sách rồi so sánh 2PN Lavish (78,6 m²) và 2PN Seren (76,3 m²)"
+   ],
+   "answer": 3,
+   "explanation": "Cần hỏi nhu cầu rồi so sánh thông số cụ thể."
+  },
+  {
+   "id": "Q272",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách hỏi: “Sau khi nhận nhà tôi còn phải đóng thêm gì?” Trả lời đúng (Quỹ CĐT)?",
+   "options": [
+    "Đợt cuối 5% giá trị giao dịch (chưa gồm VAT) khi cấp GCN hoặc tự làm thủ tục",
+    "Thêm 25% giá trị giao dịch",
+    "Không còn khoản nào",
+    "Thêm 100% KPBT"
+   ],
+   "answer": 0,
+   "explanation": "Còn đợt 14: 5% chưa VAT theo GCN."
+  },
+  {
+   "id": "Q273",
+   "topic": "TV",
+   "persona": "O",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách hỏi KPBT được nộp vào thời điểm nào theo tiến độ chuẩn Quỹ CĐT?",
+   "options": [
+    "Đợt nhận bàn giao (100% KPBT)",
+    "Khi ký HĐMB",
+    "Ngày 15/12/2026",
+    "Khi cấp GCN"
+   ],
+   "answer": 0,
+   "explanation": "100% KPBT nộp ở đợt thanh toán theo thông báo bàn giao."
+  },
+  {
+   "id": "Q274",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách đầu tư hỏi vốn ban đầu nếu vay 70% theo Quỹ CĐT (chưa tính VAT và KPBT khi bàn giao)?",
+   "options": [
+    "Khoảng 70% ngay khi ký",
+    "Khoảng 20% trước bàn giao",
+    "Khoảng 5% trước bàn giao",
+    "Khoảng 50% ngay khi ký"
+   ],
+   "answer": 1,
+   "explanation": "Khách đóng 10% + 10% trước bàn giao, ngân hàng 70%."
+  },
+  {
+   "id": "Q275",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Điểm mạnh về dòng tiền khi vay là gì?",
+   "options": [
+    "Lãi cố định 0% suốt thời gian vay",
+    "Miễn hoàn toàn nợ gốc và lãi",
+    "Ân hạn nợ gốc và được hỗ trợ lãi đến hết 31/12/2027",
+    "Không phải trả nợ"
+   ],
+   "answer": 2,
+   "explanation": "Ân hạn gốc và HTLS đến 31/12/2027."
+  },
+  {
+   "id": "Q276",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách đầu tư hỏi căn thứ cấp khác căn CĐT điểm gì lớn nhất?",
+   "options": [
+    "Không có quà tặng",
+    "Không được vay ngân hàng",
+    "Không có phương án thanh toán sớm",
+    "Có phần chênh lệch cần thanh toán thêm và quà gói hoàn thiện 1%"
+   ],
+   "answer": 3,
+   "explanation": "Thứ cấp có thêm phần chênh lệch và gói hoàn thiện 1%."
+  },
+  {
+   "id": "Q277",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách có đủ vốn, muốn mức chiết khấu cao nhất trong thanh toán sớm. Phương án nào?",
+   "options": [
+    "Phương án 3: chiết khấu 8%",
+    "Phương án 2: chiết khấu 10%",
+    "Phương án 1: 95% (chưa VAT và KPBT) + 100% VAT, chiết khấu 15%",
+    "Tiến độ chuẩn: chiết khấu 8%/năm"
+   ],
+   "answer": 2,
+   "explanation": "PA1 chiết khấu cao nhất 15%."
+  },
+  {
+   "id": "Q278",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L15",
+   "question": "Khách đầu tư hỏi: “Chắc chắn bán lại lời bao nhiêu, cho thuê được bao nhiêu?” Cách trả lời đúng là?",
+   "options": [
+    "Nói chắc chắn giá sẽ tăng gấp đôi",
+    "Cam kết lãi tối thiểu 20%/năm",
+    "Cam kết giá thuê cố định",
+    "Không cam kết lợi nhuận hay giá thuê; chỉ cung cấp thông tin theo tài liệu"
+   ],
+   "answer": 3,
+   "explanation": "Không cam kết lợi nhuận; trích dẫn thông tin theo tài liệu."
+  },
+  {
+   "id": "Q279",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Loại căn nào được quà tặng cao nhất theo chính sách?",
+   "options": [
+    "3PN (200 triệu)",
+    "2PN và 2PN sân vườn (700 triệu)",
+    "1PN (500 triệu)",
+    "4PN (200 triệu)"
+   ],
+   "answer": 1,
+   "explanation": "2PN và 2PN sân vườn cao nhất: 700 triệu."
+  },
+  {
+   "id": "Q280",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách chọn vay thì có được hưởng lãi chiết khấu thanh toán sớm trên vốn tự có không?",
+   "options": [
+    "Không, vốn tự có không được tính lãi thanh toán sớm",
+    "Có, 6,5%/năm",
+    "Có, nếu trả trước 30 ngày",
+    "Có, 8%/năm"
+   ],
+   "answer": 0,
+   "explanation": "Khi chọn ưu đãi tài chính, vốn tự có không tính lãi sớm."
+  },
+  {
+   "id": "Q281",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L15",
+   "question": "Rủi ro nào cần nói rõ khi tư vấn khách đầu tư dùng đòn bẩy vay?",
+   "options": [
+    "Khách luôn được miễn lãi vĩnh viễn",
+    "Sau thời gian HTLS khách tự chịu lãi (có mức đảm bảo tối đa trong 12 tháng)",
+    "Lãi suất luôn cố định 5%",
+    "Chủ đầu tư trả toàn bộ nợ gốc"
+   ],
+   "answer": 1,
+   "explanation": "Sau HTLS khách tự chịu lãi vay."
+  },
+  {
+   "id": "Q282",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách đầu tư hỏi hạn chót để hưởng chiết khấu thanh toán sớm TTS của chính sách này?",
+   "options": [
+    "Không muộn hơn ngày 31/12/2026",
+    "31/12/2027",
+    "Khi nhận bàn giao",
+    "15/11/2027"
+   ],
+   "answer": 0,
+   "explanation": "TTS hoàn tất không muộn hơn 31/12/2026."
+  },
+  {
+   "id": "Q283",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L15",
+   "question": "Khách đầu tư phân vân giữa TTS và vay 70%. Cách tư vấn nào đúng?",
+   "options": [
+    "Cam kết phương án nào lời hơn",
+    "Luôn khuyên TTS",
+    "Phân tích vốn: TTS cần vốn lớn trong 15 ngày để được chiết khấu; vay cần vốn tự có trước bàn giao thấp hơn và được HTLS",
+    "Luôn khuyên vay"
+   ],
+   "answer": 2,
+   "explanation": "Hai phương án phù hợp nhu cầu vốn khác nhau, cần phân tích với khách."
+  },
+  {
+   "id": "Q284",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách chọn TTS 70% Quỹ CĐT. Sau đợt thanh toán sớm, khoản kế tiếp là gì?",
+   "options": [
+    "Còn 4 đợt 5% hằng tháng",
+    "Thanh toán 70% còn lại",
+    "Không còn khoản nào",
+    "Đợt nhận bàn giao: 25% + VAT của 5% + 100% KPBT"
+   ],
+   "answer": 3,
+   "explanation": "TTS 70% còn đợt bàn giao và đợt 5% khi cấp GCN."
+  },
+  {
+   "id": "Q285",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L15",
+   "question": "TTS 70% và TTS 50% (Quỹ CĐT) khác nhau chủ yếu ở điểm nào?",
+   "options": [
+    "TTS 50% không có đợt bàn giao",
+    "TTS 70% có đợt 15/08/2027",
+    "Hai phương án giống hệt nhau",
+    "TTS 50% còn thêm 4 đợt 5% từ 15/08 đến 15/11/2027"
+   ],
+   "answer": 3,
+   "explanation": "TTS 50% có thêm bốn đợt 5% trước bàn giao."
+  },
+  {
+   "id": "Q286",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách đầu tư hỏi: “Vì sao Quỹ thứ cấp ký VBCN thay vì HĐMB?”",
+   "options": [
+    "Vì CĐT không bán",
+    "Vì căn được chuyển nhượng lại từ NĐT thứ cấp",
+    "Vì chưa có pháp lý",
+    "Vì là căn thuê"
+   ],
+   "answer": 1,
+   "explanation": "VBCN là văn bản chuyển nhượng từ NĐT thứ cấp."
+  },
+  {
+   "id": "Q287",
+   "topic": "TV",
+   "persona": "D",
+   "level": "Nâng cao",
+   "lesson": "L13",
+   "question": "Quỹ thứ cấp TTS 70%: phần chênh lệch khách phải thanh toán trong đợt sớm là bao nhiêu?",
+   "options": [
+    "100% phần chênh lệch",
+    "50% phần chênh lệch",
+    "60% phần chênh lệch",
+    "85% phần chênh lệch"
+   ],
+   "answer": 0,
+   "explanation": "PA2 thứ cấp: 70% HĐMB + 100% phần chênh lệch."
+  },
+  {
+   "id": "Q288",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L15",
+   "question": "Khách nói: “Giá cao quá.” Cách xử lý nào phù hợp?",
+   "options": [
+    "Từ chối tiếp tục tư vấn",
+    "Hứa giảm giá thêm ngoài chính sách",
+    "Làm rõ giá sau quà tặng, chiết khấu, ưu đãi tài chính, tiện ích, hạ tầng; không cam kết lợi nhuận",
+    "Nói giá sắp tăng gấp đôi"
+   ],
+   "answer": 2,
+   "explanation": "Trình bày giá trị theo chính sách, không hứa ngoài chính sách."
+  },
+  {
+   "id": "Q289",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách lo bàn giao chậm. Trả lời nào đúng?",
+   "options": [
+    "Từ chối trả lời",
+    "Dự kiến Quý 4/2027 theo thông báo bàn giao; thông tin chính thức theo hợp đồng",
+    "Cam kết bàn giao đúng ngày bất kỳ",
+    "Nói chắc chắn bàn giao sớm hơn kế hoạch"
+   ],
+   "answer": 1,
+   "explanation": "Nêu mốc dự kiến và dẫn chiếu hợp đồng."
+  },
+  {
+   "id": "Q290",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L14",
+   "question": "Khách hỏi: “Thương hiệu thiết bị có chắc là đúng hãng ghi trong danh mục?” Trả lời đúng là?",
+   "options": [
+    "Có thể thay bằng bất kỳ hãng nào",
+    "Tuyệt đối không thay đổi",
+    "Danh mục có thể điều chỉnh với cam kết tương đương; chốt theo hợp đồng",
+    "Không có danh mục thương hiệu"
+   ],
+   "answer": 2,
+   "explanation": "Thương hiệu có thể điều chỉnh tương đương, chốt theo HĐMB."
+  },
+  {
+   "id": "Q291",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Khách hỏi: “Vì sao Quỹ thứ cấp có thêm phần chênh lệch?”",
+   "options": [
+    "Vì NĐT thứ cấp đã mua căn trước, phần chênh lệch là phần tăng thêm so với giá HĐMB",
+    "Vì thuế phát sinh",
+    "Vì chủ đầu tư thu phí môi giới",
+    "Vì ngân hàng tính phí"
+   ],
+   "answer": 0,
+   "explanation": "Phần chênh lệch là phần tăng thêm so với giá HĐMB."
+  },
+  {
+   "id": "Q292",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L09",
+   "question": "Khách hỏi: “Mức chiết khấu 8%/năm có đảm bảo mãi không?”",
+   "options": [
+    "Chỉ đổi khi khách đồng ý",
+    "Có, đảm bảo đến khi bàn giao",
+    "Có, đảm bảo suốt 5 năm",
+    "Không, mức chiết khấu có thể thay đổi không cần báo trước"
+   ],
+   "answer": 3,
+   "explanation": "Chính sách ghi rõ có thể thay đổi không cần báo trước."
+  },
+  {
+   "id": "Q293",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L15",
+   "question": "Hành vi nào KHÔNG nên làm khi tư vấn?",
+   "options": [
+    "Nêu rõ rủi ro sau thời gian hỗ trợ lãi",
+    "Dẫn số liệu hạ tầng theo tài liệu",
+    "Nhắc thông số chính thức theo hợp đồng",
+    "Cam kết chắc chắn lợi nhuận, giá thuê hoặc thời điểm tăng giá"
+   ],
+   "answer": 3,
+   "explanation": "Không cam kết lợi nhuận là nguyên tắc tư vấn."
+  },
+  {
+   "id": "Q294",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L16",
+   "question": "Khách ký HĐMB ngày 20/01/2027 (Quỹ CĐT, tiến độ chuẩn), đợt 15/12/2026 đã qua. Xử lý thế nào?",
+   "options": [
+    "Gộp vào đợt tiếp theo và khách có 15 ngày để thanh toán hết phần phát sinh",
+    "Hủy hợp đồng",
+    "Bỏ đợt đó",
+    "Phạt 8% trên đợt đã qua"
+   ],
+   "answer": 0,
+   "explanation": "Đợt bị vượt gộp vào đợt kế tiếp, khách có 15 ngày."
+  },
+  {
+   "id": "Q295",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "So sánh văn bản ký và thời hạn giữa hai quỹ?",
+   "options": [
+    "Cả hai ký VBCN trong 15 ngày",
+    "CĐT: VBCN trong 15 ngày; thứ cấp: HĐMB trong 10 ngày",
+    "CĐT: ký HĐMB trong 10 ngày; thứ cấp: ký VBCN trong 15 ngày",
+    "Cả hai ký HĐMB trong 10 ngày"
+   ],
+   "answer": 2,
+   "explanation": "CĐT ký HĐMB (10 ngày); thứ cấp ký VBCN (15 ngày)."
+  },
+  {
+   "id": "Q296",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Cơ bản",
+   "lesson": "L13",
+   "question": "Quỹ nào có “phần chênh lệch”?",
+   "options": [
+    "Cả hai",
+    "Quỹ thứ cấp",
+    "Không quỹ nào",
+    "Quỹ CĐT"
+   ],
+   "answer": 1,
+   "explanation": "Chỉ Quỹ thứ cấp có phần chênh lệch."
+  },
+  {
+   "id": "Q297",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L13",
+   "question": "Ai là bên hỗ trợ lãi suất trong từng quỹ?",
+   "options": [
+    "NĐT thứ cấp ở cả hai quỹ",
+    "CĐT hỗ trợ ở Quỹ CĐT; NĐT thứ cấp hỗ trợ ở Quỹ thứ cấp",
+    "Ngân hàng ở cả hai quỹ",
+    "CĐT ở cả hai quỹ"
+   ],
+   "answer": 1,
+   "explanation": "Bên bán hỗ trợ lãi: CĐT hoặc NĐT thứ cấp tùy quỹ."
+  },
+  {
+   "id": "Q298",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Trung bình",
+   "lesson": "L08",
+   "question": "Khi giải thích quà tặng, cần nêu rõ điều gì?",
+   "options": [
+    "Quà tặng là nội thất",
+    "Quà tặng là tiền mặt sau bàn giao",
+    "Quà tặng trả bằng phiếu mua hàng",
+    "Quà tặng được trừ vào giá trị giao dịch chưa gồm VAT và KPBT khi ký hợp đồng"
+   ],
+   "answer": 3,
+   "explanation": "Quà tặng trừ vào giá chưa gồm VAT và KPBT."
+  },
+  {
+   "id": "Q299",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Lãi thanh toán sớm 8%/năm của Quỹ thứ cấp áp dụng cho phần nào?",
+   "options": [
+    "70% giá HĐMB (gồm VAT) và 100% phần chênh lệch, chưa gồm KPBT",
+    "Chỉ giá HĐMB",
+    "Cả KPBT",
+    "Chỉ 5% cuối"
+   ],
+   "answer": 0,
+   "explanation": "Lãi áp dụng cho 70% giá HĐMB và 100% phần chênh lệch, không gồm KPBT."
+  },
+  {
+   "id": "Q300",
+   "topic": "TV",
+   "persona": "C",
+   "level": "Nâng cao",
+   "lesson": "L12",
+   "question": "Hạn thanh toán theo thông báo bàn giao vượt ngày các đợt sau (Quỹ thứ cấp). Điều gì xảy ra?",
+   "options": [
+    "Khách bị phạt",
+    "Các đợt sau bị hủy",
+    "Tỷ lệ các đợt sau cộng dồn vào đợt theo thông báo bàn giao",
+    "Chuyển sang đợt GCN"
+   ],
+   "answer": 2,
+   "explanation": "Tỷ lệ được cộng dồn vào đợt theo thông báo bàn giao."
+  }
+ ]
+}
