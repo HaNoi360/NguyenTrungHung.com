@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;line-height:1.25}h1{font-size:1.5rem;font-weight:700}h2{font-s
 .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.1rem}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px)}
 .foot>div{max-width:720px;margin:0 auto;display:flex;gap:10px}.foot .btn{flex:1}
-nav.tabs{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}nav.tabs button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:500;color:var(--mute);min-height:52px}
+nav.tabs{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0}nav.tabs button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:500;color:var(--mute);min-height:52px}
 nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav.tabs button.on{color:var(--pri);font-weight:700}
 .ring{position:relative;width:104px;height:104px;flex:none}.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
 .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.nav button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
@@ -62,6 +62,12 @@ nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-
 .big{font-size:2.4rem;font-weight:700;line-height:1}.pass{color:var(--ok)}.fail{color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600;color:var(--mute);font-size:.8rem}
 .rv{padding:14px 0;border-bottom:1px solid var(--line)}.rv .t{font-weight:600;margin:6px 0}
+.lesson h1{margin-bottom:6px}.sec{margin:28px 0 10px;padding-top:6px;font-size:1.2rem;color:var(--pri)}
+.pp{margin:10px 0;line-height:1.75}.ls{margin:10px 0;padding-left:22px}.ls li{margin:8px 0;line-height:1.7}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tw table{min-width:100%;font-size:.92rem}.tw th{background:var(--pri2);color:var(--pri);padding:10px;white-space:nowrap}
+.tw td{padding:10px;vertical-align:top;line-height:1.55}.tw tr:last-child td{border-bottom:0}.tw td:first-child{font-weight:600}
+.lesson .exp{margin:14px 0;line-height:1.65}.grid2>.item+.item{margin-top:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -74,11 +80,11 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:8px 4px;
 <script>
 "use strict";
 const KEY="gsm_learn_v1",PASS=80,MAXBOX=2;
-const S={bank:null,map:{},prog:{},hist:[],marks:{},view:"home",sess:null,err:""};
+const S={bank:null,map:{},prog:{},hist:[],marks:{},read:{},lesson:null,view:"home",sess:null,err:""};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const L="ABCD",ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',learn:'<path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 21V5M9 7h6"/>',exam:'<path d="M9 3h6l1 2h3v16H5V5h3zM9 12l2 2 4-4"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
-function save(){try{localStorage.setItem(KEY,JSON.stringify({bank:S.bank,prog:S.prog,hist:S.hist,marks:S.marks}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.bank){S.prog=d.prog||{};S.hist=d.hist||[];S.marks=d.marks||{};setBank(d.bank)}}catch(e){}}
+const L="ABCD",ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',learn:'<path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 21V5M9 7h6"/>',exam:'<path d="M9 3h6l1 2h3v16H5V5h3zM9 12l2 2 4-4"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',prac:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({bank:S.bank,prog:S.prog,hist:S.hist,marks:S.marks,read:S.read}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){S.read=d.read||{};if(d.bank){S.prog=d.prog||{};S.hist=d.hist||[];S.marks=d.marks||{};setBank(d.bank)}}}catch(e){}}
 function setBank(b){S.bank=b;S.map={};b.questions.forEach(q=>S.map[q.id]=q)}
 function validate(j){if(!j||!Array.isArray(j.questions)||!j.questions.length)throw Error("Không tìm thấy danh sách câu hỏi (questions).");
  j.questions.forEach((q,i)=>{if(!q.id||!q.question||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)throw Error("Câu hỏi thứ "+(i+1)+" không đúng định dạng.")});
@@ -102,17 +108,312 @@ const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":
 /* ---------- views ---------- */
 function vWelcome(){return `<div class="mt2"><h1>Greenera Southmark</h1><p class="mute">Chương trình học &amp; thi dành cho tư vấn viên. Chạy hoàn toàn offline trên trình duyệt.</p></div>
 <div class="drop mt2" id="drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-<h2 class="mt">Mở tệp câu hỏi (.json)</h2><p class="mute">Chọn tệp <b>greenera_southmark_cau_hoi.json</b> hoặc kéo thả vào đây.</p><button class="btn p mt" data-a="open">Chọn tệp</button></div>${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`}
+<h2 class="mt">Mở tệp câu hỏi (.json)</h2><p class="mute">Chọn tệp <b>greenera_southmark_cau_hoi.json</b> hoặc kéo thả vào đây.</p><button class="btn p mt" data-a="open">Chọn tệp</button></div><button class="btn w mt" data-a="tab" data-v="learn">Đọc bài học trước (không cần tệp)</button>${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`}
 function vHome(){if(!S.bank)return vWelcome();const ids=all(),m=mastered(ids),p=Math.round(m/ids.length*100),w=wrongIds().length;
  return `<div class="row"><div><p class="mute" style="margin:0">Xin chào 👋</p><h1>${esc(S.bank.meta&&S.bank.meta.title||"Bộ câu hỏi")}</h1></div></div>
 <div class="card hero mt"><div class="row">${ring(p)}<div style="position:relative;z-index:1"><h2>Đã thuộc ${m}/${ids.length} câu</h2><p class="mute" style="margin:4px 0 0">Trả lời đúng liên tiếp 2 lần để tính là “đã thuộc”.</p></div></div>
-<div class="grid2 mt" style="position:relative;z-index:1"><button class="btn p" data-a="learnAll">Học tiếp</button><button class="btn g" data-a="quick">Thi nhanh</button></div></div>
+<div class="grid2 mt" style="position:relative;z-index:1"><button class="btn p" data-a="readNext">Đọc bài học</button><button class="btn g" data-a="quick">Thi nhanh</button></div></div>
 <h2 class="mt2">Ôn tập thông minh</h2><div class="grid2 mt"><button class="item" data-a="learnWrong" ${w?"":"disabled"}><span class="big" style="font-size:1.6rem">${w}</span><div class="mute">Câu cần ôn lại</div></button><button class="item" data-a="learnMarks"><span class="big" style="font-size:1.6rem">${markIds().length}</span><div class="mute">Câu đã đánh dấu ★</div></button></div>
-<h2 class="mt2">Chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id),mm=mastered(x);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${mm}/${x.length}</span></div><div class="bar mt" style="margin-top:10px"><i style="width:${x.length?mm/x.length*100:0}%"></i></div></button>`}).join("")}</div>`}
-function vLearnHub(){if(!S.bank)return vWelcome();const n=newIds().length;
- return `<h1>Học</h1><p class="mute">Mỗi lượt gồm 10 câu, ưu tiên câu chưa học và câu hay sai. Có giải thích sau mỗi câu.</p>
+<h2 class="mt2">Luyện theo chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id),mm=mastered(x);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${mm}/${x.length}</span></div><div class="bar mt" style="margin-top:10px"><i style="width:${x.length?mm/x.length*100:0}%"></i></div></button>`}).join("")}</div>`}
+function vPractice(){if(!S.bank)return vWelcome();const n=newIds().length;
+ return `<h1>Luyện tập</h1><p class="mute">Trắc nghiệm sau khi đã đọc bài. Mỗi lượt 10 câu, ưu tiên câu chưa học và câu hay sai, có giải thích.</p>
 <div class="mt">${[["learnAll","Học tổng hợp","Trộn tất cả chủ đề",""],["learnNew","Câu chưa học","Còn "+n+" câu",n?"":"disabled"],["learnWrong","Ôn câu sai",wrongIds().length+" câu",wrongIds().length?"":"disabled"],["learnMarks","Câu đã đánh dấu ★",markIds().length+" câu",markIds().length?"":"disabled"]].map(a=>`<button class="item" data-a="${a[0]}" ${a[3]}><h3>${a[1]}</h3><div class="mute">${a[2]}</div></button>`).join("")}</div>
 <h2 class="mt2">Theo chủ đề</h2><div class="mt">${S.bank.topics.map(t=>{const x=byTopic(t.id);return `<button class="item" data-a="learnTopic" data-t="${esc(t.id)}"><div class="row"><h3 class="sp">${esc(t.name)}</h3><span class="mute">${x.length} câu</span></div></button>`}).join("")}</div>`}
+const LESSONS=[
+{id:"tq",t:"TQ",n:"Tổng quan dự án",d:"Địa chỉ, quy mô, các bên tham gia, tiêu chuẩn xanh EDGE.",m:4,x:`
+## Thông tin nhanh
+| Hạng mục | Nội dung |
+| Địa chỉ | **486 Ngọc Hồi, Thanh Trì, Hà Nội** (giáp đường Ngọc Hồi và đường 70 – Phan Trọng Tuệ) |
+| Diện tích | **24.282 m²**; mật độ xây dựng **33,1%** |
+| Quy mô | **830 căn**, **3 tòa**, cao **25–30 tầng** |
+| Pháp lý | Sở hữu lâu dài |
+| Sản phẩm | Căn hộ cao cấp, căn hộ sân vườn, Duplex, Shophouse (không có biệt thự đơn lập) |
+| Định vị | Dự án cao cấp đầu tiên định hình phong cách sống hạng sang phía Nam Hà Nội |
+| Slogan | Sống giá trị từng khoảnh khắc – Embrace the moment |
+## Ba tòa và ký hiệu
+- **SM1 = Ivy**, **SM2 = Lavish**, **SM3 = Seren** (đánh số theo thứ tự Ivy – Lavish – Seren).
+- Chính sách bán hàng Quỹ hiện hành chỉ áp dụng cho Lavish và Seren.
+## Các bên tham gia
+| Vai trò | Đơn vị |
+| Chủ đầu tư | CTCP Tổng Bách Hóa (TBH) |
+| Đơn vị phát triển | Tân Hoàng Minh Group |
+| Tư vấn chiến lược & phân phối | Ramond Holdings |
+| Tư vấn thiết kế cảnh quan | Stellar Corp |
+| Tổng thầu xây dựng | Delta Group |
+| Thiết kế kết cấu | CT TNHH CCU |
+## Tiêu chuẩn xanh – thông điệp “Xanh từ lõi”
+Dự án đạt **EDGE cấp độ 1** do **IFC** (Tổ chức Tài chính Quốc tế) cấp, đồng hành định hướng **Net Zero** của Việt Nam.
+| Tiêu chí EDGE | Mức đạt |
+| Tiết kiệm năng lượng | **23,17%** |
+| Giảm tiêu thụ nước | **30,89%** |
+| Tối ưu vật liệu | **22%** |
+Bốn nhóm vật liệu xanh được nhấn mạnh: **MDF, gạch không nung, kính hộp Low-E, sơn tường nội ngoại thất**.
+> Cách nhớ EDGE: Năng lượng 23 – Nước 31 – Vật liệu 22 (làm tròn).
+`},
+{id:"vt",t:"VT",n:"Vị trí & hạ tầng phía Nam",d:"Tứ trụ hạ tầng, Ga Ngọc Hồi, mô hình TOD và định hướng 4 phía Hà Nội.",m:5,x:`
+## Tứ trụ hạ tầng bứt phá phía Nam
+| Trụ | Số liệu cần nhớ |
+| **Quốc lộ 1A** | Mở rộng tối đa **90 m**, **16 làn xe** |
+| **Ga Ngọc Hồi** | **251 ha** (≈ **14 lần** SVĐ Mỹ Đình); vốn **19.000 tỷ** (≈ **3,8 lần** Ga T2 Nội Bài); ga lớn nhất miền Bắc |
+| **Cầu Ngọc Hồi** | Tổng đầu tư **12.000 tỷ** |
+| **Đường 70 kéo dài** | Đầu tư **2.500 tỷ**; nối phía Nam với trung tâm |
+- Ga Ngọc Hồi được nhắc như đối trọng hạ tầng với **Ga Thủ Thiêm** (phía Nam của cả nước).
+- Tài liệu nêu **9 điểm nhấn hạ tầng** phía Nam; tứ trụ nằm trong đó. Cảng Lạch Huyện (Hải Phòng) **không** thuộc nhóm này.
+- Thành phố Olympic: quy mô **16.000 ha**.
+## TOD – mô hình quanh Ga Ngọc Hồi
+**TOD** là phát triển đô thị theo định hướng giao thông công cộng. Greenera Southmark được đặt trong bối cảnh TOD quanh Ga Ngọc Hồi. Tài liệu nêu bất động sản quanh khu TOD tại Hàn Quốc tăng giá trị khoảng **30–50%**.
+## Bối cảnh vĩ mô
+- Mục tiêu tăng trưởng kinh tế: **10%**.
+- Mục tiêu tăng trưởng tín dụng 2026: **15%**.
+## Định hướng 4 phía Hà Nội
+| Phía | Thế mạnh |
+| **Nam** | Động mạch chủ kinh tế; dân số dự kiến khoảng **4 triệu người** vào 2035 |
+| Bắc | Ngoại giao và logistic |
+| Tây | Khoa học và giáo dục |
+| Đông | Sinh thái và giải trí |
+> Cách nhớ: Bắc – ngoại giao; Tây – giáo dục; Đông – sinh thái; Nam – kinh tế.
+`},
+{id:"ti",t:"TI",n:"Tiện ích",d:"Hơn 30 tiện ích: cảnh quan, bể bơi, tiện ích trong nhà theo tòa, sảnh Lavish.",m:4,x:`
+Dự án giới thiệu **hơn 30 tiện ích**.
+## Cảnh quan trung tâm
+- **Harmonia Oasis**: “ốc đảo trong thành phố”, cảm hứng từ huyền thoại **Huacachina**; điểm nhấn là **Tấm Gương Nước**.
+- **Suối Harmonia**: “dòng chảy cuộc sống tinh khiết”.
+- **Cầu cảnh quan**: trải nghiệm “sống vườn tầm”.
+- **Cầu Sunset**: nối tòa Lavish với hai tòa kế cận.
+- **Sky Garden** có 3 phong cách: **Modern, Japanese, Modern Luxury**.
+## Bể bơi bốn mùa (tòa Lavish)
+Tiêu chuẩn nghỉ dưỡng 5 sao, **412 m²**; sâu **1,2 m** (người lớn), **0,45 m** (trẻ em).
+## Tiện ích trong nhà theo tòa
+| Tòa | Tiện ích |
+| **Lavish** | Bể bơi bốn mùa, Gym, Yoga, Aerobic, Kid Cafe, Gaming Zone |
+| **Seren** | Sinh hoạt cộng đồng, thư giãn, đọc sách |
+- Gaming Zone / Kid Cafe: cafe kết hợp khu vui chơi. Learning Zone: tinh thần sáng tạo và hợp tác.
+## Ngoài trời
+Sân **Pickle ball**, sân bóng rổ, **Lola Camping BBQ**.
+## Điểm nhấn sảnh & hành lang Lavish
+- Cửa xoay tự động như khách sạn 5–6 sao; hệ kính **Low-E** khổ lớn, cách âm cách nhiệt; lam nhôm phong cách **Modern Luxury**.
+- **8 thang máy**, tỷ lệ **1,5 căn/thang** (12 căn/sàn ÷ 8).
+- Cửa căn hộ ở hành lang: **1,5 cánh, chống cháy 60 phút**.
+`},
+{id:"sp",t:"SP",n:"Sản phẩm & căn hộ",d:"So sánh Lavish – Seren và bảng diện tích tim tường / thông thủy từng loại căn.",m:6,x:`
+## So sánh hai tòa
+| | **Lavish (SM2)** | **Seren (SM3)** |
+| Số tầng | 30 | 25 |
+| Căn/sàn | 12 | 12 |
+| Tổng căn | **324** | **276** |
+| Diện tích | 78 – 290 m² | 47 – 111 m² |
+| Loại căn | 2PN, 3PN, 4PN, Dual-Key, sân vườn, Duplex (**không có 1PN**) | 1PN, 2PN, 3PN, 2PN sân vườn (**không có 4PN**) |
+| Tầng điển hình | 3 – 28 | 3 – 25 |
+| Sảnh chính | Sang trọng và thời thượng | Tinh tế và chỉn chu |
+- Seren: “Nơi an trú bình yên và trọn vẹn cảm hứng”.
+- Tầng điển hình Lavish: **4 căn 2PN** (SM2.09–SM2.12) và **4 căn 4PN** (2 căn 4PN + 2 căn 4PN sân vườn).
+## Tim tường và thông thủy
+**Thông thủy** là diện tích sử dụng bên trong, tính tới mép trong tường (không tính phần tường). **Tim tường** lớn hơn thông thủy khoảng **4–10 m²**. Dải diện tích của mỗi tòa khớp với diện tích thông thủy nhỏ nhất và lớn nhất.
+## Lavish (m²)
+| Loại căn | Tim tường | Thông thủy | Chi tiết |
+| 2PN | 85,0 | **78,6** | Sinh hoạt chung 32,3; master 13,7; PN2 12,9 |
+| 3PN Dual-key | 133,2 | **124,5** | Master 18,0 |
+| 3PN sân vườn | 132,7 | **124,7** | Lô gia sân vườn 15,0 |
+| 3PN | 138,5 | **129,4** | 3 WC; sinh hoạt chung 43,1 |
+| 4PN sân vườn | 155,3 | **145,2** | Lô gia sân vườn 15,3 |
+| 4PN | 156,4 | **146,3** | |
+## Seren (m²)
+| Loại căn | Tim tường | Thông thủy | Chi tiết |
+| 1PN | 51,4 | **47,0** | Phòng ngủ 11,0 |
+| 2PN | 82,7 | **76,3** | |
+| 2PN sân vườn | 95,1 | **88,4** | |
+| 3PN (nhỏ) | 106,5 | **98,6** | |
+| 3PN (lớn) | 119,0 | **111,0** | |
+> Tài liệu hiện chưa có số liệu chi tiết cho tòa Ivy (SM1).
+`},
+{id:"bg",t:"BG",n:"Tiêu chuẩn bàn giao",d:"Bản thô và bản hoàn thiện khác nhau thế nào; vật liệu và thương hiệu từng hạng mục.",m:8,x:`
+Danh mục có thể điều chỉnh nhưng cam kết **tương đương về chất lượng**; thông số chính thức nằm trong **Hợp đồng mua bán**.
+## Bản thô và bản hoàn thiện
+| Hạng mục | Hoàn thiện | Thô |
+| Sàn khách, ngủ, lối đi | Gỗ công nghiệp cao cấp + len chân tường | Sàn BTCT đã cán phẳng (bếp cũng vậy) |
+| Sàn vệ sinh | Granite chống trơn | BTCT đã chống thấm, cán nền (logia tương tự) |
+| Tường | Trát, bả, sơn nước; tường WC ốp granite | Chỉ trát mặt trong tường bao; tường ngăn và WC không trát |
+| Trần | Bếp, WC: thạch cao chống ẩm; logia: sơn bả | BTCT không trát |
+| Cửa chính + khóa thông minh | Có | **Có** |
+| Cửa sổ, cửa logia (nhôm, kính hộp Low-E) | Có | **Có** |
+| Cửa phòng ngủ, cửa WC | Gỗ công nghiệp chống ẩm | **Không** |
+| Bếp, thiết bị vệ sinh, nội thất | Có | **Không** |
+| Điện | Đầy đủ thiết bị | Đầu chờ điện, mạng đến tủ điện chính |
+> Bản thô: có phần “vỏ” (cửa chính, khóa, cửa sổ Low-E), không có phần “ruột” (cửa phòng, bếp, thiết bị vệ sinh, nội thất).
+## Vật liệu và thương hiệu – bản hoàn thiện
+Mọi thương hiệu đều ghi “hoặc tương đương”.
+| Hạng mục | Vật liệu | Thương hiệu |
+| Sàn gỗ | Gỗ công nghiệp cao cấp | Wilson, Newsky, Hansol |
+| Gạch granite (sàn bếp, sàn & tường WC) | Chống trơn | Changyih, Taicera, Viglacera |
+| Sơn | Sơn nước | Valspar, Nippon, Jotun |
+| Trần thạch cao + khung xương | Chống ẩm | Vĩnh Tường, Boral/Knauf, Zinca Pro |
+| Cửa chính | Gỗ công nghiệp chống cháy (đạt PCCC) | |
+| Khóa thông minh | Nhập khẩu | Bosch, Hafele, Kaadas |
+| Cửa nhôm kính | Khung nhôm, kính hộp Low-E | Eurowindow, BM Window, Ngọc Diệp, Sunspace, Sinh Nam Mental |
+| Tủ bếp / tủ áo (tủ áo ở phòng master) | Gỗ công nghiệp | An Cường, Formica, Minh Long |
+| Phụ kiện tủ | Bản lề, giá bát | Hafele, Cariny, Blum |
+| Mặt bàn bếp | Đá nhân tạo hoặc granite | Vicostone hoặc tương đương |
+| Bếp từ + hút mùi | | Hafele, Electrolux, Fagor, Brandt |
+| Chậu + vòi rửa bếp | | Hafele, Teka, Grohe |
+| Thiết bị vệ sinh | Vách tắm đứng kính cường lực | Grohe, Toto, Axent, Innoci (nhập khẩu) |
+| Nước nóng | Bình nóng lạnh cục bộ từng WC (+ chậu rửa bếp) | Ferroli, Ariston |
+| Ống nước | Cấp: **PPR**; thoát: **uPVC** | Tiền Phong, Đệ Nhất, Bình Minh |
+| Ổ cắm, công tắc | | Schneider, Hager, Legrand, Panasonic |
+| Cáp điện | | LS Vina, Cadivi, Taisin |
+| Đèn | | Fawookidi, Duhal, AC |
+| Điều hòa | Âm trần, 2 chiều | Mitsubishi Heavy, Toshiba, LG, Samsung |
+| Video doorphone | Chuông cửa kết nối xuống tầng 1 + màn hình | Panasonic, Comax, Aiphone |
+| PCCC | Đầu báo cháy, chữa cháy đến từng phòng theo thiết kế duyệt | Notifier, Honeywell, Hochiki |
+| Lan can logia | Kính cường lực | |
+| Louver | Kim loại sơn tĩnh điện hoặc epoxy | |
+## Khóa thông minh
+Hỗ trợ: mã số, thẻ từ, vân tay, chìa key, Face ID, kết nối điện thoại. Tài liệu ghi “5 tính năng” nhưng liệt kê 6 phương thức; nên đối chiếu tài liệu gốc trước khi tư vấn.
+> Cách nhớ thương hiệu: **Hafele** xuất hiện ở 4 chỗ (khóa, bếp từ/hút mùi, chậu vòi, phụ kiện tủ); **Grohe** ở 2 chỗ (chậu vòi bếp, thiết bị vệ sinh); **Panasonic** ở 2 chỗ (ổ cắm, doorphone).
+`},
+{id:"cq",t:"CQ",n:"Chính sách Quỹ CĐT",d:"Quỹ bán trực tiếp Chủ đầu tư (từ 16/11/2026): quà tặng, tiến độ, thanh toán sớm, vay.",m:8,x:`
+## Phạm vi
+Áp dụng từ **16/11/2026** đến khi có chính sách thay thế, cho căn tại **Lavish và Seren**. “Tổng giá trị giao dịch” là giá HĐMB giữa CĐT và khách. **KPBT** = kinh phí bảo trì.
+## Quà tặng
+| Loại căn | Quà tặng |
+| 2PN, 2PN sân vườn | **700 triệu** |
+| 1PN | **500 triệu** |
+| 3PN, 4PN (kể cả Dual-key, sân vườn) | **200 triệu** |
+- Trừ vào Tổng giá trị giao dịch **chưa gồm VAT và KPBT** khi ký HĐMB.
+- Tặng **2 năm đầu phí quản lý**, tính từ ngày đến hạn bàn giao theo thông báo của CĐT.
+> Cách nhớ: 2PN 700 – 1PN 500 – còn lại 200. Chênh 1PN và 4PN: 300 triệu; 2PN và 3PN: 500 triệu.
+## Quy trình đặt cọc và ký
+Đặt trước **100 triệu/căn** (ký Thỏa thuận đặt cọc) → ký HĐMB trong **10 ngày** → thanh toán **10%** (gồm VAT) khi ký.
+## Tiến độ chuẩn: 14 đợt
+| Lần | Thời điểm | Tỷ lệ |
+| 1 | Ký HĐMB | 10% (gồm VAT) |
+| 2 | 15/12/2026 | 10% |
+| 3 – 12 | Ngày 15 hằng tháng, **15/02 → 15/11/2027** (không có tháng 01/2027) | **5% mỗi đợt** |
+| 13 | Theo thông báo bàn giao (dự kiến Q4/2027) | 25% + VAT của 5% + 100% KPBT |
+| 14 | Khi cấp GCN, hoặc khi xác định bên mua tự làm thủ tục (đến trước) | 5% (chưa gồm VAT) |
+Lũy kế hết lần 12 là **70%**; sau lần 13 là **95%** (chưa tính VAT 5% và KPBT). Lần 14 chưa gồm VAT vì VAT của khoản này được thu ở lần 13.
+- Hạn thanh toán trùng ngày nghỉ, lễ, Tết: gia hạn sang ngày làm việc đầu tiên sau đó.
+- Ký HĐMB muộn làm vượt qua một số đợt: gộp vào đợt kế tiếp, khách có **15 ngày** thanh toán hết.
+## Thanh toán sớm (TTS)
+**Lãi chiết khấu 8%/năm** cho khoản đóng sớm tiến độ chuẩn: phải đóng trước hạn **ít nhất 07 ngày**; lãi được trừ vào đợt cấp GCN; mức này có thể thay đổi không cần báo trước.
+| Phương án | Khách thanh toán | Chiết khấu |
+| TTS 1 | 95% (chưa VAT, KPBT) + 100% VAT | **15%** |
+| TTS 2 | 70% (gồm VAT) | **10%** |
+| TTS 3 | 50% (gồm VAT) | **8%** |
+- Chiết khấu trừ vào giá trị chưa gồm VAT và KPBT.
+- Hoàn tất trong **15 ngày** từ ngày ký HĐMB, **không muộn hơn 31/12/2026**.
+- TTS 70%: lần 1 = 10%, lần 2 = **60%**. TTS 50%: lần 1 = 10%, lần 2 = **40%**, rồi 4 đợt 5% vào 15/08, 15/09, 15/10, 15/11/2027.
+## Vay và hỗ trợ lãi suất
+- Vay tối đa **70%** Tổng giá trị giao dịch (gồm VAT); ngân hàng hỗ trợ giải ngân: **MB Bank**; mức vay thực tế do ngân hàng thẩm định.
+- CĐT hỗ trợ lãi suất đến hết **31/12/2027**; **ân hạn nợ gốc**; phí trả nợ trước hạn trong thời gian này do CĐT hỗ trợ 1 lần.
+- **Đảm bảo lãi suất:** sau khi hết hỗ trợ, khách trả **tối đa 6,5%/năm** trong **12 tháng**. Lãi thực tế cao hơn thì CĐT chi trả phần vượt; thấp hơn thì khách trả theo lãi thực tế. Chấm dứt khi tất toán hoặc hết 12 tháng (đến trước).
+- Chỉ đảm bảo cho khách đủ điều kiện vay và hoàn thành thủ tục tại ngân hàng CĐT chỉ định.
+- Đối tượng: **cá nhân đứng tên trong HĐMB**. Doanh nghiệp được hỗ trợ tối đa bằng mức của cá nhân, phần vượt tự chi trả.
+- Chọn ưu đãi tài chính thì **vốn tự có không được tính lãi TTS**.
+## Tiến độ khi vay
+Ngân hàng giải ngân **70%**. Khách tự trả: **10%** khi ký HĐMB, **10%** ngày 15/12/2026, và khi nhận bàn giao **5% + VAT của 5% + 100% KPBT**.
+`},
+{id:"tc",t:"TC",n:"Chính sách Quỹ thứ cấp",d:"Quỹ chuyển nhượng thứ cấp (16/11/2026): khái niệm, so sánh với Quỹ CĐT, tiến độ, TTS, vay.",m:8,x:`
+## Khái niệm
+- Chỉ áp dụng cho căn trong **danh sách quỹ chuyển nhượng thứ cấp**.
+- **NĐT thứ cấp**: công ty đã mua nhà ở thuộc dự án.
+- **Giá HĐMB**: giá giữa CĐT và NĐT thứ cấp.
+- **Tổng giá trị giao dịch**: tổng tiền khách phải thanh toán, đã gồm VAT và KPBT.
+- **Phần chênh lệch**: phần tăng thêm giữa Tổng giá trị giao dịch và giá HĐMB.
+> Chú ý: “Tổng giá trị giao dịch” có nghĩa khác nhau ở hai quỹ. Quỹ CĐT là giá HĐMB; Quỹ thứ cấp là giá HĐMB + chênh lệch (đã gồm VAT, KPBT).
+## So sánh nhanh hai quỹ
+| Nội dung | Quỹ CĐT | Quỹ thứ cấp |
+| Bên bán | Chủ đầu tư | NĐT thứ cấp |
+| Văn bản ký | HĐMB | Văn bản chuyển nhượng (VBCN) |
+| Ký sau đặt cọc | 10 ngày | **15 ngày** |
+| Lần 1 | 10% (gồm VAT) | 5% giá HĐMB (gồm VAT) + 15% chênh lệch |
+| Quà tặng trừ khi | Ký HĐMB | Ký VBCN |
+| Gói hoàn thiện | Không có | **Có** (tương đương chiết khấu 1% chưa VAT, KPBT) |
+| Lãi TTS trừ vào đợt | Cấp GCN | Nhận thông báo bàn giao |
+| Hỗ trợ lãi suất | CĐT | **NĐT thứ cấp** |
+| Vay tối đa | 70% Tổng giá trị giao dịch (gồm VAT) | 70% giá HĐMB (gồm VAT) |
+Giống nhau: đặt trước **100 triệu/căn**; quà **700 / 500 / 200 triệu**; **14 lần**; lãi 8%/năm; đảm bảo lãi **6,5%/năm** trong 12 tháng; hỗ trợ lãi suất đến hết **31/12/2027**.
+## Tiến độ chuẩn (14 lần)
+| Lần | Thời điểm | % giá HĐMB | % chênh lệch |
+| 1 | Ký VBCN | 5% | 15% |
+| 2 | 15/12/2026 | 15% | 15% |
+| 3 – 11 | 15/02 → 15/10/2027 | 5% mỗi đợt | 5% mỗi đợt |
+| 12 | 15/11/2027 | 5% | **25%** (đủ 100%) |
+| 13 | Theo thông báo bàn giao | 25% + VAT của 5% + 100% KPBT | |
+| 14 | | 5% (chưa VAT) | |
+Nếu hạn thực tế theo thông báo bàn giao vượt qua ngày của các đợt sau, tỷ lệ các đợt đó được cộng dồn vào đợt theo thông báo bàn giao.
+## Thanh toán sớm
+Lãi 8%/năm áp dụng cho **70% giá HĐMB (gồm VAT) và 100% chênh lệch** (chưa gồm KPBT) thanh toán trước hạn.
+| Phương án | Khách thanh toán | Chiết khấu |
+| TTS 1 | 95% giá HĐMB (chưa VAT, KPBT) + 100% VAT + **100% chênh lệch** | 15% |
+| TTS 2 | 70% giá HĐMB (gồm VAT) + **100% chênh lệch** | 10% |
+| TTS 3 | 50% giá HĐMB (gồm VAT) + **60% chênh lệch** | 8% |
+Hoàn tất trong **15 ngày** từ ngày ký VBCN, không muộn hơn 31/12/2026.
+- TTS 70%, lần 2: **65% HĐMB + 85% chênh lệch**.
+- TTS 50%, lần 2: **45% HĐMB + 45% chênh lệch**; lần 6 (15/11/2027): 5% HĐMB + 25% chênh lệch.
+## Vay và hỗ trợ lãi suất
+- Vay tối đa **70% giá HĐMB** (gồm VAT); mức vay thực tế do ngân hàng thẩm định theo hợp đồng tín dụng.
+- **NĐT thứ cấp** hỗ trợ lãi suất từ ngày giải ngân đến hết 31/12/2027, hỗ trợ 1 lần phí trả nợ trước hạn, và chi trả phần vượt của lãi suất đảm bảo 6,5%/năm.
+- Doanh nghiệp, ưu đãi tài chính và vốn tự có: quy định giống Quỹ CĐT.
+| Lần khi vay | Thời điểm | Khách thanh toán |
+| 1 | Ký VBCN | 5% HĐMB + 15% chênh lệch |
+| 2 | 15/12/2026 | 15% HĐMB + **45%** chênh lệch |
+| 3 | 15/02/2027 | 5% HĐMB + **40%** chênh lệch |
+| 4 | Nhận bàn giao | VAT của 5% HĐMB + 100% KPBT |
+Ngân hàng giải ngân 70% giá HĐMB.
+`},
+{id:"tv",t:"TV",n:"Cách tính & tình huống",d:"Công thức và ví dụ có số để tính nhanh cho khách.",m:5,x:`
+## Quỹ CĐT (tính trên Tổng giá trị giao dịch)
+| Tình huống | Cách tính | Kết quả |
+| Căn 7 tỷ, ký HĐMB | 10% × 7 tỷ | 700 triệu |
+| Căn 8 tỷ, đợt 15/02/2027 | 5% × 8 tỷ | 400 triệu |
+| Căn 9 tỷ, TTS 70% | 70% × 9 tỷ | 6,3 tỷ |
+| Căn 10 tỷ, TTS 50% | 50% × 10 tỷ | 5 tỷ |
+| Căn 6 tỷ, vay 70% | 70% × 6 tỷ | NH giải ngân 4,2 tỷ |
+| Căn 6 tỷ, vay 70%: khách tự trả trước bàn giao | (10% + 10%) × 6 tỷ | 1,2 tỷ |
+| Lũy kế đến 15/11/2027 | 10 + 10 + 10 × 5 | 70% |
+| Tổng từ 15/02 đến 15/11/2027 | 10 đợt × 5% | 50% |
+## Lãi suất và chiết khấu
+- Lãi ngân hàng 8%/năm sau hết hỗ trợ: khách trả **6,5%**, CĐT trả phần **1,5%**.
+- Lãi ngân hàng 5,8%/năm: khách trả **5,8%** (thấp hơn mức đảm bảo).
+- Đóng sớm **4 ngày**: **không** được chiết khấu (cần ≥ 07 ngày).
+- Đóng sớm 400 triệu, **10 ngày**: 400 triệu × 8% × 10/365 ≈ **876.700 đồng**.
+## Hạn thanh toán sớm
+Hạn = ngày ký + 15 ngày, nhưng không quá **31/12/2026**.
+- Ký 28/12/2026 → hạn **31/12/2026**.
+- Ký 01/12/2026 → hạn **16/12/2026**.
+## Quỹ thứ cấp – ví dụ HĐMB 4 tỷ, chênh lệch 1 tỷ
+| Tình huống | Cách tính | Kết quả |
+| Ký VBCN | 5% × 4 + 15% × 1 | 350 triệu |
+| Đợt 15/12/2026 (tiến độ chuẩn) | 15% × 4 + 15% × 1 | 750 triệu |
+| TTS 70%, lần 2 | 65% × 4 + 85% × 1 | 3,45 tỷ |
+| TTS 70%, tổng | 70% × 4 + 100% × 1 | 3,8 tỷ |
+| TTS 50%, tổng | 50% × 4 + 60% × 1 | 2,6 tỷ |
+| Vay 70%, NH giải ngân | 70% × 4 | 2,8 tỷ |
+| Vay 70%, đợt 15/12/2026 | 15% × 4 + 45% × 1 | 1,05 tỷ |
+| Vay 70%, khách tự trả trước bàn giao | 0,35 + 1,05 + 0,6 | 2,0 tỷ |
+> Quỹ CĐT trừ lãi TTS ở đợt **cấp GCN**; Quỹ thứ cấp trừ ở đợt **nhận thông báo bàn giao**.
+`}
+];
+function md(src){let h="",L=src.split("\n"),i=0;const b=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+ while(i<L.length){const l=L[i].trim();
+  if(!l){i++;continue}
+  if(l.startsWith("## ")){h+=`<h2 class="sec">${b(l.slice(3))}</h2>`;i++}
+  else if(l[0]==="|"){const r=[];while(i<L.length&&L[i].trim()[0]==="|"){r.push(L[i].trim().slice(1,-1).split("|").map(c=>c.trim()));i++}
+   h+=`<div class="tw"><table><tr>${r[0].map(c=>`<th>${b(c)}</th>`).join("")}</tr>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${b(c)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+  else if(l.startsWith("- ")){const r=[];while(i<L.length&&L[i].trim().startsWith("- ")){r.push(L[i].trim().slice(2));i++}h+=`<ul class="ls">${r.map(x=>`<li>${b(x)}</li>`).join("")}</ul>`}
+  else if(l[0]===">"){h+=`<div class="exp">${b(l.slice(1).trim())}</div>`;i++}
+  else{h+=`<p class="pp">${b(l)}</p>`;i++}}
+ return h}
+function vLearnHub(){const n=LESSONS.length,r=LESSONS.filter(l=>S.read[l.id]).length;
+ return `<h1>Học</h1><p class="mute">Kiến thức được gom theo chủ đề để đọc và nắm ý. Đọc xong bấm “Đánh dấu đã đọc”, rồi sang Luyện tập hoặc Thi để kiểm tra.</p>
+<div class="card mt"><h3>Đã đọc ${r}/${n} bài</h3><div class="bar" style="margin-top:10px"><i style="width:${r/n*100}%"></i></div></div>
+<div class="mt">${LESSONS.map((l,i)=>`<button class="item" data-a="lesson" data-id="${l.id}"><div class="row"><span class="chip ${S.read[l.id]?"":"l"}">${S.read[l.id]?"✓ Đã đọc":"Bài "+(i+1)}</span><span class="sp"></span><span class="mute">${l.m} phút</span></div><h3 style="margin-top:8px">${esc(l.n)}</h3><div class="mute">${esc(l.d)}</div></button>`).join("")}</div>`}
+function vLesson(){const i=LESSONS.findIndex(l=>l.id===S.lesson),l=LESSONS[i];if(!l)return vLearnHub();const p=LESSONS[i-1],nx=LESSONS[i+1],rd=!!S.read[l.id];
+ return `<div class="top"><div class="row"><button class="ib" data-a="tab" data-v="learn" aria-label="Danh sách bài">←</button><div class="sp mute">Bài ${i+1}/${LESSONS.length} · ${l.m} phút đọc</div></div></div>
+<div class="lesson"><h1>${esc(l.n)}</h1><p class="mute">${esc(l.d)}</p>${md(l.x)}</div>
+<div class="card mt2"><button class="btn ${rd?"":"p"} w" data-a="toggleRead">${rd?"✓ Đã đọc (bấm để bỏ)":"Đánh dấu đã đọc"}</button>${S.bank?`<button class="btn w mt" data-a="learnTopic" data-t="${l.t}">Luyện tập chủ đề này</button>`:""}</div>
+<div class="grid2 mt">${p?`<button class="item" data-a="lesson" data-id="${p.id}"><div class="mute">← Bài trước</div><h3>${esc(p.n)}</h3></button>`:"<span></span>"}${nx?`<button class="item" data-a="lesson" data-id="${nx.id}"><div class="mute">Bài sau →</div><h3>${esc(nx.n)}</h3></button>`:"<span></span>"}</div>`}
+const CV=()=>S.view==="lesson"?"learn":S.view;
 const cfg={n:40,topics:[]};
 function vExamCfg(){if(!S.bank)return vWelcome();const tot=all().length,sel=cfg.topics.length?cfg.topics:S.bank.topics.map(t=>t.id),pool=sel.flatMap(byTopic).length,n=Math.min(cfg.n,pool);
  return `<h1>Thi thử</h1><p class="mute">Đề thi lấy ngẫu nhiên, không hiện đáp án trong lúc làm. Đạt từ ${PASS}%.</p>
@@ -150,10 +451,10 @@ function render(){const app=$("#app"),foot=$("#foot"),tabs=$("#tabs"),s=S.sess;l
   if(s.mode==="learn"){f=s.i>=s.ids.length?`<div class="grid2" style="width:100%"><button class="btn" data-a="exit">Về trang chủ</button><button class="btn p" data-a="again">Học tiếp</button></div>`:s.ans[s.ids[s.i]]!==undefined?`<button class="btn p" data-a="next">${s.i+1>=s.ids.length?"Xem kết quả":"Câu tiếp theo →"}</button>`:""}
   else if(s.mode==="exam")f=`<button class="btn" data-a="prev" ${s.i?"":"disabled"}>← Trước</button>${s.i+1>=s.ids.length?`<button class="btn a" data-a="submit">Nộp bài</button>`:`<button class="btn p" data-a="next">Sau →</button>`}`;
   else f=`<button class="btn" data-a="exit">Về trang chủ</button><button class="btn p" data-a="tab" data-v="exam">Thi lại</button>`}
- else{h={home:vHome,learn:vLearnHub,exam:vExamCfg,stats:vStats}[S.view]();t=!!S.bank}
+ else{h={home:vHome,learn:vLearnHub,lesson:vLesson,prac:vPractice,exam:vExamCfg,stats:vStats}[S.view]();t=!!S.bank||S.view==="learn"||S.view==="lesson"}
  app.innerHTML=h;foot.hidden=!f;foot.innerHTML=f?`<div>${f}</div>`:"";
  tabs.hidden=!t;
- $("#tabnav").innerHTML=[["home","Trang chủ"],["learn","Học"],["exam","Thi"],["stats","Thống kê"]].map(x=>`<button class="${S.view===x[0]?"on":""}" data-a="tab" data-v="${x[0]}" ${S.view===x[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join("");
+ $("#tabnav").innerHTML=[["home","Trang chủ"],["learn","Học"],["prac","Luyện tập"],["exam","Thi"],["stats","Thống kê"]].map(x=>`<button class="${CV()===x[0]?"on":""}" data-a="tab" data-v="${x[0]}" ${CV()===x[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[x[0]]}</svg>${x[1]}</button>`).join("");
   const d=$("#drop");if(d){["dragover","dragenter"].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.add("over")}));["dragleave","drop"].forEach(e=>d.addEventListener(e,()=>d.classList.remove("over")))}
  if(S.keep){S.keep=false;const e=$(".exp");if(e)e.scrollIntoView({block:"nearest",behavior:"smooth"})}else window.scrollTo(0,0)}
 function modal(h){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;m.addEventListener("click",e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
@@ -171,6 +472,9 @@ function finish(){const s=S.sess;if(!s||s.mode!=="exam")return;clearInterval(tim
  S.hist.push({t:Date.now(),n,c,p});S.sess={mode:"result",ids:s.ids,ans:s.ans,f:"a",res:{n,c,p,sec,blank:n-Object.keys(s.ans).length,topics:Object.values(tp)}};save();render()}
 function go(d){const s=S.sess;s.i=Math.max(0,Math.min(s.ids.length-1,s.i+d));render()}
 const act={
+ lesson:d=>{S.lesson=d.id;S.view="lesson";S.sess=null;render()},
+ readNext:()=>{const l=LESSONS.find(x=>!S.read[x.id])||LESSONS[0];S.lesson=l.id;S.view="lesson";S.sess=null;render()},
+ toggleRead:()=>{const id=S.lesson,y=window.scrollY;if(S.read[id])delete S.read[id];else S.read[id]=1;save();render();window.scrollTo(0,y)},
  open:()=>$("#file").click(),
  tab:d=>{S.view=d.v;S.sess=null;clearInterval(timer);render()},
  learnAll:()=>learn(all(),"Học tổng hợp"),learnNew:()=>learn(newIds(),"Câu chưa học"),
@@ -190,7 +494,7 @@ const act={
  submit:()=>{const s=S.sess,left=s.ids.length-Object.keys(s.ans).length;closeM();modal(`<h2>Nộp bài?</h2><p class="mute">${left?`Còn <b>${left}</b> câu chưa trả lời.`:"Bạn đã trả lời tất cả các câu."}</p><div class="grid2 mt"><button class="btn" data-a="close">Làm tiếp</button><button class="btn a" data-a="finish">Nộp bài</button></div>`)},
  finish:finish,rf:d=>{S.sess.f=d.f;render()},
  reset:()=>modal(`<h2>Xóa toàn bộ tiến độ?</h2><p class="mute">Điểm, lịch sử thi và các câu đánh dấu sẽ bị xóa.</p><div class="grid2 mt"><button class="btn" data-a="close">Hủy</button><button class="btn a" data-a="doreset">Xóa</button></div>`),
- doreset:()=>{S.prog={};S.hist=[];S.marks={};save();closeM();render()}
+ doreset:()=>{S.read={};S.prog={};S.hist=[];S.marks={};save();closeM();render()}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled&&act[b.dataset.a])act[b.dataset.a](b.dataset)});
 document.addEventListener("keydown",e=>{const s=S.sess;if(!s||document.querySelector(".modal")||s.mode==="result"||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase(),i="1234abcd".indexOf(k);
