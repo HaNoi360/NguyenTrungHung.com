@@ -36,16 +36,16 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <div class="panel">
 <h1>Điền tên khách mời</h1>
 <label for="self">Người gửi xưng là</label>
-<select id="self"><option value="">Tự động theo người nhận</option><option>cháu</option><option>em</option><option>anh</option><option>chị</option><option>mình</option><option>tôi</option></select>
+<select id="self"><option value="">Tự động theo người nhận</option><option>cháu</option><option>em</option><option>anh</option><option>chị</option><option>mình</option><option>tôi</option><option>chúng tôi</option></select>
 <label for="to">Gọi người nhận là</label>
-<select id="to"><option>chú</option><option>cô</option><option>bác</option><option>ông</option><option>bà</option><option selected>anh</option><option>chị</option><option>anh/chị</option><option>em</option><option>bạn</option><option>quý khách</option></select>
+<select id="to"><option>chú</option><option>cô</option><option>bác</option><option>ông</option><option>bà</option><option>ông/bà</option><option selected>anh</option><option>chị</option><option>anh/chị</option><option>em</option><option>bạn</option><option>quý khách</option></select>
 <label for="tpl">Mẫu lời nhắn</label>
 <select id="tpl"><option value="moi">Mời tham dự</option><option value="ngan">Ngắn gọn</option><option value="nhac">Nhắc lịch</option><option value="rieng">Mẫu riêng của tôi</option></select>
 <div id="ownbox" hidden><label for="own">Soạn mẫu riêng: {khach} là khách, {minh} là người gửi, viết hoa {Khach} {Minh} khi đầu câu</label><textarea id="own" rows="3"></textarea></div>
 <label for="text">Lời nhắn sẽ gửi (sửa trực tiếp được)</label>
 <textarea id="text" rows="7"></textarea>
 <label for="title">Xưng hô ghi trên thiệp</label>
-<select id="title"><option value="">Không dùng</option><option selected>Anh</option><option>Chị</option><option>Anh/Chị</option><option>Ông</option><option>Bà</option><option>Gia đình anh</option><option>Gia đình chị</option><option>Quý khách</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Chú</option><option>Cô</option><option>Bác</option><option>Em</option></select>
+<select id="title"><option value="">Không dùng</option><option selected>Anh</option><option>Chị</option><option>Anh/Chị</option><option>Ông</option><option>Bà</option><option>Ông/Bà</option><option>Gia đình anh</option><option>Gia đình chị</option><option>Quý khách</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Chú</option><option>Cô</option><option>Bác</option><option>Em</option></select>
 <label for="name">Họ và tên khách</label>
 <input id="name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="80" autocomplete="off">
 <label for="sub">Dòng phụ (chức vụ, đơn vị), có thể bỏ trống</label>
@@ -157,19 +157,19 @@ try{$('own').value=localStorage.getItem('thu-moi-mau')||TPL.moi}catch(e){$('own'
 function compose(){
   const k=$('to').value;
   const m=$('self').value||(['chú','cô','bác','ông','bà'].includes(k)?'cháu':k==='em'?'anh':'em');
-  const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le||m==='em'||['chú','cô','bác','ông','bà','quý khách'].includes(k)?' ạ':' nhé'};
+  const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le||m==='em'||['chú','cô','bác','ông','bà','ông/bà','quý khách'].includes(k)?' ạ':' nhé'};
   $('ownbox').hidden=$('tpl').value!=='rieng';
   const t=TPL[$('tpl').value]||$('own').value;
   $('text').value=t.replace(/\{(\w+)\}/g,(s,key)=>v[key]??s);
 }
 // chọn người gửi thì tự ghép người nhận và gợi ý xìng hô trên thiệp; chiều ngược lại không ảnh hưởng
-const PAIR={anh:['em'],'chị':['em'],em:['anh','chị','anh/chị'],'cháu':['chú','cô','bác','ông','bà'],'mình':['bạn'],'tôi':['quý khách']};
+const PAIR={anh:['em'],'chị':['em'],em:['anh','chị','anh/chị'],'cháu':['chú','cô','bác','ông','bà'],'mình':['bạn'],'tôi':['quý khách'],'chúng tôi':['quý khách','ông/bà']};
 $('self').addEventListener('input',()=>{
   const p=PAIR[$('self').value];
   if(p){
     if(!p.includes($('to').value))$('to').value=p[0];
     const t=$('to').value;
-    $('title').value=t==='bạn'?'':cap(t==='anh/chị'?'Anh/Chị':t);
+    $('title').value=t==='bạn'?'':t==='anh/chị'?'Anh/Chị':t==='ông/bà'?'Ông/Bà':cap(t);
   }
   saveCfg();refresh();
 });
