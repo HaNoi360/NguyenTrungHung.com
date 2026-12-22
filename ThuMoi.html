@@ -152,6 +152,9 @@ const WHO={'Chú':'chú','Cô':'cô','Bác':'bác','Ông':'ông','Bà':'bà','An
 const TPL={moi:'{Minh} gửi {khach} thư mời sự kiện do chủ đầu tư tổ chức hôm tới.\nNếu {khach} tham gia được, {khach} báo lại {minh} để Ban tổ chức họ chuẩn bị cho chu đáo {khach} nhé{a}!\n{Minh} cảm ơn {khach} nhiều{cuoi}!',
 ngan:'{Minh} mời {khach} đến dự sự kiện của Greenera Southmark{a}. {Khach} xem thư mời và báo {minh} giúp{cuoi}!',
 nhac:'{Minh} xin nhắc {khach}: sự kiện diễn ra 14:00 - 17:00, Thứ Bảy 26/12/2026, tại Tầng 7, Tòa Hapro, 11B Cát Linh, Hà Nội.\n{Minh} rất mong được đón {khach}{a}!'};
+const TRANG={moi:'Kính gửi {Khach},\n{Minh} trân trọng gửi đến {khach} thư mời tham dự sự kiện do Chủ đầu tư tổ chức.\nKính mong {khach} dành thời gian tham dự và vui lòng phản hồi để Ban tổ chức được chuẩn bị đón tiếp chu đáo.\n{Minh} xin trân trọng cảm ơn!',
+ngan:'Kính gửi {Khach},\n{Minh} trân trọng kính mời {khach} tham dự sự kiện của Greenera Southmark. Kính mong {khach} xem thư mời và vui lòng phản hồi.\nTrân trọng cảm ơn!',
+nhac:'Kính gửi {Khach},\n{Minh} xin trân trọng nhắc lịch sự kiện: 14:00 - 17:00, Thứ Bảy ngày 26/12/2026, tại Tầng 7, Tòa Hapro, số 11B Cát Linh, Hà Nội.\nRất hân hạnh được đón tiếp {khach}!'};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 try{$('own').value=localStorage.getItem('thu-moi-mau')||TPL.moi}catch(e){$('own').value=TPL.moi}
 function compose(){
@@ -159,7 +162,9 @@ function compose(){
   const m=$('self').value||(['chú','cô','bác','ông','bà'].includes(k)?'cháu':k==='em'?'anh':'em');
   const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le||m==='em'||['chú','cô','bác','ông','bà','ông/bà','quý khách'].includes(k)?' ạ':' nhé'};
   $('ownbox').hidden=$('tpl').value!=='rieng';
-  const t=TPL[$('tpl').value]||$('own').value;
+  if(k==='ông/bà')v.Khach='Ông/Bà';
+  const trang=m==='chúng tôi'||k==='quý khách'; // chưa thân: dùng lời văn trang trọng
+  const t=(trang?TRANG:TPL)[$('tpl').value]||$('own').value;
   $('text').value=t.replace(/\{(\w+)\}/g,(s,key)=>v[key]??s);
 }
 // chọn người gửi thì tự ghép người nhận và gợi ý xìng hô trên thiệp; chiều ngược lại không ảnh hưởng
