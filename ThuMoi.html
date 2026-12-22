@@ -23,7 +23,7 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 @media(max-width:780px){main{grid-template-columns:1fr;padding:10px}}
 </style></head><body>
 <main>
-<div><canvas id="c" width="1086" height="1448" aria-label="Xem trước thư mời"></canvas></div>
+<div><canvas id="c" width="1086" height="1448" hidden></canvas><img id="out" alt="Thư mời xem trước"><p style="color:#f3ead3;text-align:center">iPhone: nhấn giữ vào thư mời rồi chọn lưu ảnh.</p></div>
 <div class="panel">
 <h1>Điền tên khách mời</h1>
 <label for="title">Xưng hô</label>
@@ -42,7 +42,6 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <select id="q"><option value="0.78">Nhẹ, gửi nhanh</option><option value="0.86" selected>Cân bằng (nên dùng)</option><option value="0.94">Rất nét, dung lượng lớn hơn</option></select>
 <button id="save">Tải ảnh thư mời</button>
 <p id="msg" role="status"></p>
-<img id="out" hidden alt="Thư mời đã tạo">
 </div>
 </main>
 <script>
@@ -65,7 +64,7 @@ function draw(){
   const f=FONTS[$('font').value];
   const name=$('name').value.trim().replace(/\s+/g,' ').normalize('NFC');
   const full=[$('title').value,name].filter(Boolean).join(' ');
-  if(!name)return;
+  if(!name){show();return}
   const sub=$('sub').value.trim().normalize('NFC');
   let L;
   if(sub) L=layout([measure(full,f),measure(sub,['Be Vietnam Pro','400'])],[.68,.32]);
@@ -93,9 +92,12 @@ function draw(){
     x.fillStyle=col;x.font=font(l.f,s);x.fillText(l.t,CX,base);
     y+=hs[i]+L.gap;
   });
+  show();
 }
+let timer;
+function show(){clearTimeout(timer);timer=setTimeout(()=>{$('out').src=c.toDataURL('image/jpeg',+$('q').value)},150)}
 async function refresh(){
-  $('out').hidden=true;$('msg').textContent='';
+  $('msg').textContent='';
   const f=FONTS[$('font').value], txt=$('title').value+$('name').value+$('sub').value;
   try{await Promise.all([document.fonts.load(font(f,40),txt||'a'),document.fonts.load('400 20px "Be Vietnam Pro"',txt||'a')])}catch(e){}
   draw();
@@ -105,13 +107,19 @@ let dl=null;
 window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
 $('save').onclick=async()=>{
   if(!$('name').value.trim()){$('msg').textContent='Anh nhập tên khách trước nhé.';$('name').focus();return}
-  await refresh();
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',+$('q').value));
+  draw(); // tạo ảnh ngay trong lúc bấm, vì iPhone chỉ cho lưu/chia sẻ khi vừa chạm
+  const bin=atob(c.toDataURL('image/jpeg',+$('q').value).split(',')[1]);
+  const blob=new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:'image/jpeg'});
   const slug=$('name').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
   const filename=`Thu-moi-${slug||'khach'}.jpg`, kb=Math.round(blob.size/1024);
-  const fr=new FileReader();fr.onload=()=>{$('out').src=fr.result;$('out').hidden=false};fr.readAsDataURL(blob);
-  const hold='Nhấn giữ (điện thoại) hoặc chuột phải (máy tính) vào ảnh bên dưới để lưu.';
-  if(dl){try{await dl.save({filename,data:blob});$('msg').textContent=`Đã tải ${filename}, khoảng ${kb} KB.`}catch(e){$('msg').textContent=`Chưa tải được. ${hold}`}}
+  const hold='Nhấn giữ (điện thoại) hoặc chuột phải (máy tính) vào ảnh thư mời để lưu.';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const file=new File([blob],filename,{type:'image/jpeg'});
+  if(ios&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});$('msg').textContent=hold;return}
+    catch(e){if(e.name==='AbortError')return} // bị chặn thì thử cách tải bên dưới
+  }
+  if(dl){try{await dl.save({filename,data:blob});$('msg').textContent=`Đã tải ${filename}, khoảng ${kb} KB.${ios?' Nếu chưa thấy trong Ảnh, hãy xem trong app Tệp, mục Tải về.':''}`}catch(e){$('msg').textContent=`Chưa tải được. ${hold}`}}
   else if(window.claude){$('msg').textContent=`Ảnh ${kb} KB. ${hold}`}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();$('msg').textContent=`Đã tải ${filename}, khoảng ${kb} KB.`}
 };
