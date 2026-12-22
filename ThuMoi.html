@@ -151,7 +151,7 @@ try{$('own').value=localStorage.getItem('thu-moi-mau')||TPL.moi}catch(e){$('own'
 function compose(){
   const k=$('to').value;
   const m=$('self').value||(['chú','cô','bác','ông','bà'].includes(k)?'cháu':k==='em'?'anh':'em');
-  const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le?' ạ':' nhé'};
+  const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le||m==='em'||['chú','cô','bác','ông','bà','quý khách'].includes(k)?' ạ':' nhé'};
   $('ownbox').hidden=$('tpl').value!=='rieng';
   const t=TPL[$('tpl').value]||$('own').value;
   $('text').value=t.replace(/\{(\w+)\}/g,(s,key)=>v[key]??s);
