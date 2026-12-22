@@ -21,6 +21,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--gold)}
 button{width:100%;margin-top:18px;padding:14px;font:600 16px 'Be Vietnam Pro',sans-serif;background:linear-gradient(100deg,#a87c24,#e3c56d,#a87c24);color:#14291d;border:0;border-radius:4px;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 p{font-size:13px;line-height:1.6;margin:10px 0 0}
+#msg{position:fixed;left:12px;right:12px;bottom:0;max-width:520px;margin:0 auto 12px;padding:10px 14px;background:var(--panel);border:1px solid var(--gold);border-radius:6px;text-align:center;margin-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9}
+#msg:empty{display:none}
 @media(max-width:780px){main{grid-template-columns:1fr;padding:10px}}
 </style></head><body>
 <main>
@@ -42,6 +44,7 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <input id="name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="80" autocomplete="off">
 <label for="sub">Dòng phụ (chức vụ, đơn vị), có thể bỏ trống</label>
 <input id="sub" maxlength="80" autocomplete="off">
+<div style="display:flex;gap:8px"><button id="copyimg">Chép ảnh</button><button id="copytxt">Chép lời nhắn</button></div>
 <label for="font">Font chữ tên khách</label>
 <select id="font"></select>
 <label for="color">Màu chữ</label>
@@ -51,8 +54,6 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <label for="q">Chất lượng ảnh</label>
 <select id="q"><option value="0.78">Nhẹ, gửi nhanh</option><option value="0.86" selected>Cân bằng (nên dùng)</option><option value="0.94">Rất nét, dung lượng lớn hơn</option></select>
 <button id="share">Gửi Zalo/Messenger</button>
-<button id="copyimg">Chép ảnh</button>
-<button id="copytxt">Chép lời nhắn</button>
 <button id="save">Tải ảnh thư mời</button>
 <p id="msg" role="status"></p>
 </div>
