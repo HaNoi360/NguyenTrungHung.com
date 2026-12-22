@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc bài viết JSON</title>
+<meta name="description" content="">
+<meta name="keywords" content="">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bs-body-font-family:"Be Vietnam Pro",system-ui,sans-serif;--bs-success-rgb:20,108,74}
+html{scroll-behavior:smooth}
+.btn-success{--bs-btn-bg:#146c4a;--bs-btn-border-color:#146c4a;--bs-btn-hover-bg:#0f5439}
+.hero{background:#10382b;color:#fff}
+.hero h1{font-weight:800;line-height:1.25;text-wrap:balance}
+h2{color:#10382b;line-height:1.35}
+body.keo{outline:4px dashed #146c4a;outline-offset:-8px}
+</style>
+</head>
+<body>
+<nav class="bg-light border-bottom py-2">
+  <div class="container d-flex flex-wrap gap-2 justify-content-end">
+    <label class="btn btn-sm btn-outline-secondary">Mở file JSON<input id="fJson" type="file" accept=".json,application/json" hidden></label>
+    <label class="btn btn-sm btn-outline-secondary">Chọn ảnh<input id="fAnh" type="file" accept="image/*" multiple hidden></label>
+  </div>
+</nav>
+<header class="hero py-5">
+  <div class="container"><div class="row justify-content-center"><div class="col-lg-9">
+    <h1 id="tieuDe" class="mb-3"></h1>
+    <p id="moTa" class="fs-5 opacity-75 mb-4"></p>
+    <div id="anhBia"></div>
+  </div></div></div>
+</header>
+<main id="noiDung"></main>
+
+<script id="duLieu" type="application/json">{"TieuDe": "Tìm việc mới: Cách khởi đầu chặng sự nghiệp mới vững vàng", "MoTa": "Muốn tìm việc mới hay đổi nghề mà chưa biết bắt đầu từ đâu? Giau.co chia sẻ cách chọn hướng, viết CV, phỏng vấn và kế hoạch 7 ngày để khởi động.", "TuKhoa": "tìm việc mới, đổi công việc, chuyển nghề, định hướng nghề nghiệp, viết CV xin việc, kinh nghiệm phỏng vấn, Giau.co", "AnhDaiDien": {"Id": "ANH_DAI_DIEN", "TenFile": "giau-co-tim-viec-moi.jpg", "Alt": "Tìm việc mới và bắt đầu chặng sự nghiệp mới cùng Giau.co", "MoTa": "Tỷ lệ 1200x630. Người đi làm đứng trước ô cửa đón nắng sớm, nét mặt tự tin", "Base64": ""}, "DanhSachAnh": [{"Id": "ANH_1", "TenFile": "dan-do-truoc-khi-doi-viec.jpg", "Alt": "Người đi làm trầm ngâm trước máy tính, đang cân nhắc đổi công việc", "MoTa": "Tỷ lệ 4:3. Bàn làm việc buổi tối, một người chống cằm suy nghĩ", "Base64": ""}, {"Id": "ANH_2", "TenFile": "viet-cv-xin-viec.jpg", "Alt": "Viết CV xin việc bằng những kết quả cụ thể", "MoTa": "Tỷ lệ 4:3. Cận cảnh bản CV được ghi chú bằng bút", "Base64": ""}, {"Id": "ANH_3", "TenFile": "ngay-dau-di-lam-moi.jpg", "Alt": "Ngày đầu đi làm ở công việc mới đầy hứng khởi", "MoTa": "Tỷ lệ 16:9. Đồng nghiệp chào đón thành viên mới", "Base64": ""}], "KhoiNoiDungHTML": "\u003cdiv class=\"container\">\u003cdiv class=\"row justify-content-center\">\u003cdiv class=\"col-lg-9 fs-5 lh-lg\">\u003csection class=\"py-4 py-lg-5\">\u003cp>Tối Chủ nhật. Đồng hồ báo thức đã đặt. Và trong bụng anh chị bỗng nặng trĩu.\u003c/p>\u003cp>Không hẳn là ghét công việc. Chỉ là mỗi sáng, anh chị thấy mình nhỏ đi một chút. Một câu hỏi cứ quay lại: \u003cstrong>“Mình sẽ như thế này thêm bao lâu nữa?”\u003c/strong>\u003c/p>\u003cp>Nếu câu hỏi ấy nghe quen, trang này dành cho anh chị: người đang tìm việc mới, muốn chuyển hướng, hay trở lại sau một quãng nghỉ. Anh chị chưa cần biết hết câu trả lời. \u003cstrong>Chỉ cần biết bước tiếp theo.\u003c/strong>\u003c/p>\u003ca class=\"btn btn-success btn-lg\" href=\"#ke-hoach-7-ngay\">Bắt đầu kế hoạch 7 ngày\u003c/a>\u003c/section>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Trước khi gửi CV, hãy hiểu mình đang rời khỏi điều gì\u003c/h2>\u003cdiv class=\"row g-4 align-items-center mb-3\">\u003cdiv class=\"col-md-6\">\u003cimg src=\"{{ANH_1}}\" alt=\"Người đi làm trầm ngâm trước máy tính, đang cân nhắc đổi công việc\" class=\"img-fluid rounded-3 w-100\" width=\"800\" height=\"600\" loading=\"lazy\">\u003c/div>\u003cdiv class=\"col-md-6\">\u003cp>Khi mệt, ta dễ bấm “ứng tuyển” vào mọi thứ, miễn là khác chỗ cũ. Rồi vài tháng sau, cảm giác nặng nề quay lại, chỉ đổi địa chỉ.\u003c/p>\u003c/div>\u003c/div>\u003cp>Hãy lấy một tờ giấy, chia ba cột và viết thật lòng:\u003c/p>\u003cul>\u003cli>\u003cstrong>Điều rút cạn tôi:\u003c/strong> sếp, lương, giờ giấc hay chính loại việc?\u003c/li>\u003cli>\u003cstrong>Điều làm tôi quên nhìn đồng hồ:\u003c/strong> giải quyết vấn đề, chăm sóc khách hàng, sắp xếp, sáng tạo?\u003c/li>\u003cli>\u003cstrong>Điều tôi không đánh đổi:\u003c/strong> thu nhập tối thiểu, thời gian cho gia đình, cơ hội học?\u003c/li>\u003c/ul>\u003cp>Ba cột ấy là la bàn. Có nó, anh chị biết cả lúc nào nên gật đầu lẫn lúc nào nên từ chối.\u003c/p>\u003c/section>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Chọn một hướng đi và thử trước khi đặt cược\u003c/h2>\u003cp>Chọn một đến hai vị trí mục tiêu. Đọc khoảng 10 tin tuyển dụng, gạch chân những yêu cầu lặp lại. Sau đó nhắn một người đang làm nghề đó, xin 20 phút để hỏi: “Một ngày của anh chị thực sự diễn ra thế nào?”\u003c/p>\u003cp>Nếu chuyển ngành, đừng vội nghĩ mình về số 0. Giao tiếp, xử lý phàn nàn, quản lý tiến độ đều đi theo anh chị. Hãy làm thử một dự án nhỏ để có thứ cho người ta xem.\u003c/p>\u003cp>Và nhìn thẳng vào ví tiền: tính chi phí mỗi tháng, số tháng quỹ dự phòng trụ được. Nếu có thể, hãy tìm việc khi vẫn đang có lương. Bình tĩnh giúp anh chị chọn tốt hơn.\u003c/p>\u003c/section>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Viết CV để người đọc thấy được giá trị của anh chị\u003c/h2>\u003cdiv class=\"row g-4\">\u003cdiv class=\"col-md-6\">\u003cimg src=\"{{ANH_2}}\" alt=\"Viết CV xin việc bằng những kết quả cụ thể\" class=\"img-fluid rounded-3 w-100\" width=\"800\" height=\"600\" loading=\"lazy\">\u003c/div>\u003cdiv class=\"col-md-6\">\u003cp>Người tuyển dụng không tìm bản tiểu sử. Họ tìm người giải được bài toán của họ.\u003c/p>\u003cp>Công thức gọn: \u003cstrong>Hành động + Việc đã làm + Kết quả\u003c/strong>.\u003c/p>\u003c/div>\u003c/div>\u003cdiv class=\"card border-success mt-3\">\u003cdiv class=\"card-body\">\u003cp class=\"mb-2\">\u003cstrong>Mờ nhạt (ví dụ):\u003c/strong> “Phụ trách chăm sóc khách hàng.”\u003c/p>\u003cp class=\"mb-0\">\u003cstrong>Rõ ràng (ví dụ):\u003c/strong> “Xử lý khoảng 30 yêu cầu mỗi ngày, lập bộ câu trả lời mẫu giúp nhóm phản hồi nhanh hơn.”\u003c/p>\u003c/div>\u003c/div>\u003cp class=\"mt-3\">Chỉ ghi con số có thật. Chỉnh CV theo từng vị trí và cập nhật hồ sơ trực tuyến cho khớp.\u003c/p>\u003c/section>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Mở cánh cửa bằng con người, không chỉ bằng nút “Nộp đơn”\u003c/h2>\u003cp>Nhiều cơ hội đến từ một lời nhắn. Anh chị không cần xin việc, chỉ cần nói rõ mình đang tìm gì:\u003c/p>\u003cblockquote class=\"blockquote border-start border-4 border-success ps-3\">\u003cp>“Chào anh Nam, em đang tìm cơ hội ở mảng vận hành. Anh có thể cho em 15 phút xin lời khuyên không ạ?”\u003c/p>\u003c/blockquote>\u003cp>Ghi lại nơi đã nộp, người đã liên hệ, ngày cần hỏi lại. Và cẩn trọng: \u003cstrong>nơi nào bắt đóng phí để được nhận việc, giữ giấy tờ gốc hay hứa lương cao cho việc quá dễ, hãy dừng lại.\u003c/strong>\u003c/p>\u003c/section>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Phỏng vấn: kể một câu chuyện, đừng đọc một danh sách\u003c/h2>\u003cp>Chuẩn bị ba chuyện thật theo mạch: tình huống, việc cần làm, hành động, kết quả. Một lần cứu kịp hạn chót. Một lần sai và sửa. Một lần thuyết phục được người khó tính.\u003c/p>\u003cp>Hãy hỏi ngược lại: “Sau ba tháng, thế nào được xem là làm tốt?” Anh chị cũng đang chọn họ.\u003c/p>\u003c/section>\u003csection class=\"py-4 py-lg-5 border-top\">\u003ch2 class=\"fw-bold mb-3\">Khi email từ chối đến\u003c/h2>\u003cp>Hãy hình dung một người tên Lan (nhân vật minh họa). Chị gửi đi nhiều hồ sơ, mở hộp thư mỗi sáng, và chỉ thấy im lặng. Chị bắt đầu tin rằng mình không đủ giỏi.\u003c/p>\u003cp>Rồi chị đổi câu hỏi. Không còn “Mình kém ở đâu?”, mà là “Khâu nào cần sửa?”. Không được gọi: xem lại CV và vị trí đã chọn. Được gọi nhưng trượt: luyện lại câu chuyện.\u003c/p>\u003cp>\u003cstrong>Một lời từ chối là câu trả lời cho một hồ sơ, ở một thời điểm. Nó không định giá con người anh chị.\u003c/strong> Nghỉ một buổi. Đi bộ. Nói với người mình tin. Rồi quay lại.\u003c/p>\u003c/section>\u003cdiv id=\"ke-hoach-7-ngay\">\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Kế hoạch 7 ngày để khởi động\u003c/h2>\u003cp>Đừng cố đổi cả cuộc đời trong một đêm. Mỗi ngày một việc:\u003c/p>\u003col class=\"list-group list-group-numbered\">\u003cli class=\"list-group-item\">Viết ba cột: điều rút cạn, điều hứng thú, điều không đánh đổi.\u003c/li>\u003cli class=\"list-group-item\">Chọn một đến hai vị trí; đọc 10 tin tuyển dụng.\u003c/li>\u003cli class=\"list-group-item\">Tính chi phí và quỹ dự phòng.\u003c/li>\u003cli class=\"list-group-item\">Viết lại CV bằng ba kết quả cụ thể.\u003c/li>\u003cli class=\"list-group-item\">Nhắn ba người có thể cho lời khuyên.\u003c/li>\u003cli class=\"list-group-item\">Luyện ba câu chuyện phỏng vấn, đọc thành tiếng.\u003c/li>\u003cli class=\"list-group-item\">Nộp vài hồ sơ thật phù hợp và đặt lịch hỏi lại.\u003c/li>\u003c/ol>\u003c/section>\u003c/div>\u003csection class=\"py-4 py-lg-5 \">\u003ch2 class=\"fw-bold mb-3\">Sáu tháng nữa, anh chị muốn thức dậy thế nào?\u003c/h2>\u003cimg src=\"{{ANH_3}}\" alt=\"Ngày đầu đi làm ở công việc mới đầy hứng khởi\" class=\"img-fluid rounded-3 w-100\" width=\"1280\" height=\"720\" loading=\"lazy\">\u003cdiv class=\"mt-3\">\u003cp>Hãy hình dung một buổi sáng chuông reo mà bụng không còn thắt lại. Anh chị biết vì sao mình đến đó. Có việc để học, có người để cùng làm.\u003c/p>\u003cp>Không ai hứa được ngày ấy đến nhanh hay chậm. Nhưng nó bắt đầu từ một việc nhỏ, làm được ngay.\u003c/p>\u003c/div>\u003cdiv class=\"alert alert-success\">\u003cp class=\"fw-bold mb-2\">Tối nay, hãy dành 15 phút viết ba cột đầu tiên.\u003c/p>\u003cp class=\"mb-0\">Lưu trang này lại, mai quay về làm bước thứ hai.\u003c/p>\u003c/div>\u003cp>\u003cstrong>P.S.\u003c/strong> Anh chị không cần hết sợ rồi mới bắt đầu. Cứ mang theo nỗi sợ, và đi một bước thôi.\u003c/p>\u003c/section>\u003c/div>\u003c/div>\u003c/div>"}</script>
+<script>
+const $ = id => document.getElementById(id);
+const anhDaChon = {};   // tên file -> URL ảnh người dùng chọn
+let data = JSON.parse($('duLieu').textContent);
+
+function anhTam(a){
+  const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="#dfe9e4"/><text x="400" y="220" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#10382b">Chưa có ảnh</text><text x="400" y="262" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#47645a">${esc(a.TenFile)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+// Ưu tiên: ảnh đã chọn → Base64 → file cùng thư mục → khung tạm
+function ganAnh(img, a){
+  const b = a.Base64;
+  img.onerror = () => { img.onerror = null; img.src = anhTam(a); };
+  img.src = anhDaChon[a.TenFile] || (b ? (b.startsWith('data:') ? b : 'data:image/jpeg;base64,' + b) : a.TenFile || anhTam(a));
+  img.alt = a.Alt || '';
+  img.title = a.MoTa || '';
+}
+
+function hienThi(){
+  document.title = data.TieuDe || 'Bài viết';
+  document.querySelector('meta[name=description]').content = data.MoTa || '';
+  document.querySelector('meta[name=keywords]').content = data.TuKhoa || '';
+  $('tieuDe').textContent = data.TieuDe || '';
+  $('moTa').textContent = data.MoTa || '';
+
+  $('anhBia').replaceChildren();
+  if (data.AnhDaiDien){
+    const img = new Image();
+    img.className = 'img-fluid rounded-3 w-100';
+    ganAnh(img, data.AnhDaiDien);
+    $('anhBia').append(img);
+  }
+
+  // Phân tích HTML trong <template> (không chạy mã), bỏ phần nguy hiểm
+  const t = document.createElement('template');
+  t.innerHTML = data.KhoiNoiDungHTML || '';
+  t.content.querySelectorAll('script,iframe,object,embed,base,meta,link,style,form').forEach(e => e.remove());
+  t.content.querySelectorAll('*').forEach(e => [...e.attributes].forEach(at => {
+    if (/^on/i.test(at.name) || /^\s*javascript:/i.test(at.value)) e.removeAttribute(at.name);
+  }));
+  const ds = data.DanhSachAnh || [];
+  t.content.querySelectorAll('img').forEach(img => {
+    const a = ds.find(x => img.getAttribute('src') === `{{${x.Id}}}`);
+    if (a) ganAnh(img, a);
+  });
+  $('noiDung').replaceChildren(t.content);
+}
+
+function moFile(file){
+  file.text().then(s => { data = JSON.parse(s.replace(/^\uFEFF/, '')); hienThi(); })
+    .catch(() => alert('Không đọc được file. Anh kiểm tra lại cú pháp JSON.'));
+}
+function nhanAnh(files){
+  [...files].forEach(f => anhDaChon[f.name] = URL.createObjectURL(f));
+  hienThi();
+}
+$('fJson').onchange = e => e.target.files[0] && moFile(e.target.files[0]);
+$('fAnh').onchange = e => nhanAnh(e.target.files);
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('keo'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('keo'); });
+addEventListener('drop', e => {
+  e.preventDefault(); document.body.classList.remove('keo');
+  const fs = [...e.dataTransfer.files];
+  const anh = fs.filter(f => f.type.startsWith('image/'));
+  if (anh.length) nhanAnh(anh);
+  const js = fs.find(f => f.name.toLowerCase().endsWith('.json'));
+  if (js) moFile(js);
+});
+hienThi();
+</script>
+</body>
+</html>
