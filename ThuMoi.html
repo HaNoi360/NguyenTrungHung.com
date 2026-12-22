@@ -27,7 +27,11 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <div><canvas id="c" width="1086" height="1448" hidden></canvas><img id="out" alt="Thư mời xem trước"><p style="color:#f3ead3;text-align:center">iPhone: nhấn giữ vào thư mời rồi chọn lưu ảnh.</p></div>
 <div class="panel">
 <h1>Điền tên khách mời</h1>
-<label for="title">Xưng hô</label>
+<label for="self">Người gửi xưng là</label>
+<select id="self"><option value="">Tự động theo người nhận</option><option>cháu</option><option>em</option><option>anh</option><option>chị</option><option>mình</option><option>tôi</option></select>
+<label for="to">Gọi người nhận là</label>
+<select id="to"><option value="">Tự động theo xưng hô trên thiệp</option><option>chú</option><option>cô</option><option>bác</option><option>anh</option><option>chị</option><option>em</option><option>bạn</option><option>quý khách</option></select>
+<label for="title">Xưng hô ghi trên thiệp</label>
 <select id="title"><option value="">Không dùng</option><option selected>Anh</option><option>Chị</option><option>Anh/Chị</option><option>Ông</option><option>Bà</option><option>Gia đình anh</option><option>Gia đình chị</option><option>Quý khách</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Chú</option><option>Cô</option><option>Bác</option><option>Em</option></select>
 <label for="name">Họ và tên khách</label>
 <input id="name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="80" autocomplete="off">
@@ -41,8 +45,6 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <label for="dy">Dịch chữ lên hoặc xuống</label><input id="dy" type="range" min="-14" max="14" value="0">
 <label for="q">Chất lượng ảnh</label>
 <select id="q"><option value="0.78">Nhẹ, gửi nhanh</option><option value="0.86" selected>Cân bằng (nên dùng)</option><option value="0.94">Rất nét, dung lượng lớn hơn</option></select>
-<label for="self">Người gửi tự xưng</label>
-<select id="self"><option value="">Tự động theo khách</option><option>cháu</option><option>em</option><option>anh</option><option>chị</option><option>mình</option><option>tôi</option></select>
 <label for="tpl">Mẫu lời nhắn</label>
 <select id="tpl"><option value="moi">Mời tham dự</option><option value="ngan">Ngắn gọn</option><option value="nhac">Nhắc lịch</option><option value="rieng">Mẫu riêng của tôi</option></select>
 <div id="ownbox" hidden><label for="own">Soạn mẫu riêng: {khach} là khách, {minh} là người gửi, viết hoa {Khach} {Minh} khi đầu câu</label><textarea id="own" rows="3"></textarea></div>
@@ -114,7 +116,7 @@ async function refresh(){
   draw();
 }
 // lưu cấu hình trên trình duyệt của người dùng (không lưu tên khách)
-const KEY='thu-moi-cauhinh', CFG=['title','font','color','size','dy','q','self','tpl'];
+const KEY='thu-moi-cauhinh', CFG=['title','font','color','size','dy','q','self','to','tpl'];
 try{const s=JSON.parse(localStorage.getItem(KEY))||{};CFG.forEach(id=>{if(s[id]!==undefined){const e=$(id),old=e.value;e.value=s[id];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=old}})}catch(e){}
 function saveCfg(){try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(CFG.map(id=>[id,$(id).value]))))}catch(e){}}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{saveCfg();refresh()}));
@@ -146,14 +148,28 @@ nhac:'{Minh} xin nhắc {khach}: sự kiện diễn ra 14:00 - 17:00, Thứ Bả
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 try{$('own').value=localStorage.getItem('thu-moi-mau')||TPL.moi}catch(e){$('own').value=TPL.moi}
 function compose(){
-  const k=WHO[$('title').value]||'quý khách';
+  const k=$('to').value||WHO[$('title').value]||'quý khách';
   const m=$('self').value||(['chú','cô','bác','ông','bà'].includes(k)?'cháu':k==='em'?'anh':'em');
   const le=m==='cháu', v={khach:k,Khach:cap(k),minh:m,Minh:cap(m),a:le?' ạ':'',cuoi:le?' ạ':' nhé'};
   $('ownbox').hidden=$('tpl').value!=='rieng';
   const t=TPL[$('tpl').value]||$('own').value;
   $('text').value=t.replace(/\{(\w+)\}/g,(s,key)=>v[key]??s);
 }
-['title','self','tpl'].forEach(id=>$(id).addEventListener('input',compose));
+// chọn người gửi thì tự ghép người nhận; chọn xìng hô trên thiệp thì hai mục kia về tự động
+const PAIR={anh:['em','Em'],'chị':['em','Em'],em:['anh','Anh'],'cháu':['chú','Chú'],'mình':['bạn',''],'tôi':['quý khách','Quý khách']};
+$('self').addEventListener('input',()=>{
+  const me=$('self').value, p=PAIR[me];
+  if(!p){$('to').value=''}
+  else{
+    const cur=WHO[$('title').value];
+    const keep=(me==='em'&&['anh','chị','anh/chị'].includes(cur))||(me==='cháu'&&['chú','cô','bác','ông','bà'].includes(cur));
+    if(!keep)$('title').value=p[1];
+    $('to').value=keep?'':p[0];
+  }
+  saveCfg();refresh();
+});
+$('title').addEventListener('input',()=>{$('to').value='';$('self').value='';saveCfg()});
+['title','self','to','tpl'].forEach(id=>$(id).addEventListener('input',compose));
 $('own').addEventListener('input',()=>{try{localStorage.setItem('thu-moi-mau',$('own').value)}catch(e){}compose()});
 compose();
 function copyText(){
