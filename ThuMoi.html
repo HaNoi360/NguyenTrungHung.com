@@ -27,7 +27,7 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <div class="panel">
 <h1>Điền tên khách mời</h1>
 <label for="title">Xưng hô</label>
-<select id="title"><option value="">Không dùng</option><option selected>Anh</option><option>Chị</option><option>Anh/Chị</option><option>Ông</option><option>Bà</option><option>Gia đình anh</option><option>Gia đình chị</option><option>Quý khách</option></select>
+<select id="title"><option value="">Không dùng</option><option selected>Anh</option><option>Chị</option><option>Anh/Chị</option><option>Ông</option><option>Bà</option><option>Gia đình anh</option><option>Gia đình chị</option><option>Quý khách</option><option>Mr</option><option>Ms</option><option>Mrs</option></select>
 <label for="name">Họ và tên khách</label>
 <input id="name" placeholder="Ví dụ: Nguyễn Văn An" maxlength="80" autocomplete="off">
 <label for="sub">Dòng phụ (chức vụ, đơn vị), có thể bỏ trống</label>
@@ -102,7 +102,11 @@ async function refresh(){
   try{await Promise.all([document.fonts.load(font(f,40),txt||'a'),document.fonts.load('400 20px "Be Vietnam Pro"',txt||'a')])}catch(e){}
   draw();
 }
-document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',refresh));
+// lưu cấu hình trên trình duyệt của người dùng (không lưu tên khách)
+const KEY='thu-moi-cauhinh', CFG=['title','font','color','size','dy','q'];
+try{const s=JSON.parse(localStorage.getItem(KEY))||{};CFG.forEach(id=>{if(s[id]!==undefined){const e=$(id),old=e.value;e.value=s[id];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=old}})}catch(e){}
+function saveCfg(){try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(CFG.map(id=>[id,$(id).value]))))}catch(e){}}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{saveCfg();refresh()}));
 let dl=null;
 window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
 $('save').onclick=async()=>{
