@@ -174,8 +174,6 @@ $('self').addEventListener('input',()=>{
   const p=PAIR[$('self').value];
   if(p){
     if(!p.includes($('to').value))$('to').value=p[0];
-    const t=$('to').value;
-    $('title').value=t==='bạn'?'':t==='anh/chị'?'Anh/Chị':t==='ông/bà'?'Ông/Bà':cap(t);
   }
   saveCfg();refresh();
 });
