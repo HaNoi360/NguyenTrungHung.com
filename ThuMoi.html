@@ -59,7 +59,7 @@ p{font-size:13px;line-height:1.6;margin:10px 0 0}
 <label for="size">Cỡ chữ</label><input id="size" type="range" min="60" max="100" value="92">
 <label for="dy">Dịch chữ lên hoặc xuống</label><input id="dy" type="range" min="-14" max="14" value="0">
 <label for="q">Chất lượng ảnh</label>
-<select id="q"><option value="0.78">Nhẹ, gửi nhanh</option><option value="0.86" selected>Cân bằng (nên dùng)</option><option value="0.94">Rất nét, dung lượng lớn hơn</option></select>
+<select id="q"><option value="0.95" selected>Nét như ảnh gốc (nên dùng)</option><option value="png">Giữ nguyên từng điểm ảnh (PNG, nặng)</option><option value="0.8">Nhẹ, gửi nhanh</option></select>
 <button id="share">Gửi Zalo/Messenger</button>
 <button id="save">Tải ảnh thư mời</button>
 <p id="msg" role="status"></p>
@@ -116,7 +116,8 @@ function draw(){
   show();
 }
 let timer;
-function show(){clearTimeout(timer);timer=setTimeout(()=>{$('out').src=c.toDataURL('image/jpeg',+$('q').value)},150)}
+const MIME=()=>$('q').value==='png'?'image/png':'image/jpeg', EXT=()=>$('q').value==='png'?'png':'jpg';
+function show(){clearTimeout(timer);timer=setTimeout(()=>{$('out').src=c.toDataURL(MIME(),+$('q').value||1)},150)}
 async function refresh(){
   $('msg').textContent='';
   const f=FONTS[$('font').value], txt=$('title').value+$('name').value+$('sub').value;
@@ -133,13 +134,13 @@ window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
 $('save').onclick=async()=>{
   if(!$('name').value.trim()){$('msg').textContent='Anh nhập tên khách trước nhé.';$('name').focus();return}
   draw(); // tạo ảnh ngay trong lúc bấm, vì iPhone chỉ cho lưu/chia sẻ khi vừa chạm
-  const bin=atob(c.toDataURL('image/jpeg',+$('q').value).split(',')[1]);
-  const blob=new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:'image/jpeg'});
+  const bin=atob(c.toDataURL(MIME(),+$('q').value||1).split(',')[1]);
+  const blob=new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:MIME()});
   const slug=$('name').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
-  const filename=`Thu-moi-${slug||'khach'}.jpg`, kb=Math.round(blob.size/1024);
+  const filename=`Thu-moi-${slug||'khach'}.${EXT()}`, kb=Math.round(blob.size/1024);
   const hold='Nhấn giữ (điện thoại) hoặc chuột phải (máy tính) vào ảnh thư mời để lưu.';
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const file=new File([blob],filename,{type:'image/jpeg'});
+  const file=new File([blob],filename,{type:MIME()});
   if(ios&&navigator.canShare?.({files:[file]})){
     try{await navigator.share({files:[file]});$('msg').textContent=hold;return}
     catch(e){if(e.name==='AbortError')return} // bị chặn thì thử cách tải bên dưới
@@ -150,12 +151,12 @@ $('save').onclick=async()=>{
 };
 // lời nhắn theo cách xưng hô
 const WHO={'Chú':'chú','Cô':'cô','Bác':'bác','Ông':'ông','Bà':'bà','Anh':'anh','Chị':'chị','Anh/Chị':'anh/chị','Em':'em','Gia đình anh':'anh','Gia đình chị':'chị','Mr':'anh','Ms':'chị','Mrs':'chị'};
-const TPL={moi:'{Minh} gửi {khach} thư mời sự kiện do chủ đầu tư tổ chức hôm tới.\nNếu {khach} tham gia được, {khach} báo lại {minh} để Ban tổ chức họ chuẩn bị cho chu đáo {khach} nhé{a}!\n{Minh} cảm ơn {khach} nhiều{cuoi}!',
-ngan:'{Minh} mời {khach} đến dự sự kiện của Greenera Southmark{a}. {Khach} xem thư mời và báo {minh} giúp{cuoi}!',
-nhac:'{Minh} xin nhắc {khach}: sự kiện diễn ra 14:00 - 17:00, Thứ Bảy 26/12/2026, tại Tầng 7, Tòa Hapro, 11B Cát Linh, Hà Nội.\n{Minh} rất mong được đón {khach}{a}!'};
-const TRANG={moi:'Kính gửi {Khach},\n{Minh} trân trọng gửi đến {khach} thư mời tham dự sự kiện do Chủ đầu tư tổ chức.\nKính mong {khach} dành thời gian tham dự và vui lòng phản hồi để Ban tổ chức được chuẩn bị đón tiếp chu đáo.\n{Minh} xin trân trọng cảm ơn!',
-ngan:'Kính gửi {Khach},\n{Minh} trân trọng kính mời {khach} tham dự sự kiện của Greenera Southmark. Kính mong {khach} xem thư mời và vui lòng phản hồi.\nTrân trọng cảm ơn!',
-nhac:'Kính gửi {Khach},\n{Minh} xin trân trọng nhắc lịch sự kiện: 14:00 - 17:00, Thứ Bảy ngày 26/12/2026, tại Tầng 7, Tòa Hapro, số 11B Cát Linh, Hà Nội.\nRất hân hạnh được đón tiếp {khach}!'};
+const TPL={moi:'{Minh} gửi {khach} thư mời tham dự sự kiện “Chạm vườn riêng – Đón lộc vàng”{a}.\nTại đây, {khach} sẽ được nghe chia sẻ về thị trường bất động sản khu vực Nam Hà Nội, đặc biệt là Thanh Trì, Ngọc Hồi. Đây là dịp rất đáng để tham khảo trước khi quyết định an cư hay đầu tư.\nChương trình còn giới thiệu quỹ căn 2PN sân vườn Greenera Southmark và có bốc thăm may mắn.\nNếu tham gia được, {khach} báo lại {minh} để Ban tổ chức đón tiếp chu đáo nhé{a}!\n{Minh} cảm ơn {khach} nhiều{cuoi}!',
+ngan:'{Minh} mời {khach} dự sự kiện “Chạm vườn riêng – Đón lộc vàng”{a}. Đây là dịp để {khach} cập nhật những thông tin giá trị về bất động sản Nam Hà Nội, nhất là khu vực Thanh Trì, Ngọc Hồi.\n{Khach} xem thư mời rồi báo {minh} giúp{cuoi}!',
+nhac:'{Minh} xin nhắc {khach}: sự kiện diễn ra từ 14:00 đến 17:00, Thứ Bảy 26/12/2026, tại Tầng 7, Tòa Hapro, số 11B Cát Linh, Hà Nội.\nĐừng bỏ lỡ phần chia sẻ về thị trường bất động sản Thanh Trì, Ngọc Hồi{a}. {Minh} rất mong được đón {khach}{cuoi}!'};
+const TRANG={moi:'Kính gửi {Khach},\n{Minh} trân trọng kính mời {khach} tham dự sự kiện “Chạm vườn riêng – Đón lộc vàng” do Chủ đầu tư tổ chức.\nChương trình chia sẻ những thông tin giá trị về thị trường bất động sản khu vực Nam Hà Nội, đặc biệt là Thanh Trì, Ngọc Hồi, đồng thời giới thiệu quỹ căn 2PN sân vườn Greenera Southmark.\nKính mong {khach} dành thời gian tham dự và vui lòng phản hồi để Ban tổ chức được đón tiếp chu đáo.\n{Minh} xin trân trọng cảm ơn!',
+ngan:'Kính gửi {Khach},\n{Minh} trân trọng kính mời {khach} tham dự sự kiện chia sẻ thông tin thị trường bất động sản Nam Hà Nội, đặc biệt là khu vực Thanh Trì, Ngọc Hồi. Kính mong {khach} xem thư mời và vui lòng phản hồi.\nTrân trọng cảm ơn!',
+nhac:'Kính gửi {Khach},\n{Minh} xin trân trọng nhắc lịch sự kiện: từ 14:00 đến 17:00, Thứ Bảy ngày 26/12/2026, tại Tầng 7, Tòa Hapro, số 11B Cát Linh, Hà Nội.\nRất hân hạnh được đón tiếp {khach}!'};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 try{$('own').value=localStorage.getItem('thu-moi-mau')||TPL.moi}catch(e){$('own').value=TPL.moi}
 function compose(){
@@ -197,8 +198,8 @@ $('share').onclick=async()=>{
   if(!hasName())return;
   draw();
   const copied=copyText().then(()=>true,()=>false);
-  const bin=atob(c.toDataURL('image/jpeg',+$('q').value).split(',')[1]);
-  const file=new File([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],'thu-moi.jpg',{type:'image/jpeg'});
+  const bin=atob(c.toDataURL(MIME(),+$('q').value||1).split(',')[1]);
+  const file=new File([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],`thu-moi.${EXT()}`,{type:MIME()});
   try{
     await navigator.share({files:[file]});
     say(await copied?'Đã gửi ảnh đi. Giờ nhấn giữ khung chat và chọn Dán để gửi lời nhắn.':'Đã gửi ảnh đi. Hãy bấm Chép lời nhắn rồi dán.');
